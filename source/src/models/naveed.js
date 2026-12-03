@@ -181,20 +181,25 @@ const TOUR = [
   { p: [60.7, 7.35], stop: S('First Aid', '18 × 18 ft · Media Byte Lounge, Media Room and Office are in the same row', [56, 7.35]) },
   { p: [62, 3.7] },
   { p: [62.6, 2.9], stop: S('W3 · North corridor wall', '200 ft wall · 11 panels, 16′ × 8′', [44, 0.9]) },
-  { p: [65.9, 2.8] }, { p: [65.9, 11.6] }, { p: [71.23, 11.6] },
+  { p: [65.9, 2.8] }, { p: [65.9, 11.6] },
+  { p: [71.23, 11.6], stop: S('W8 · Podcast Rooms wall', '48 ft wall · 17′ × 6′ panel between the doors, 9′ and 7′ panels at the ends', [74.5, 6.6]) },
   { p: [71.23, 8.2], stop: S('Podcast Room 1', '18 × 24 ft · Podcast Room 2 is next door', [71.23, 3.5]) },
   { p: [71.23, 11.6] }, { p: [81.2, 11.7] }, { p: [84.2, 11.7] },
   { p: [88, 9.5], stop: S('RTD – Round Table Deliberation', '89 × 39 ft · U-shaped table with 13 seats', [104, 6.8]) },
   { p: [84.2, 11.7] }, { p: [81.2, 11.7] }, { p: [81.2, 15.1] },
-  { p: [93.9, 15.2], stop: S('GG Khand', '20 × 40 ft', [93.9, 20.5]) },
-  { p: [104.6, 15.2], stop: S('Sadhu ji Khand', '20 × 30 ft', [104.6, 20.5]) },
+  { p: [93.9, 15.2], stop: S('GG Khand · wall W12', '20 × 40 ft · W12: 12′ × 7′ and 15′ × 7′ panels beside the door', [93.9, 20.5]) },
+  { p: [98.5, 15.2], stop: S('W9 · RTD wall', '89 ft wall on the central corridor · 5 panels, 15′ × 8′', [98.5, 13.1]) },
+  { p: [104.6, 15.2], stop: S('Sadhu ji Khand · wall W13', '20 × 30 ft · W13 runs along both Khands: 4 panels, 7′ high', [104.6, 20.5]) },
   { p: [113.75, 15.2], stop: S('Sadhvi ji Khand', '20 × 30 ft · Sadhvi ji wada (15 × 23 ft) opens off it', [113.75, 20.5]) },
-  { p: [114.8, 14.8], stop: S('Sahab Ji Khand', '30 × 40 ft', [114.8, 7]) },
-  { p: [125.6, 14.9], stop: S('VIP Lounge and dining', '40 × 40 ft · VIP Wash Room next door', [125.6, 7]) },
+  { p: [114.8, 14.8], stop: S('Sahab Ji Khand · wall W10', '30 × 40 ft · W10: 11′ × 7′ and 9′ × 7′ panels beside the door', [114.8, 7]) },
+  { p: [125.6, 14.9], stop: S('VIP Lounge and dining · wall W11', '40 × 40 ft · W11: 15′ × 7′ and 12′ × 7′ panels beside the door', [125.6, 7]) },
   { p: [136.5, 15.2] },
   { p: [145.65, 14.8], stop: S('Public Washroom', 'At the east end of the corridor', [145.65, 7]) },
   { p: [151.8, 16.4], stop: S('Sadhu ji wada', '18 × 18 ft', [151.8, 20.8]) },
-  { p: [136, 15.4] }, { p: [126.75, 15.6] }, { p: [126.65, 22.6] }, { p: [128.5, 26.5] },
+  { p: [136, 15.4] },
+  { p: [131, 16.4], stop: S('W14 · Service wall', '23.5 ft wall beside the Sadhvi ji wada · one 20′ × 7′ panel', [131, 20.7]) },
+  { p: [126.75, 15.6] }, { p: [126.65, 22.6] }, { p: [128.5, 26.5] },
+  { p: [141, 27.6], stop: S('W15 · Service block wall', '49.5 ft wall facing the Mountain Area · 3 panels, 14′ × 7′', [142, 23.1]) },
   { p: [140, 33], stop: S('Mountain Area', '9,000 sq ft · behind the stage', [149, 39]) },
   { p: [129, 25.2] }, { p: [122.5, 24.85] }, { p: [112, 25.5] },
   { p: [97, 37.6], stop: S('Main Sabha Khand', 'About 131 × 93 ft in front of the stage · no seating drawn on this plan', [121, 37.6]) },
@@ -254,11 +259,11 @@ export const BRAND = [
     rows: [
       ['Wall', '197 ft long × 16 ft high drapes'],
       ['Panels', '9 fabric panels, 20′ wide × 10′ high. Bottom edge 3′ above the floor.'],
-      ['Space between panels', '2′ gap, 1.5′ margin at each end'],
+      ['Space between panels', '2′ gap, 6″ margin at each end'],
       ['Content idea', 'A quote wall: one line and one line drawing per panel. The corridor is only 8′6″ wide, so keep words in the 3′ to 7′ band and avoid dense text.'],
       ['Add', 'Floor arrows every 20 ft · linear LED wash along the top edge'],
     ],
-    panels: Array.from({ length: 9 }, (_, i) => ({ s: 1.5 + i * 22, w: 20, h: 10, bot: 3, kind: 'quote', t: 'Quote wall ' + (i + 1), no: i + 1 })),
+    panels: Array.from({ length: 9 }, (_, i) => ({ s: 0.5 + i * 22, w: 20, h: 10, bot: 3, kind: 'quote', t: 'Quote wall ' + (i + 1), no: i + 1 })),
   },
   {
     id: 'W3', name: 'North corridor wall', a: [4.91, 1.02], b: [65.87, 0.71], n: n3, hFt: 16, lenFt: 200, back: 0.4,
@@ -332,6 +337,121 @@ export const BRAND = [
     ],
     panels: ['Speakers of the day', 'Session timetable', 'Vasudha Dialogues', 'Earlier editions'].map((t, i) => ({ s: 1.75 + i * 20, w: 18, h: 8, bot: 1, kind: 'story', t, no: i + 1 })),
   },
+  // ---- walls added from the second pen-marked print (central corridor block)
+  {
+    id: 'W8', name: 'Podcast Rooms wall', a: [67.24, 6.6], b: [81.86, 6.6], n: [0, 1], hFt: 8, lenFt: 48, back: 0.2,
+    where: 'South wall of Podcast Room 1 and 2, facing the corridor that leads to the RTD.',
+    rows: [
+      ['Wall', '48 ft long × 8 ft high (8′2″ in the layout file) · 2 doors, one per room'],
+      ['Panels', 'One 17′ × 6′ panel between the doors, a 9′ × 6′ panel at the west end and a 7′ × 6′ panel at the east end. Bottom edge 1′ above the floor.'],
+      ['Space between panels', 'Set by the doors: about 6″ clear of each door frame'],
+      ['Content idea', 'Centre: Vasudha Dialogues recording schedule. Ends: room name and “Recording in progress” notice.'],
+      ['Add', '“On air” light box (2′ × 1′) over each door · quiet-zone standee (3′ × 6′) at the corridor corner'],
+    ],
+    panels: [
+      { s: 1.0, w: 9, h: 6, bot: 1, kind: 'story', t: 'Podcast Room 1', no: 1 },
+      { s: 16.5, w: 17, h: 6, bot: 1, kind: 'story', t: 'Vasudha Dialogues · recording schedule', no: 2 },
+      { s: 40.1, w: 7, h: 6, bot: 1, kind: 'story', t: 'Podcast Room 2', no: 3 },
+    ],
+  },
+  {
+    id: 'W9', name: 'RTD wall on the central corridor', a: [82.52, 13.11], b: [109.62, 13.11], n: [0, 1], hFt: 15, lenFt: 89, back: 0.25,
+    where: 'South wall of the RTD, facing the 13′6″ central corridor. No door on this wall in the layout.',
+    rows: [
+      ['Wall', '89 ft long × 15 ft high (15′5″ in the layout file)'],
+      ['Panels', '5 panels, 15′ wide × 8′ high. Bottom edge 2′ above the floor.'],
+      ['Space between panels', '2′ gap, 3′ margin at each end'],
+      ['Content idea', 'What the Round Table Deliberation is, today’s topics, delegates and moderators, outcomes (Dhruv Patra) and earlier Round Tables.'],
+      ['Add', 'Planter in alternate gaps · picture light above each panel · runner carpet 5′ wide along the corridor'],
+    ],
+    panels: ['RTD · Round Table Deliberation', 'Today’s deliberation topics', 'Delegates and moderators', 'Dhruv Patra · outcomes', 'Earlier Round Tables'].map((t, i) => ({ s: 3 + i * 17, w: 15, h: 8, bot: 2, kind: 'story', t, no: i + 1 })),
+  },
+  {
+    id: 'W10', name: 'Sahab Ji Khand wall', a: [109.82, 12.95], b: [118.95, 12.95], n: [0, 1], hFt: 10, lenFt: 30, back: 0.35,
+    where: 'South wall of the Sahab Ji Khand, on the north side of the central corridor.',
+    rows: [
+      ['Wall', '30 ft long × 10 ft high · 1 door'],
+      ['Panels', 'An 11′ × 7′ panel west of the door and a 9′ × 7′ panel east of it. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', 'About 9″ clear of the door frame and of each end'],
+      ['Content idea', 'Guidance and blessings, and the story of Gitarth Ganga. Keep these panels calm and uncluttered.'],
+      ['Add', 'Room name sign (4′ × 1′) over the door · picture light above each panel'],
+    ],
+    panels: [
+      { s: 1.3, w: 11, h: 7, bot: 1.5, kind: 'story', t: 'Guidance and blessings', no: 1 },
+      { s: 20.0, w: 9, h: 7, bot: 1.5, kind: 'story', t: 'The story of Gitarth Ganga', no: 2 },
+    ],
+  },
+  {
+    id: 'W11', name: 'VIP Lounge and VIP Wash Room wall', a: [118.99, 12.95], b: [135.16, 12.95], n: [0, 1], hFt: 10, lenFt: 53, back: 0.35,
+    where: 'South wall of the VIP Lounge and dining and the VIP Wash Room, on the north side of the central corridor.',
+    rows: [
+      ['Wall', '53 ft long × 10 ft high · VIP Lounge door and VIP Wash Room door'],
+      ['Panels', 'A 15′ × 7′ panel west of the lounge door and a 12′ × 7′ panel east of it. Bottom edge 1′6″ above the floor. The wash room front (last 12 ft) stays clear.'],
+      ['Space between panels', 'About 9″ clear of the door frame'],
+      ['Content idea', 'A welcome to distinguished guests, and supporters and partners.'],
+      ['Add', 'Rope posts and a welcome standee (3′ × 6′) at the lounge door · picture light above each panel'],
+    ],
+    panels: [
+      { s: 1.6, w: 15, h: 7, bot: 1.5, kind: 'story', t: 'Welcome, distinguished guests', no: 1 },
+      { s: 26.6, w: 12, h: 7, bot: 1.5, kind: 'story', t: 'Supporters and partners', no: 2 },
+    ],
+  },
+  {
+    id: 'W12', name: 'GG Khand wall', a: [88.42, 17.2], b: [100.44, 17.2], n: [0, -1], hFt: 10, lenFt: 39.5, back: 0.2,
+    where: 'North wall of the GG Khand, on the south side of the central corridor.',
+    rows: [
+      ['Wall', '39.5 ft long × 10 ft high · 1 door'],
+      ['Panels', 'A 12′ × 7′ panel west of the door and a 15′ × 7′ panel east of it. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', 'About 7″ clear of the door frame and of each end'],
+      ['Content idea', 'Gitarth Ganga: who we are, and publications and research.'],
+      ['Add', 'Room name sign (4′ × 1′) over the door · picture light above each panel'],
+    ],
+    panels: [
+      { s: 1.2, w: 12, h: 7, bot: 1.5, kind: 'story', t: 'Gitarth Ganga · who we are', no: 1 },
+      { s: 22.9, w: 15, h: 7, bot: 1.5, kind: 'story', t: 'Publications and research', no: 2 },
+    ],
+  },
+  {
+    id: 'W13', name: 'Sadhu ji Khand and Sadhvi ji Khand wall', a: [100.44, 17.2], b: [118.67, 17.2], n: [0, -1], hFt: 10, lenFt: 60, back: 0.2,
+    where: 'North wall of the Sadhu ji Khand and the Sadhvi ji Khand, on the south side of the central corridor.',
+    rows: [
+      ['Wall', '60 ft long × 10 ft high · 2 doors, one per room'],
+      ['Panels', '4 panels 7′ high: 9′, 10′6″, 10′6″ and 11′ wide. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', '1′6″ between the two middle panels · about 6″ clear of each door frame'],
+      ['Content idea', 'Calm, text-light panels: the theme line, Dhruv Tatvam, and two quote panels.'],
+      ['Add', 'Room name sign (4′ × 1′) over each door · “Silence please” standee (3′ × 6′) · planter in the gap between the two middle panels'],
+    ],
+    panels: [
+      { s: 0.9, w: 9, h: 7, bot: 1.5, kind: 'story', t: 'Vasudhaiva Kutumbakam Ki Oar', no: 1 },
+      { s: 17.5, w: 10.5, h: 7, bot: 1.5, kind: 'story', t: 'Dhruv Tatvam', no: 2 },
+      { s: 29.5, w: 10.5, h: 7, bot: 1.5, kind: 'story', t: 'Quote panel', no: 3 },
+      { s: 47.5, w: 11, h: 7, bot: 1.5, kind: 'story', t: 'Quote panel', no: 4 },
+    ],
+  },
+  {
+    id: 'W14', name: 'Service wall beside the Sadhvi ji wada', a: [127.45, 20.72], b: [134.54, 20.72], n: [0, -1], hFt: 10, lenFt: 23.5, back: 1.3,
+    where: 'North face of the long box east of the Sadhvi ji wada. It faces the central corridor.',
+    rows: [
+      ['Wall', '23.5 ft long × 10 ft high × about 4 ft deep (a solid box in the layout file)'],
+      ['Panels', 'One panel, 20′ wide × 7′ high. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', '1′8″ margin at each end'],
+      ['Content idea', 'Programme at a glance for the day, so guests leaving the VIP Lounge and the rooms see it.'],
+      ['Add', 'Uplighter at each end'],
+    ],
+    panels: [{ s: 1.65, w: 20, h: 7, bot: 1.5, kind: 'story', t: 'Programme at a glance', no: 1 }],
+  },
+  {
+    id: 'W15', name: 'Service block wall facing the Mountain Area', a: [134.54, 23.13], b: [149.7, 23.13], n: [0, 1], hFt: 10, lenFt: 49.5, back: 4.8,
+    where: 'South face of the hatched block beside the Sadhu ji wada. It faces the Mountain Area. The pen line here has no number on the print; it is numbered W15 for now.',
+    rows: [
+      ['Wall', '49.5 ft long × 10 ft high (a solid block in the layout file)'],
+      ['Panels', '3 panels, 14′ wide × 7′ high. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', '2′ gap, 1′9″ margin at each end'],
+      ['Content idea', 'What to see in the Mountain Area, a photo wall, and a thank-you to volunteers.'],
+      ['Add', 'Planter in each gap · uplighter at each end'],
+    ],
+    panels: ['Mountain Area · what to see', 'Photo wall', 'Thank you, volunteers'].map((t, i) => ({ s: 1.75 + i * 16, w: 14, h: 7, bot: 1.5, kind: 'story', t, no: i + 1 })),
+  },
 ];
 
 function buildBranding(ctx) {
@@ -378,7 +498,8 @@ function buildDecor(ctx, route) {
   const spots = [[8.9, 31.2], [8.9, 48.2], [11.6, 7.0], [11.6, 20.9], [5.2, 1.7], [5.2, 22.9], [3.2, 24.6], [3.2, 35.4]];
   for (let x = 24; x < 66; x += 16.5) spots.push([x, 1.45]);
   spots.push([85.2, 51.15], [96.15, 51.15], [107.1, 51.15]);
-  spots.push([80.2, 24.4], [80.2, 47.9], [118.9, 25.9], [118.9, 49.3], [83.4, 13.6], [110.4, 16.6], [136, 13.6]);
+  spots.push([80.2, 24.4], [80.2, 47.9], [118.9, 25.9], [118.9, 49.3], [83.4, 13.6], [109.2, 16.75], [136, 13.6]);
+  spots.push([88.3, 13.55], [98.7, 13.55], [139.65, 23.6], [144.52, 23.6]);
   const pot = new THREE.CylinderGeometry(0.3, 0.22, 0.5, 12); pot.translate(0, 0.25, 0);
   const leaf = new THREE.SphereGeometry(0.5, 10, 8); leaf.scale(1, 1.25, 1); leaf.translate(0, 1.1, 0);
   const pots = new THREE.InstancedMesh(pot, mat('#3a3a44'), spots.length), leaves = new THREE.InstancedMesh(leaf, mat('#3f8f4f', { flatShading: true }), spots.length);
