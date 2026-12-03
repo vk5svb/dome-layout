@@ -44,13 +44,13 @@ export const AREAS = [
   A('Stage', '20 × 72 × 4 ft', [119.48, 26.57, 125.58, 48.67], R, { c: '#ffce8e', h: 5.4, y: 1.25 }),
   A('Mountain Area', '9,000 sq ft', [134.3, 23.2, 154.2, 51.6], R, { c: '#c9c6bd', at: [144.2, 37.5], w: 14 }),
   A('VK Exhibition', '7 showcases around the Central Vistara', [9.2, 22.85, 68.95, 49.05], E, { c: '#8f9097', pen: true, light: 1, at: [53, 36.3], w: 17, h: 5.2 }),
-  A('Showcase -7', '40 × 20 ft · top row, left', [18.84, 23.88, 31.12, 30.04], E, { c: '#ffa582', h: 5, at: [25, 28.5], w: 8, y: 0.16 }),
-  A('Showcase -1', '40 × 20 ft · top row, middle', [41.55, 24.1, 53.82, 30.26], E, { c: '#ffa582', h: 5, at: [47.7, 28.7], w: 8, y: 0.16 }),
-  A('Showcase (top row, right)', '40 × 20 ft · no label on the plan', [55.33, 24.17, 67.61, 30.34], E, { c: '#ffa582', h: 5, at: [61.5, 28.8], w: 9, y: 0.16 }),
-  A('Showcase -7 (left)', '40 × 20 ft', [9.86, 29.73, 16.02, 42.01], E, { c: '#ffa582', h: 5, at: [14.5, 35.85], w: 8, rot: 1, y: 0.16 }),
-  A('Showcase (bottom row, left)', '40 × 20 ft · no label on the plan', [18.9, 42.08, 31.17, 48.25], E, { c: '#ffa582', h: 5, at: [25, 43.6], w: 9, y: 0.16 }),
-  A('Showcase (bottom row, middle)', '40 × 20 ft · no label on the plan', [40.17, 42.36, 52.45, 48.52], E, { c: '#ffa582', h: 5, at: [46.3, 43.9], w: 9, y: 0.16 }),
-  A('Showcase (bottom row, right)', '40 × 20 ft · no label on the plan', [55.38, 42.65, 67.66, 48.81], E, { c: '#ffa582', h: 5, at: [61.5, 44.2], w: 9, y: 0.16 }),
+  A('Showcase 7', '40 × 20 ft · top row, left', [18.84, 23.88, 31.12, 30.04], E, { c: '#ffa582', h: 5, at: [25, 28.5], w: 8, y: 0.16 }),
+  A('Showcase 1', '40 × 20 ft · top row, middle', [41.55, 24.1, 53.82, 30.26], E, { c: '#ffa582', h: 5, at: [47.7, 28.7], w: 8, y: 0.16 }),
+  A('Showcase 2', '40 × 20 ft · top row, right', [55.33, 24.17, 67.61, 30.34], E, { c: '#ffa582', h: 5, at: [61.5, 28.8], w: 9, y: 0.16 }),
+  A('Showcase 6', '40 × 20 ft · west side', [9.86, 29.73, 16.02, 42.01], E, { c: '#ffa582', h: 5, at: [14.5, 35.85], w: 8, rot: 1, y: 0.16 }),
+  A('Showcase 5', '40 × 20 ft · bottom row, left', [18.9, 42.08, 31.17, 48.25], E, { c: '#ffa582', h: 5, at: [25, 43.6], w: 9, y: 0.16 }),
+  A('Showcase 4', '40 × 20 ft · bottom row, middle', [40.17, 42.36, 52.45, 48.52], E, { c: '#ffa582', h: 5, at: [46.3, 43.9], w: 9, y: 0.16 }),
+  A('Showcase 3', '40 × 20 ft · bottom row, right', [55.38, 42.65, 67.66, 48.81], E, { c: '#ffa582', h: 5, at: [61.5, 44.2], w: 9, y: 0.16 }),
   A('Central Vistara and Bridge', '37 ft across · ramps, platform 8 ft up, cave below', [29.6, 19.0, 43.0, 41.5], E, { c: '#ffa582', h: 5, at: [35.3, 38.4], w: 5, y: 0.14, label: 'Central Vistara' }),
   A('Main Entrance', 'Open west side, in front of the hero wall', [-14, 23.7, 9.1, 51.6], C, { h: 6, noLabel: 1 }),
   A('Entry corridor, west (8 ft)', 'Between the entrance wall W6 and the Registration front W4', [4.6, 3.9, 12.1, 25.9], C, { c: '#ffffa6', h: 5, noLabel: 1 }),
@@ -149,24 +149,26 @@ const TOUR = [
   { p: [-6, 21.5], stop: S('W6 · Entrance wall, outside face', '44′ × 12′ welcome visual beside the gate', [4.3, 13.5]) },
   { p: [1, 27.2] }, { p: [7.4, 26.3] },
   { p: [8.9, 21], stop: S('W6 · Entrance wall, inside face', '75 ft wall · 3 panels, 20′ × 8′', [4.54, 10]) },
-  { p: [8.3, 12.5], stop: S('W4 · Registration front', 'Open counter · header band and counter skirt, 42′ × 3′ each', [12.2, 16.5]) },
+  { p: [8.3, 12.5], stop: S('W4 · Registration front', 'Open counter · one header band, 42′ × 3′', [12.2, 16.5]) },
   { p: [9.2, 6.2] }, { p: [15.8, 6.2] },
   { p: [15.8, 14], stop: S('Registration Area', '24 × 62 ft', [13, 18]) },
   { p: [16.8, 12.9] }, { p: [21.5, 12.9] },
   { p: [27, 17.6], stop: S('Introduction Area', '35 × 60 ft', [30, 11.3]) },
   { p: [35.4, 21.6] }, { p: [35.4, 23.6] },
   { p: [35.75, 24.5], stop: S('VK Exhibition · the cave', 'Entry runs under the bridge platform', [39.6, 26.6]) },
-  { p: [39.6, 26.55] }, { p: [40.65, 27.85] }, { p: [41.0, 31.6] }, { p: [42.0, 41.7] }, { p: [33, 42.2] }, { p: [29.2, 39.6] }, { p: [28.5, 33.6] },
-  { p: [25, 32.3], stop: S('Showcase -7', '40 × 20 ft · top row, left', [25, 27]) },
-  { p: [18.6, 35.85], stop: S('Showcase -7 (left)', '40 × 20 ft', [12, 35.85]) },
-  { p: [25, 40.5], stop: S('Showcase', '40 × 20 ft · bottom row, left · no label on the plan', [25, 45.5]) },
-  { p: [46.3, 40.8], stop: S('Showcase', '40 × 20 ft · bottom row, middle · no label on the plan', [46.3, 45.8]) },
-  { p: [61.5, 41.1], stop: S('Showcase', '40 × 20 ft · bottom row, right · no label on the plan', [61.5, 46]) },
-  { p: [61.5, 31.9], stop: S('Showcase', '40 × 20 ft · top row, right · no label on the plan', [61.5, 27]) },
-  { p: [47.7, 31.8], stop: S('Showcase -1', '40 × 20 ft · top row, middle', [47.7, 27]) },
-  { p: [41.0, 31.4] }, { p: [40.65, 27.9] }, { p: [39.75, 27.05] }, { p: [39.08, 27.82] }, { p: [38.6, 28.8] }, { p: [37.7, 31.0] },
-  { p: [37.0, 33.2], stop: S('Central Vistara', '37 ft across · reached through the cave', [35.4, 35.7]) },
-  { p: [35.6, 33.3] }, { p: [34.55, 32.455] },
+  { p: [39.6, 26.55] }, { p: [40.65, 27.85] }, { p: [41.0, 31.6] },
+  { p: [47.7, 31.8], stop: S('Showcase 1', '40 × 20 ft · top row, middle · first on the visitor route', [47.7, 27]) },
+  { p: [61.5, 31.9], stop: S('Showcase 2', '40 × 20 ft · top row, right', [61.5, 27]) },
+  { p: [61.5, 41.1], stop: S('Showcase 3', '40 × 20 ft · bottom row, right', [61.5, 46]) },
+  { p: [46.3, 40.8], stop: S('Showcase 4', '40 × 20 ft · bottom row, middle', [46.3, 45.8]) },
+  { p: [42.0, 41.7] }, { p: [33, 42.2] },
+  { p: [25, 40.5], stop: S('Showcase 5', '40 × 20 ft · bottom row, left', [25, 45.5]) },
+  { p: [18.6, 35.85], stop: S('Showcase 6', '40 × 20 ft · west side', [12, 35.85]) },
+  { p: [25, 32.3], stop: S('Showcase 7', '40 × 20 ft · top row, left · last before the Central Vistara', [25, 27]) },
+  { p: [31.8, 31.0] }, { p: [33.9, 30.0] },
+  { p: [34.75, 31.0], h: 0.5 }, { p: [34.85, 31.935], h: 0.2 }, { p: [34.55, 32.455] }, { p: [35.6, 33.3] },
+  { p: [37.4, 33.6], stop: S('Central Vistara', '37 ft across · walk round it clockwise, then take the ramp up to the bridge', [35.6, 36.0]) },
+  { p: [38.3, 36.4] }, { p: [35.6, 38.6] }, { p: [33.2, 35.7] }, { p: [34.55, 32.455] },
   { p: [34.85, 31.935], h: 0.2 }, { p: [37.675, 27.04], h: 2.48 },
   { p: [38.36, 25.85], h: 2.54, stop: S('The Bridge', 'Platform 8 ft above the floor · the cave is underneath', [41.9, 19.8]) },
   { p: [39.05, 24.65], h: 2.48 }, { p: [41.875, 19.755], h: 0.2 }, { p: [42.3, 19.0] },
@@ -212,6 +214,8 @@ const TOUR = [
   { p: [43, 50.9], stop: S('8′6″ corridor · W2 on the right', 'Exhibition side wall · 9 quote panels, 20′ × 10′', [30, 49.1]) },
   { p: [38, 50.3] }, { p: [7.5, 50.3] }, { p: [3.5, 45] },
   { p: [0.5, 39.7], stop: S('W5 · Exhibition front (hero wall)', '61 ft wall · 36′ × 12′ hero panel, a 9′ × 12′ panel each side · end of the tour', [9.2, 39.7]) },
+  { p: [-2.5, 35.5] },
+  { p: [-7.5, 30.6], stop: S('Way out', 'Visitors leave by the Main Entrance, as marked on the print', [-16, 30]) },
 ];
 function buildTour() {
   const pts = [], stops = [];
@@ -282,14 +286,12 @@ export const BRAND = [
     where: 'The open west side of the Registration Area, facing the entry corridor. There is no wall here on the plan, so the branding is a counter and a header band.',
     rows: [
       ['Front', '59.5 ft opening, with a 9 ft walk-through gap kept at each end'],
-      ['Header band', '42′ wide × 3′ high, hung with its bottom edge 8′ above the floor'],
-      ['Counter skirt', '42′ wide × 3′ high along the front of the counter'],
-      ['Content idea', 'Header: REGISTRATION. Skirt: welcome line and the name ranges for each counter.'],
+      ['Header band', '1 no., 42′ wide × 3′ high, hung with its bottom edge 8′ above the floor'],
+      ['Content idea', 'REGISTRATION, with the welcome line and the name ranges for each counter below it.'],
       ['Add', 'Queue posts and rope · two planters · standees (3′ × 6′) for the day’s sessions'],
     ],
     panels: [
       { s: 8.75, w: 42, h: 3, bot: 8, kind: 'band', t: 'REGISTRATION' },
-      { s: 8.75, w: 42, h: 3, bot: 0.25, kind: 'band', t: 'Welcome to VK 5.0  ·  A–H   I–P   Q–Z' },
     ],
   },
   {
@@ -382,7 +384,7 @@ export const BRAND = [
     ],
   },
   {
-    id: 'W11', name: 'VIP Lounge and VIP Wash Room wall', a: [118.99, 12.95], b: [135.16, 12.95], n: [0, 1], hFt: 10, lenFt: 53, back: 0.35,
+    id: 'W11', name: 'VIP Lounge and VIP Dining wall', a: [118.99, 12.95], b: [135.16, 12.95], n: [0, 1], hFt: 10, lenFt: 53, back: 0.35,
     where: 'South wall of the VIP Lounge and dining and the VIP Wash Room, on the north side of the central corridor.',
     rows: [
       ['Wall', '53 ft long × 10 ft high · VIP Lounge door and VIP Wash Room door'],
@@ -467,9 +469,57 @@ function buildBranding(ctx) {
 }
 
 // ---------------------------------------------------------------- décor and accessories
+
+// Visitor flow as marked by pen on the printed layout. Each entry is a polyline in plan metres.
+export const FLOW = [
+  { p: [[-9, 29.6], [1, 27.5], [7.6, 26.4]] },
+  { p: [[8.9, 25.2], [8.9, 4.2]] },
+  { p: [[10.2, 3.5], [64.0, 3.5]] },
+  { p: [[65.3, 4.0], [65.3, 14.4]] },
+  { p: [[64.4, 7.4], [61.2, 7.4]], n: 1 },
+  { p: [[9.6, 6.1], [15.8, 6.1], [15.8, 12.9], [21.5, 12.9], [27, 17.6], [35.4, 21.4], [35.5, 24.3], [39.6, 26.55], [40.65, 27.85], [40.9, 31.5]] },
+  { p: [[9.5, 21.9], [11.6, 21.9]], n: 1 },
+  { p: [[41.4, 31.6], [66.4, 31.7], [66.4, 41.3], [42, 41.5], [33, 42.0], [17.6, 41.3], [17.6, 31.3], [32.0, 31.1], [34.0, 30.3]] },
+  { p: [[36.6, 33.0], [38.3, 35.6], [36.6, 38.5], [33.6, 37.4], [33.4, 34.2]], step: 3.2 },
+  { p: [[34.85, 31.935], [37.675, 27.04], [39.05, 24.65], [41.875, 19.755]], air: 1, step: 3.6 },
+  { p: [[42.3, 19.0], [43.5, 16.5], [46.5, 12.7], [49.8, 12.7], [53, 14.6], [57.3, 16.95], [68.6, 16.95]] },
+  { p: [[71.2, 15.6], [71.2, 7.6]] }, { p: [[78.5, 15.6], [78.5, 7.6]] },
+  { p: [[80.2, 11.7], [84.2, 11.7]], n: 1 },
+  { p: [[70.4, 15.2], [147.5, 15.2]], step: 7 },
+  { p: [[93.9, 15.6], [93.9, 17.6]], n: 1 }, { p: [[104.6, 15.6], [104.6, 17.6]], n: 1 }, { p: [[113.75, 15.6], [113.75, 17.6]], n: 1 },
+  { p: [[114.8, 14.7], [114.8, 12.6]], n: 1 }, { p: [[125.6, 14.7], [125.6, 12.6]], n: 1 }, { p: [[133.5, 14.7], [133.5, 12.5]], n: 1 }, { p: [[145.65, 14.7], [145.65, 12.4]], n: 1 },
+  { p: [[70.3, 17.6], [70.3, 25.15], [73.6, 25.15]] },
+  { p: [[85.5, 16.4], [85.5, 25.6]] },
+  { p: [[126.7, 16.4], [126.65, 22.6], [128.5, 26.5], [138.5, 27.6]] },
+  { p: [[133.5, 50.3], [8.5, 50.3]], step: 9 },
+  { p: [[7.2, 50.0], [3.2, 45.5], [-1.5, 39.5], [-3.5, 32.6], [-9, 31.4]] },
+];
+// arrow positions along a polyline: [x, z, angle]
+export function flowArrows(f, len = 1.9) {
+  const P = f.p, seg = []; let tot = 0;
+  for (let i = 0; i < P.length - 1; i++) { const d = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); seg.push(d); tot += d; }
+  const n = f.n || Math.max(1, Math.round(tot / (f.step || 5.2))), out = [];
+  for (let k = 0; k < n; k++) {
+    let t = tot * (k + 0.5) / n, i = 0;
+    while (i < seg.length - 1 && t > seg[i]) { t -= seg[i]; i++; }
+    const ux = (P[i + 1][0] - P[i][0]) / seg[i], uz = (P[i + 1][1] - P[i][1]) / seg[i];
+    out.push([P[i][0] + ux * t, P[i][1] + uz * t, ux, uz]);
+  }
+  return out;
+}
+
 function buildDecor(ctx, route) {
   const g = ctx.groups.decor, ink = mat(INK), gold = mat(GOLD, { metalness: 0.5, roughness: 0.35 });
   const m4 = new THREE.Matrix4();
+
+  // visitor-flow arrows painted on the floor
+  ctx.flow = FLOW;
+  const ash = new THREE.Shape(); [[0.95, 0], [0.15, 0.5], [0.15, 0.17], [-0.95, 0.17], [-0.95, -0.17], [0.15, -0.17], [0.15, -0.5]].forEach(([x, y], i) => (i ? ash.lineTo(x, y) : ash.moveTo(x, y)));
+  const ageo = new THREE.ShapeGeometry(ash); ageo.rotateX(-Math.PI / 2);
+  const amat = new THREE.MeshBasicMaterial({ color: 0x1565c0 });
+  FLOW.filter((f) => !f.air).forEach((f) => flowArrows(f).forEach(([x, z, ux, uz]) => {
+    const m = new THREE.Mesh(ageo, amat); m.name = 'flow'; m.position.set(x, 0.05, z); m.rotation.y = Math.atan2(-uz, ux); g.add(m);
+  }));
 
   // entrance arch across the open west side, runner carpet and feather flags
   const gz0 = 25.4, gz1 = 34.6, gx = 4.42;
@@ -556,15 +606,6 @@ function buildDecor(ctx, route) {
     const f = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.36), new THREE.MeshStandardMaterial({ color: col, side: THREE.DoubleSide })); f.position.set(x - 0.02, 2.05, z + 0.3); f.rotation.y = Math.PI / 2; g.add(f);
   });
 
-  // floor arrows along the visitor route through the exhibition
-  const arrowTex = canvasTexture(128, 128, (c) => { c.fillStyle = SAFFRON; c.beginPath(); c.moveTo(64, 10); c.lineTo(112, 70); c.lineTo(82, 70); c.lineTo(82, 118); c.lineTo(46, 118); c.lineTo(46, 70); c.lineTo(16, 70); c.closePath(); c.fill(); });
-  const arrowGeo = new THREE.PlaneGeometry(0.8, 0.8); arrowGeo.rotateX(-Math.PI / 2);
-  const places = [];
-  for (let s = route.from; s < route.to; s += 3.2) { const p = route.at(s), q = route.at(s + 0.6); places.push([p.x, p.z, Math.atan2(q.x - p.x, -(q.z - p.z))]); }
-  const arrows = new THREE.InstancedMesh(arrowGeo, new THREE.MeshBasicMaterial({ map: arrowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), places.length);
-  const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
-  places.forEach(([x, z, yaw], i) => { q.setFromAxisAngle(up, -yaw); m4.compose(new THREE.Vector3(x, 0.16, z), q, one); arrows.setMatrixAt(i, m4); });
-  g.add(arrows);
 }
 
 export default {
