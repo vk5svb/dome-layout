@@ -145,6 +145,125 @@ export const BRAND = [
       { s: 62.5, w: 18, h: 8, bot: 1, kind: 'story', t: 'Earlier editions', no: 4 },
     ],
   },
+  // ---- walls added from the second pen-marked print (central corridor block and Podcast Rooms)
+  {
+    id: 'W8', name: 'RTD wall on the central corridor, south stretch', a: [354, 559.9], b: [354, 448.3], n: [1, 0], hFt: 10,
+    where: 'East wall of the RTD, from its entry corner up to the RTD exit door. Faces the 15′ central corridor.',
+    rows: [
+      ['Wall', '54 ft long × 10 ft high partition (height assumed)'],
+      ['Panels', '3 panels, 16′ wide × 7′ high. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', '2′ gap, 1′ margin at each end'],
+      ['Content idea', 'What the Round Table Deliberation is, today’s topics, and the delegates and moderators.'],
+      ['Add', 'Runner carpet 5′ wide along the corridor · rope posts beside the RTD exit door · planter in each gap between panels'],
+    ],
+    panels: ['RTD · Round Table Deliberation', 'Today’s deliberation topics', 'Delegates and moderators'].map((t, i) => ({ s: 1 + i * 18, w: 16, h: 7, bot: 1.5, kind: 'story', t, no: i + 1 })),
+  },
+  {
+    id: 'W9', name: 'Podcast Rooms wall', a: [346.1, 738.8], b: [346.1, 664.7], n: [-1, 0], hFt: 10,
+    where: 'West wall of Podcast Room 01 and 02, facing the open zone beside the 15′ west corridor.',
+    rows: [
+      ['Wall', '36 ft long × 10 ft high partition (height assumed) · 2 doors, one per room (door positions assumed)'],
+      ['Panels', 'One 11′ × 7′ panel between the doors and a 5′ × 7′ panel at each end. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', 'Set by the doors: 6″ clear of each door frame'],
+      ['Content idea', 'Centre: Vasudha Dialogues recording schedule. Ends: room name and “Recording in progress” notice.'],
+      ['Add', '“On air” light box (2′ × 1′) over each door · quiet-zone standee (3′ × 6′)'],
+    ],
+    panels: [
+      { s: 0.6, w: 5, h: 7, bot: 1.5, kind: 'story', t: 'Podcast Room 02', no: 1 },
+      { s: 12.5, w: 11, h: 7, bot: 1.5, kind: 'story', t: 'Vasudha Dialogues · recording schedule', no: 2 },
+      { s: 30.4, w: 5, h: 7, bot: 1.5, kind: 'story', t: 'Podcast Room 01', no: 3 },
+    ],
+  },
+  {
+    id: 'W10', name: 'GG Khand wall on the central corridor', a: [382.7, 517.0], b: [382.7, 434.4], n: [-1, 0], hFt: 10,
+    where: 'West wall of the GG Khand, on the right as visitors walk up the central corridor from the Buffer Zone.',
+    rows: [
+      ['Wall', '40 ft long × 10 ft high partition (height assumed) · 1 door (position assumed)'],
+      ['Panels', '2 panels, 15′ wide × 7′ high, one each side of the door. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', '1′ margin at each end · about 1′ clear of the door frame'],
+      ['Content idea', 'Gitarth Ganga: who we are, and publications and research.'],
+      ['Add', 'Room name sign (4′ × 1′) over the door · picture light above each panel'],
+    ],
+    panels: [
+      { s: 1.2, w: 15, h: 7, bot: 1.5, kind: 'story', t: 'Gitarth Ganga · who we are', no: 1 },
+      { s: 24.1, w: 15, h: 7, bot: 1.5, kind: 'story', t: 'Publications and research', no: 2 },
+    ],
+  },
+  {
+    id: 'W11', name: 'Sadhuji Khand and Sadhviji Khand wall', a: [382.7, 434.4], b: [382.7, 310.6], n: [-1, 0], hFt: 10,
+    where: 'West wall of the Sadhuji Khand and the Sadhviji Khand, on the east side of the central corridor.',
+    rows: [
+      ['Wall', '60 ft long × 10 ft high partition (height assumed) · 2 doors, one per room (positions assumed)'],
+      ['Panels', '4 panels, 10′ wide × 7′ high. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', '2′ between the two middle panels · about 1′ clear of each door frame'],
+      ['Content idea', 'Calm, text-light panels: the theme line, Dhruv Tatvam, and two quote panels.'],
+      ['Add', 'Room name sign (4′ × 1′) over each door · “Silence please” standee (3′ × 6′) · planter in the gap between the two middle panels'],
+    ],
+    panels: [
+      { s: 1.2, w: 10, h: 7, bot: 1.5, kind: 'story', t: 'Vasudhaiva Kutumbakam Ki Oar', no: 1 },
+      { s: 19.2, w: 10, h: 7, bot: 1.5, kind: 'story', t: 'Dhruv Tatvam', no: 2 },
+      { s: 31.2, w: 10, h: 7, bot: 1.5, kind: 'story', t: 'Quote panel', no: 3 },
+      { s: 49.0, w: 10, h: 7, bot: 1.5, kind: 'story', t: 'Quote panel', no: 4 },
+    ],
+  },
+  {
+    id: 'W12', name: 'RTD wall on the central corridor, north stretch', a: [354, 431.8], b: [354, 372.5], n: [1, 0], hFt: 10,
+    where: 'East wall of the RTD, from the RTD exit door up to the Sahebji Room corner.',
+    rows: [
+      ['Wall', '28.5 ft long × 10 ft high partition (height assumed)'],
+      ['Panels', '2 panels, 12′ wide × 7′ high. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', '2′ gap, 1′4″ margin at each end'],
+      ['Content idea', 'Outcomes of the deliberations (Dhruv Patra) and a look back at earlier Round Tables.'],
+      ['Add', 'Planter in the gap between the panels · picture light above each panel'],
+    ],
+    panels: [
+      { s: 1.35, w: 12, h: 7, bot: 1.5, kind: 'story', t: 'Dhruv Patra · outcomes', no: 1 },
+      { s: 15.35, w: 12, h: 7, bot: 1.5, kind: 'story', t: 'Earlier Round Tables', no: 2 },
+    ],
+  },
+  {
+    id: 'W13', name: 'Sahebji Room wall', a: [354, 372.5], b: [354, 309.6], n: [1, 0], hFt: 10,
+    where: 'East wall of the Sahebji Room, on the west side of the central corridor.',
+    rows: [
+      ['Wall', '30.5 ft long × 10 ft high partition (height assumed) · 1 door (position assumed)'],
+      ['Panels', '2 panels, 10′ wide × 7′ high, one each side of the door. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', 'About 1′ margin at each end and 1′ clear of the door frame'],
+      ['Content idea', 'Guidance and blessings, and the story of Gitarth Ganga. Keep these panels calm and uncluttered.'],
+      ['Add', 'Room name sign (4′ × 1′) over the door · picture light above each panel · no standees here, keep the door clear'],
+    ],
+    panels: [
+      { s: 1.2, w: 10, h: 7, bot: 1.5, kind: 'story', t: 'Guidance and blessings', no: 1 },
+      { s: 19.3, w: 10, h: 7, bot: 1.5, kind: 'story', t: 'The story of Gitarth Ganga', no: 2 },
+    ],
+  },
+  {
+    id: 'W14', name: 'VIP Lounge and VIP Washroom wall', a: [354, 309.6], b: [354, 203.6], n: [1, 0], hFt: 10,
+    where: 'East wall of the VIP Lounge and Dining and the VIP Washroom, on the west side of the central corridor.',
+    rows: [
+      ['Wall', '51.5 ft long × 10 ft high partition (height assumed) · VIP Lounge door (position assumed)'],
+      ['Panels', 'One 15′ × 7′ panel before the door and two 12′ × 7′ panels after it. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', '2′ gap between the two 12′ panels · 1′ clear of the door frame'],
+      ['Content idea', 'A welcome to distinguished guests, supporters and partners, and VK 1.0 to VK 4.0 in pictures.'],
+      ['Add', 'Rope posts and a welcome standee (3′ × 6′) at the VIP Lounge door · planter in the gap between the two 12′ panels'],
+    ],
+    panels: [
+      { s: 1.35, w: 15, h: 7, bot: 1.5, kind: 'story', t: 'Welcome, distinguished guests', no: 1 },
+      { s: 24.5, w: 12, h: 7, bot: 1.5, kind: 'story', t: 'Supporters and partners', no: 2 },
+      { s: 38.5, w: 12, h: 7, bot: 1.5, kind: 'story', t: 'VK 1.0 to VK 4.0 in pictures', no: 3 },
+    ],
+  },
+  {
+    id: 'W15', name: 'Service wall beside the Maintenance Room', a: [406.4, 251.6], b: [406.4, 203.6], n: [-1, 0], hFt: 10,
+    where: 'West face of the long service box between the Maintenance Room and the Sadhviji Wada. It faces the wide end of the central corridor.',
+    rows: [
+      ['Wall', '23 ft long × 3′6″ deep. The source plan draws it as a red box with no height; it is shown 10 ft high here (assumed).'],
+      ['Panels', 'One panel, 20′ wide × 7′ high. Bottom edge 1′6″ above the floor.'],
+      ['Space between panels', '1′7″ margin at each end'],
+      ['Content idea', 'Programme at a glance for the day, so guests leaving the VIP Lounge and the rooms see it.'],
+      ['Add', 'Planter at the north end · uplighter at each end'],
+    ],
+    panels: [{ s: 1.6, w: 20, h: 7, bot: 1.5, kind: 'story', t: 'Programme at a glance', no: 1 }],
+  },
 ];
 BRAND.forEach((w) => { w.lenFt = Math.round(ft(Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1])) * 2) / 2; });
 
@@ -309,6 +428,7 @@ export function buildDecor(ctx, route) {
   [1050.6, 942.3, 867.6, 753.0, 678.2].forEach((y) => spots.push([W - 0.6, Z(y) + 0.5]));
   spots.push([X(444), Z(1063)], [X(596), Z(1063)], [X(306), Z(1063)], [X(429.5), Z(301)], [X(612.5), Z(301)], [X(333.5), Z(566)], [X(358), Z(566)],
     [X(426), Z(524)], [X(426), Z(592)], [gx0 - 1.3, DEP + 1.6], [gx1 + 1.3, DEP + 1.6], [X(360), Z(662)], [X(432), Z(592.5)], [X(578), Z(593)]);
+  [[357.5, 522.7], [357.5, 485.5], [357.5, 402.2], [357.5, 232.1], [379.2, 372.0], [402.8, 204.6]].forEach(([px, py]) => spots.push([X(px), Z(py)]));
   const pot = new THREE.CylinderGeometry(0.3, 0.22, 0.5, 12); pot.translate(0, 0.25, 0);
   const leaf = new THREE.SphereGeometry(0.5, 10, 8); leaf.scale(1, 1.25, 1); leaf.translate(0, 1.1, 0);
   const pots = new THREE.InstancedMesh(pot, mat('#3a3a44'), spots.length), leaves = new THREE.InstancedMesh(leaf, mat('#3f8f4f', { flatShading: true }), spots.length);
@@ -353,6 +473,7 @@ export function buildDecor(ctx, route) {
   box(g, scx + 7.2, sz + 3.6, sy, 0.65, 1.15, 0.5, mat('#5a3a1e'));
   box(g, scx, Z(D.STAGE[3]) + 0.22, 0, X(D.STAGE[2]) - X(D.STAGE[0]) - 4, 0.32, 0.35, mat('#3f8f4f', { flatShading: true }));
   runner(X(521.8), Z(303), Z(588), 2.2, '#b8892f');
+  runner(X(368), Z(206), Z(556), 1.5, '#9c2a22');
 
   // room backdrops
   const backdrop = (px, py, nx, nz, wFt, hFt, text, sub) => {
