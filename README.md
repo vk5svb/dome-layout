@@ -9,7 +9,7 @@ Two interactive 3D layouts of the Freedom Park dome, behind one start page.
 | `naveed/index.html` | **Naveed model** – from the Sweet Home 3D layout "VK 5.0 Layout 3D" (3 Dec 2026) |
 
 Each model has: 3D model, walk-through, guided tour (0.5x to 2x, eye level or top view),
-click-to-inspect for every area and wall, and a branding plan for walls W1 to W7.
+click-to-inspect for every area and wall, and a branding plan for walls W1 to W15.
 
 ## Files
 - `three.min.js` – the 3D library (three.js r128, MIT licence, see `THREE-LICENSE.txt`); both models load it
