@@ -277,7 +277,7 @@ export const BRAND = [
       ['Panels', '11 panels, 16′ wide × 8′ high. Bottom edge 2′ above the floor.'],
       ['Space between panels', '2′ gap, 1′ margin at each end'],
       ['Content idea', 'An arrival walk: welcome, dates, venue map, programme, speakers, then signs to the Media rooms, First Aid, Podcast Rooms and the RTD.'],
-      ['Add', 'Planters at every third gap · a 2′ × 7′ direction totem at each end'],
+      ['Add', 'Planter in the gap after every third panel (after panels 3, 6 and 9) · a 2′ × 7′ direction totem at each end'],
     ],
     panels: ARRIVAL.map((t, i) => ({ s: 1 + i * 18, w: 16, h: 8, bot: 2, kind: i === 2 ? 'map' : 'story', t, no: i + 1 })),
   },
@@ -546,7 +546,8 @@ function buildDecor(ctx, route) {
 
   // planters
   const spots = [[8.9, 31.2], [8.9, 48.2], [11.6, 7.0], [11.6, 20.9], [5.2, 1.7], [5.2, 22.9], [3.2, 24.6], [3.2, 35.4]];
-  for (let x = 24; x < 66; x += 16.5) spots.push([x, 1.45]);
+  // W3: one planter in the 2 ft gap after every third panel (after panels 3, 6 and 9), 54, 108 and 162 ft from the wall start
+  [54, 108, 162].forEach((ft) => { const d = ft * 0.3048; spots.push([4.91 + d * 0.99999, 1.02 - d * 0.00509 + 0.45]); });
   spots.push([85.2, 51.15], [96.15, 51.15], [107.1, 51.15]);
   spots.push([80.2, 24.4], [80.2, 47.9], [118.9, 25.9], [118.9, 49.3], [83.4, 13.6], [109.2, 16.75], [136, 13.6]);
   spots.push([88.3, 13.55], [98.7, 13.55], [139.65, 23.6], [144.52, 23.6]);
