@@ -1,32 +1,37 @@
-# VK 5.0 venue models
+# VK 5.0 final layout – 3D venue viewer
 
-Two interactive 3D layouts of the Freedom Park dome, behind one start page.
+One interactive 3D model of the Freedom Park dome layout, built from the Sweet Home 3D project
+"VK 5.0 Layout 3D" as printed on "VK 5.0 Final Layout" (5 Dec 2026).
 
-| Page | What it is |
-|---|---|
-| `index.html` | Start page with the two options |
-| `abhishekh/index.html` | **Abhishekh model** – from the Freedom Park dome plan, Option 01 (15 Nov 2026) |
-| `naveed/index.html` | **Naveed model** – from the Sweet Home 3D layout "VK 5.0 Layout 3D" (3 Dec 2026) |
-
-Each model has: 3D model, walk-through, guided tour (0.5x to 2x, eye level or top view),
-click-to-inspect for every area and wall, and a branding plan for walls W1 to W15.
+`index.html` is the whole site. It has:
+- 3D model with Overview and Plan view
+- Walk through (eye level or top view, with a mini-map)
+- Guided tour of 45 stops, speed 0.5x to 2x
+- Click any area or wall to see it on its own
+- Branding plan for walls W1 to W15, accessories, and blue visitor-flow arrows
+- Tick boxes for Names, Branding, Décor and Seating
 
 ## Files
-- `three.min.js` – the 3D library (three.js r128, MIT licence, see `THREE-LICENSE.txt`); both models load it
-- `thumbs/` – preview pictures for the start page
+- `index.html` – the viewer (the 3D layout is embedded in it)
+- `three.min.js` – the 3D library (three.js r128, MIT licence, see `THREE-LICENSE.txt`); must sit next to `index.html`
 - `source/` – editable source code; not needed for hosting
 
 ## Deploy on Vercel
-1. Put these files in a GitHub repository with `index.html` at the top level.
+1. Unzip. Put these files in a GitHub repository with `index.html` at the top level.
 2. In Vercel: Add New > Project > import the repository.
 3. Framework Preset: **Other**. Leave Build Command and Output Directory empty. Deploy.
 
-## Change a model later (optional)
+To update the site later, replace the files in the repository and push; Vercel redeploys by itself.
+
+## Change the model later (optional)
 ```
 cd source
 npm install
-npm run build      # writes source/out/site (the pages) and source/out/standalone
+npm run build      # writes source/out/site/index.html, source/out/site/three.min.js and source/out/standalone.html
 ```
-Then copy `source/out/site/abhishekh/index.html` and `source/out/site/naveed/index.html` over the ones here.
-- Abhishekh layout and tour: `source/src/data.js`; branding and decor: `source/src/brand.js`
-- Naveed names, tour, branding and decor: `source/src/models/naveed.js`; its 3D layout file: `source/naveed.glb`
+Then copy `source/out/site/index.html` over the `index.html` here.
+- Names, door signs, tour stops, branding walls, flow arrows and decor: `source/src/models/final.js`
+- Panel artwork and wall badges: `source/src/panels.js`
+- Viewer (modes, tour player, mini-map, click-to-inspect): `source/src/app.js`
+- 3D layout file: `source/final.glb`. It is made from the unzipped Sweet Home 3D project with
+  `python3 source/tools/sh3d2glb.py <unzipped folder> final.glb info.json`
