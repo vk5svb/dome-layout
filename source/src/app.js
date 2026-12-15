@@ -41,7 +41,7 @@ export function start(model) {
   const refreshShadows = () => { renderer.shadowMap.needsUpdate = true; dirty = true; };
 
   // ---- name tags that always face the camera (used from far away and in top view)
-  const TAGS = model.TAGS;
+  const TAGS = window.matchMedia('(max-width: 760px)').matches ? model.TAGS.filter((t) => t[2]) : model.TAGS;   // fewer name tags on a phone
   TAGS.forEach(([text, [px, py], pen]) => {
     let aspect = 4;
     const tex = canvasTexture(640, 96, (g, w, h) => {
@@ -292,8 +292,8 @@ export function start(model) {
       const back = f.key.endsWith('-out') ? 0.3 : w.back !== undefined ? w.back : ['W1', 'W3', 'W6'].includes(w.id) ? 0.4 : 0.2, front = 1.9;
       const xs = [ax + f.n[0] * front, ax - f.n[0] * back, bx + f.n[0] * front, bx - f.n[0] * back], zs = [az + f.n[1] * front, az - f.n[1] * back, bz + f.n[1] * front, bz - f.n[1] * back];
       const alongX = Math.abs(bx - ax) > 0.01, e = 0.5;
-      items.push({ type: 'wall', key: f.key, wall: w, group: 'Walls with branding', name: `${w.id} · ${f.label}`, chip: w.id, n: f.n,
-        sub: `${w.lenFt} ft long · ${w.hFt} ft high · ${f.panels.length} panels`, h: w.hFt * FTM + 0.5, pad: 0,
+      items.push({ type: 'wall', key: f.key, wall: w, group: 'Content plan', name: `${w.id} · ${f.label}`, chip: w.id, n: f.n,
+        sub: w.note || `${w.lenFt} ft long · ${f.panels.length} panel${f.panels.length === 1 ? '' : 's'}`, h: w.hFt * FTM + 0.5, pad: 0,
         rect: [Math.min(...xs) - (alongX ? e : 0), Math.min(...zs) - (alongX ? 0 : e), Math.max(...xs) + (alongX ? e : 0), Math.max(...zs) + (alongX ? 0 : e)] });
     });
   });

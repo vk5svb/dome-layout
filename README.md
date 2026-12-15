@@ -1,37 +1,30 @@
-# VK 5.0 final layout – 3D venue viewer
+# VK 5.0 – Freedom Park Dome, 3D venue viewer
 
-One interactive 3D model of the Freedom Park dome layout, built from the Sweet Home 3D project
-"VK 5.0 Layout 3D" as printed on "VK 5.0 Final Layout" (5 Dec 2026).
+Interactive 3D model of the dome layout, built from the CAD drawing "FREEDOM PARK DOME FP" (PDF dated 10 Dec 2026),
+with the content plan from the hand-marked prints.
 
-`index.html` is the whole site. It has:
-- 3D model with Overview and Plan view
-- Walk through (eye level or top view, with a mini-map)
-- Guided tour of 45 stops, speed 0.5x to 2x
-- Click any area or wall to see it on its own
-- Branding plan for walls W1 to W15, accessories, and blue visitor-flow arrows
-- Tick boxes for Names, Branding, Décor and Seating
+`index.html` is the whole site:
+- Explore (3D or Plan), Walk (eye level or top view, with a mini-map) and Tour (39 stops, speed 0.5x to 2x)
+- Click any area, wall or standee to see it on its own
+- List: every place, the content plan (W1 to W13, S1 to S3) and notes
+- Show: tick boxes for names, content panels, flow arrows and decor, seating
 
 ## Files
-- `index.html` – the viewer (the 3D layout is embedded in it)
+- `index.html` – the viewer
 - `three.min.js` – the 3D library (three.js r128, MIT licence, see `THREE-LICENSE.txt`); must sit next to `index.html`
-- `source/` – editable source code; not needed for hosting
+- `source/` – editable source; not needed for hosting
 
 ## Deploy on Vercel
-1. Unzip. Put these files in a GitHub repository with `index.html` at the top level.
-2. In Vercel: Add New > Project > import the repository.
-3. Framework Preset: **Other**. Leave Build Command and Output Directory empty. Deploy.
+1. Unzip. Put these files in a GitHub repository with `index.html` at the top level (or replace the files in your existing repository).
+2. In Vercel: Add New > Project > import the repository. Framework Preset: **Other**. Leave Build Command and Output Directory empty. Deploy.
 
-To update the site later, replace the files in the repository and push; Vercel redeploys by itself.
-
-## Change the model later (optional)
+## Change it later (optional)
 ```
 cd source
 npm install
-npm run build      # writes source/out/site/index.html, source/out/site/three.min.js and source/out/standalone.html
+npm run build      # writes source/out/site/index.html and source/out/standalone.html
 ```
-Then copy `source/out/site/index.html` over the `index.html` here.
-- Names, door signs, tour stops, branding walls, flow arrows and decor: `source/src/models/final.js`
-- Panel artwork and wall badges: `source/src/panels.js`
-- Viewer (modes, tour player, mini-map, click-to-inspect): `source/src/app.js`
-- 3D layout file: `source/final.glb`. It is made from the unzipped Sweet Home 3D project with
-  `python3 source/tools/sh3d2glb.py <unzipped folder> final.glb info.json`
+- Names, door signs, tour stops, content walls, flow arrows: `source/src/models/dome.js`
+- Geometry read from the drawing: `source/src/plan.json`. To rebuild it from a new PDF of the same drawing:
+  `python3 source/tools/extract.py layout.pdf raw.json` then `python3 source/tools/plan.py raw.json source/src/plan.json`
+  (needs pymupdf, numpy, scipy, pillow; room names and content positions in `dome.js` are set by hand).

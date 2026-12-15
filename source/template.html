@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{PAGE_TITLE}}</title>
+<meta name="claude:search" content="A 3D model of the VK 5.0 venue layout inside the Freedom Park dome. Explore it in 3D or plan view, walk through it, or play a guided tour along the visitor route, and click any room, wall or standee to see it on its own. A coloured floor plan with rooms, corridors, seating, showcases and numbered content walls. Also called a venue walkthrough or event floor-plan viewer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
 <style>
@@ -147,48 +148,75 @@ body[data-mode="model"] #mini { display: none; }
   .speed input { width: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+/* ---- one slim bar: title, mode, view, Show (layers), List. Everything else opens on demand. ---- */
+.topbar { top: 10px; left: 10px; flex-direction: row; align-items: center; gap: 8px; padding: 6px 8px; flex-wrap: wrap; }
+.topbar h1 { font: 400 17px/1 var(--display); margin: 0 4px 0 2px; color: var(--ink); white-space: nowrap; }
+.seg button { padding: 6px 11px; }
+.pop { position: relative; }
+.pop summary { list-style: none; cursor: pointer; user-select: none; }
+.pop summary::-webkit-details-marker { display: none; }
+.pop[open] summary { background: var(--soft); }
+.pop .layers { position: absolute; top: calc(100% + 8px); left: 0; flex-direction: column; gap: 8px; padding: 10px 12px; white-space: nowrap; justify-content: flex-start; z-index: 6; }
+#panel { top: 62px; left: 10px; bottom: 12px; width: 340px; z-index: 5; }
+#caption, #selcard { top: 62px; }
+#mini { top: 62px; right: 10px; padding: 4px; }
+#mini canvas { max-height: 130px; }
+#caption { max-width: min(520px, calc(100% - 560px)); }
+@media (max-width: 1000px) { #caption { max-width: calc(100% - 24px); } }
+#mini figcaption { font-size: 10px; max-width: none; padding-top: 2px; }
+#dock { bottom: 10px; padding: 7px 12px; }
+body[data-mode="model"] #dock { animation: fadeout 0.6s ease 7s forwards; }
+@keyframes fadeout { to { opacity: 0; visibility: hidden; } }
+body[data-mode="walk"] .dock-walk .hint { animation: fadeout 0.6s ease 9s forwards; }
+#tour-time { display: none; }
+#tour-scrub { width: min(200px, 50vw); }
+.speed input { width: 84px; }
+@media (max-width: 760px) {
+  .topbar { right: 10px; }
+  .pop .layers { display: flex; }
+  #panel { top: 104px; }
+  #caption, #selcard { top: 104px; }
+  .topbar h1 { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { body[data-mode="model"] #dock { animation-duration: 0.01s; } }
 </style>
 </head>
 <body data-mode="model" data-view="eye">
 <div id="stage"><canvas id="view" tabindex="0" aria-label="3D model of the VK 5.0 venue at the Freedom Park dome"></canvas></div>
 
 <header class="topbar card">
-  <div class="title"><h1>{{TITLE}}</h1><span>{{SUBTITLE}}</span>{{BACK}}</div>
-  <div class="row">
-    <div class="seg" role="group" aria-label="Mode">
-      <button type="button" data-mode="model" aria-pressed="true">3D model</button>
-      <button type="button" data-mode="walk" aria-pressed="false">Walk through</button>
-      <button type="button" data-mode="tour" aria-pressed="false">Guided tour</button>
-    </div>
-    <button type="button" class="ghost" id="panel-toggle" aria-expanded="true" aria-controls="panel">Places and branding</button>
+  <h1 title="{{SUBTITLE}}">{{TITLE}}</h1>
+  <div class="seg" role="group" aria-label="Mode">
+    <button type="button" data-mode="model" aria-pressed="true" title="Look at the whole model, turn and zoom">Explore</button>
+    <button type="button" data-mode="walk" aria-pressed="false" title="Walk through at eye level or from above">Walk</button>
+    <button type="button" data-mode="tour" aria-pressed="false" title="Guided tour along the visitor route">Tour</button>
   </div>
+  <div class="seg only-model" role="group" aria-label="View">
+    <button type="button" id="view-overview" title="Overview">3D</button>
+    <button type="button" id="view-plan" title="Plan view from above">Plan</button>
+  </div>
+  <div class="seg only-walk" role="group" aria-label="View">
+    <button type="button" data-view="eye" aria-pressed="true">Eye level</button>
+    <button type="button" data-view="top" aria-pressed="false">Top</button>
+  </div>
+  <button type="button" class="ghost only-top" id="zoom-in" aria-label="Zoom in">+</button>
+  <button type="button" class="ghost only-top" id="zoom-out" aria-label="Zoom out">−</button>
+  <details class="pop">
+    <summary class="ghost">Show</summary>
+    <div class="layers card">
+      <label><input type="checkbox" id="layer-names" checked> Names</label>
+      <label><input type="checkbox" id="layer-brand" checked> Content panels</label>
+      <label><input type="checkbox" id="layer-decor" checked> Flow arrows and décor</label>
+      <label><input type="checkbox" id="layer-seats" checked> Seating</label>
+    </div>
+  </details>
+  <button type="button" class="ghost" id="panel-toggle" aria-expanded="false" aria-controls="panel">List</button>
 </header>
-
-<div class="viewbar card">
-  <div class="row only-model">
-    <button type="button" class="ghost" id="view-overview">Overview</button>
-    <button type="button" class="ghost" id="view-plan">Plan view</button>
-  </div>
-  <div class="row only-walk">
-    <div class="seg" role="group" aria-label="View">
-      <button type="button" data-view="eye" aria-pressed="true">Eye level</button>
-      <button type="button" data-view="top" aria-pressed="false">Top view</button>
-    </div>
-    <button type="button" class="ghost only-top" id="zoom-in" aria-label="Zoom in">+</button>
-    <button type="button" class="ghost only-top" id="zoom-out" aria-label="Zoom out">−</button>
-  </div>
-  <div class="layers">
-    <label><input type="checkbox" id="layer-names" checked> Names</label>
-    <label><input type="checkbox" id="layer-brand" checked> Branding</label>
-    <label><input type="checkbox" id="layer-decor" checked> Décor</label>
-    <label><input type="checkbox" id="layer-seats" checked> Seating</label>
-  </div>
-</div>
-
-<aside id="panel" class="card" data-open="true">
+<aside id="panel" class="card" data-open="false">
   <div class="tabs" role="tablist">
     <button type="button" role="tab" data-tab="places" aria-selected="true">Places</button>
-    <button type="button" role="tab" data-tab="brand" aria-selected="false">Branding plan</button>
+    <button type="button" role="tab" data-tab="brand" aria-selected="false">Content plan</button>
     <button type="button" role="tab" data-tab="notes" aria-selected="false">Notes</button>
   </div>
   <div class="tabpane" id="tab-places">
@@ -196,7 +224,7 @@ body[data-mode="model"] #mini { display: none; }
     <ul id="places"></ul>
   </div>
   <div class="tabpane" id="tab-brand" hidden>
-    <p class="lede">Suggestions for walls W1 to W15, carried over from the earlier models and re-fitted to the final layout. Each wall has an orange line and a W number in the model. Panel artwork shown is a placeholder; swap in the VK 5.0 brand designs.</p>
+    <p class="lede">What goes where, taken from your hand-marked prints. Each place has an orange line and a number in the model. Panel artwork is a placeholder; sizes and counts are a first layout to react to.</p>
     <div id="brand-list" style="display:grid;gap:10px"></div>
 {{ACCESSORIES}}
   </div>
@@ -211,17 +239,17 @@ body[data-mode="model"] #mini { display: none; }
     <button type="button" class="ghost" id="sel-prev" aria-label="Previous area or wall">◀</button>
     <button type="button" class="ghost" id="sel-next" aria-label="Next area or wall">▶</button>
     <label class="only"><input type="checkbox" id="sel-only" checked> Show only this</label>
-    <button type="button" class="ghost" id="sel-details" hidden>Branding details</button>
+    <button type="button" class="ghost" id="sel-details" hidden>Details</button>
     <button type="button" class="primary" id="sel-clear">Whole venue</button>
   </div>
 </div>
 
 <div id="caption" class="card" hidden><div id="cap-step"></div><div id="cap-name"></div><div id="cap-sub"></div></div>
 
-<figure id="mini" class="card"><canvas id="mini-canvas" role="img" aria-label="Map of the venue with the tour route and your position"></canvas><figcaption>Red arrow is you. Click the map to move.</figcaption></figure>
+<figure id="mini" class="card"><canvas id="mini-canvas" role="img" aria-label="Map of the venue with the tour route and your position"></canvas><figcaption>You are the red arrow · click to move</figcaption></figure>
 
 <div id="dock" class="card">
-  <div class="dock-part dock-model"><span class="hint">Click any area or wall to see it on its own · drag to turn · scroll or pinch to zoom · right-drag to slide</span></div>
+  <div class="dock-part dock-model"><span class="hint">Click anything to see it on its own · drag to turn · scroll to zoom</span></div>
   <div class="dock-part dock-walk">
     <div class="pad" aria-label="Walk controls">
       <button type="button" class="u" data-key="up" aria-label="Forward">▲</button>
@@ -229,7 +257,7 @@ body[data-mode="model"] #mini { display: none; }
       <button type="button" class="d" data-key="down" aria-label="Back">▼</button>
       <button type="button" class="r" data-key="right" aria-label="Turn right">▶</button>
     </div>
-    <span class="hint">Arrow keys or W A S D to walk · Shift to hurry · drag to look · click the floor to walk there</span>
+    <span class="hint">Arrow keys to walk · drag to look · click the floor to go there</span>
   </div>
   <div class="dock-part dock-tour">
     <button type="button" class="ghost" id="tour-prev" aria-label="Previous stop">◀ Prev</button>
