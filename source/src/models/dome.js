@@ -54,6 +54,7 @@ PLAN.walls.push(
 PLAN.thin.push([122.16, 17.27, 129.2, 17.27], [122.16, 20.29, 129.2, 20.29], [129.2, 17.27, 129.2, 20.29]);
 // Media byte room: closed on the corridor side of the lounge so the six spots stay inside it
 PLAN.thin.push([53.07, 10.37, 56.12, 10.37]);
+PLAN.thin.push([55.7, 12.1, 55.7, 17.6]);            // wall facing spots 4 to 6, so those three boxes are enclosed on the far side
 PLAN.walls.push([53.41, 4.58, 55.46, 4.74]);        // the entry from the 8 ft corridor into the Media Lounge is closed
 openH(10.37, 54.7, 56.1);                           // gate gap on the way out of the Media Lounge towards the Sabha, closed by a gate (drawn in buildVenue)
 // Multipurpose Room: no way in from the Mountain Area. The way in and out is from the end of the corridor, beside the shoe rack
@@ -349,10 +350,9 @@ function buildVenue(ctx) {
     [31.9, 33.8, 35.7, 37.6, 39.5].forEach((x) => { desk(x, 9.63, 1.8, 0.6); [-0.5, 0.5].forEach((o) => chair(x + o, 8.9, 0, -1)); });
     desk(40.11, 6.9, 0.6, 1.8); [6.5, 7.3].forEach((z) => chair(39.4, z, -1, 0));
     flatLabel(ctx.groups.labels, 'Tables and chairs wall to wall', '', 35.3, 7.3, 5.2, 0.6, false, { y: 0.05 }); }
-  // Media Lounge: gate on the way out towards the Sabha (shown closed-able, leaf swung back against the post)
+  // Media Lounge: open gate (posts and beam, no door leaf) between spots 1 to 3 and spots 4 to 6, the way out that connects to the Sabha
   { const gm = mat('#7a1f3d'), leaf = mat('#7a1f3d', { transparent: true, opacity: 0.55 });
     [54.7, 56.1].forEach((x) => box(venue, x, 10.37, 0, 0.12, 2.1, 0.12, gm)); box(venue, 55.4, 10.37, 2.0, 1.52, 0.1, 0.12, gm);
-    box(venue, 54.78, 11.1, 0.1, 0.05, 1.7, 1.3, leaf);
     flatLabel(ctx.groups.labels, 'Gate', 'towards the Sabha', 55.4, 11.9, 2.2, 0.5, false, { y: 0.05 }); }
   // Podcast Rooms: the session is held against the wall on the main gate side of each room, so the set sits in front of that wall and faces the camera side
   { const sg = ctx.groups.chairs, arm = mat('#5b4a8a'), tab = mat('#b98a55');
