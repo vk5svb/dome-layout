@@ -22,7 +22,25 @@ const ACC = `    <h2>Also shown</h2>
     <h2>For every design</h2>
     <ul><li>Your note: make the designs and text in Hindi, English and Kannada.</li></ul>
 `;
-const NOTES = `    <h2>What comes from where</h2>
+const NOTES = `    <h2>VIP Lounge arrangement (18 Dec 2026)</h2>
+    <ul>
+      <li>Room inside: 39′0″ × 37′8″ (about 1,470 sq ft). Guest entry by the Sahebji Khand side door, service entry by the Store Room side door.</li>
+      <li>Round tables: 6 (T1 to T6), 3 ft dia, 4 chairs each = 24 seats. With chairs a table takes a 7 ft circle. Tables sit 10 ft centre to centre, so there is at least 3 ft clear between seated guests (a normal banquet leaves about 1′6″).</li>
+      <li>Counter tables: 10 (C1 to C10), 6 × 3 ft, read as food and service counters. Five along the first wall (W8) and five along the Store Room wall, in place of the 4 food counters drawn. Staff lane behind: 3 ft and 2′10″. Guest queue space in front: 4 ft.</li>
+      <li>Lounge corner: TV unit 6′ × 1′6″ with a 55-inch TV on the Sahebji Khand wall, two 3-seater sofas 7′ × 3′ in an L, coffee table 3′ × 1′6″. Sofa to TV about 6 ft.</li>
+      <li>Hand wash basin 2′ × 1′8″ with a mirror, by the guest entry, with 3′3″ standing space. Needs a water line and drain, or a self-contained portable basin.</li>
+      <li>Herbal tea stall kept where drawn, between the two doors.</li>
+    </ul>
+    <h2>VIP Lounge: plus and minus</h2>
+    <ul>
+      <li>20 round tables do not fit in this room. The empty room alone holds about 16 at this exclusive spacing, or about 21 at normal banquet spacing.</li>
+      <li>With everything asked for inside, 6 tables fit at 10 ft centre to centre, 7 at normal banquet spacing (8 ft).</li>
+      <li>Counters served from the front (no staff lane behind): about 7 exclusive or 9 normal.</li>
+      <li>Counters moved out of the room (for example into the Store Room, 38 × 12 ft, next door): about 12 exclusive or 16 normal.</li>
+      <li>For 20 exclusive tables the lounge needs about 2,000 sq ft of seating space, roughly twice this room.</li>
+      <li>W8 and W9 panels start 1′6″ to 2 ft above the floor. With counters on W8 and the TV unit on W9, those panels should start about 4 ft up.</li>
+    </ul>
+    <h2>What comes from where</h2>
     <ul>
       <li>Walls, partitions, doors, corridors, columns, chairs, sofas, counters, showcases and the flow arrows are read straight from the CAD drawing “FREEDOM PARK DOME FP”, PDF dated 10 Dec 2026. The plan view here is that drawing turned a quarter turn, with the Main Entry on the left.</li>
       <li>Content panels, standees and frames come from the notes on your four hand-marked prints. Sizes, counts and exact positions are a first layout for you to correct.</li>

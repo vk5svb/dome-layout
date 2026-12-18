@@ -34,7 +34,7 @@ export const AREAS = [
   A('Shoe Stall', '8 × 12 ft', [76.3, 6.6, 78.8, 10.3], R, { c: '#f3b08a', w: 2.3 }),
   A('Session Hall', 'Printed “Section Hall 38′ × 90′” · 90 chairs and a table for 12 drawn, Sahebji and Sadhvi ji seating along the side walls · your note: about 250 people', [78.9, 1.7, 106.0, 13.2], R, { c: '#ffe6bd', pen: true, at: [92.5, 10.4], w: 11, y: 0.03 }),
   A('Sahebji Khand', '38 × 30 ft', [106.2, 1.7, 115.3, 13.2], R, { c: '#ffe6bd' }),
-  A('VIP Lounge and Dining', '38 × 40 ft · food counter (6 × 3 ft, 4 nos.) and herbal tea stall', [115.5, 1.7, 127.4, 13.2], R, { c: '#c5c7fb', at: [120.6, 9.6], w: 8 }),
+  A('VIP Lounge and Dining', '39′ × 37′8″ inside · 6 round tables (3 ft dia, 4 chairs each, 10 ft centre to centre) · 10 counter tables 6 × 3 ft · 2 sofas with a TV unit · hand wash basin · herbal tea stall', [115.5, 1.7, 127.4, 13.2], R, { c: '#c5c7fb', at: [121.5, 7.33], w: 2.9 }),
   A('Store Room', '38 × 12 ft', [127.5, 1.7, 131.2, 13.2], R, { c: '#f3b08a' }),
   A('Washroom', '39′6″ × 66′', [131.3, 0.55, 151.4, 12.6], R, { c: '#efefef', at: [141.3, 6.6], w: 7 }),
   A('Maintenance Room (east)', '16′4″ × 48′', [131.3, 17.9, 145.9, 22.8], R, { c: '#e4e2dc', label: 'Maintenance Room' }),
@@ -84,7 +84,7 @@ export const TAGS = [
 const HALLSTAGE = [115.6, 29.2, 121.7, 47.5], INTROSTAGE = [27.1, 11.3, 30.0, 21.2];
 const DESK_Z = [6.86, 9.45, 12.04, 14.63, 17.22, 19.81];           // six registration counters, 4′10″ apart
 const COUNTERS = [                                                  // x0,z0,x1,z1, height, colour, sign
-  [122.18, 12.05, 124.76, 13.1, 1.0, '#b98a55', 'Herbal tea stall'], [125.59, 2.6, 126.5, 9.93, 0.9, '#b98a55', 'Food counter'],
+  [122.18, 12.05, 124.76, 13.1, 1.0, '#b98a55', 'Herbal tea stall'],
   [145.94, 17.98, 146.83, 22.8, 1.5, '#8a6a4a', 'Shoe rack'], [69.11, 31.89, 69.9, 36.16, 0.76, '#b98a55', 'Table for Jakhi'],
   [68.07, 16.85, 78.86, 18.08, 1.5, '#8a6a4a', 'Shoe rack'], [73.28, 46.24, 80.29, 47.49, 1.5, '#8a6a4a', 'Shoe rack'],
   [69.2, 23.6, 71.8, 27.6, 1.0, '#2fc9c2', 'Drinking water'], [69.2, 42.0, 71.8, 46.0, 1.0, '#2fc9c2', 'Drinking water'],
@@ -124,6 +124,69 @@ function buildShowcase(venue, ctx, n) {
   segWall(venue, ctx, ...back, H_SHOW, blue, 0.1, 0.15); wings.forEach((w) => segWall(venue, ctx, ...w, H_SHOW, wing, 0.08, 0.15));
   face = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 2.5), new THREE.MeshBasicMaterial({ map: signTexture('Showcase ' + n, { w: 740, h: 250, bg: '#27306b', font: DISPLAY, weight: 400, sub: '20′ × 40′' }) }));
   face.position.set(cx, 2.1, cz); face.rotation.y = rot; venue.add(face);
+}
+
+// ---------------------------------------------------------------- VIP Lounge and Dining arrangement (18 Dec 2026)
+// Inside the room: x 115.48 to 127.36 (39′0″), z 1.69 to 13.18 (37′8″). Doors on the corridor side at both corners.
+// Round tables 3 ft dia with 4 chairs: seated footprint 7 ft dia, 10 ft centre to centre, so at least 3 ft clear between seated guests.
+export const VIP = {
+  tables: [[116.95, 5.8], [120.0, 5.8], [123.05, 5.8], [120.0, 8.85], [123.05, 8.85], [120.8, 11.95]],
+  tableR: 0.457, seatR: 1.067,
+  counters: [                                      // 10 counter tables, 6 × 3 ft, served from a 3 ft staff lane behind
+    ...[0, 1, 2, 3, 4].map((i) => [116.2 + i * 1.829, 2.6, 116.2 + (i + 1) * 1.829, 3.514]),
+    ...[0, 1, 2, 3, 4].map((i) => [125.59, 2.6 + i * 1.829, 126.504, 2.6 + (i + 1) * 1.829]),
+  ],
+  tv: [115.5, 8.55, 115.957, 10.38], sofas: [[117.75, 8.4, 118.664, 10.533], [115.6, 7.15, 117.733, 8.064]], coffee: [116.55, 9.0, 117.007, 9.914],
+  basin: [117.95, 12.67, 118.56, 13.18],
+};
+function buildVipLounge(venue, ctx) {
+  const seats = ctx.groups.chairs, labels = ctx.groups.labels;
+  const cloth = mat('#f7f3ea'), chair = mat('#7a1f3d'), wood = mat('#b98a55'), sofa = mat('#5b4a8a'), dark = mat('#222'), white = mat('#ffffff');
+  const lab = (t, sub, x, z, w, d, rot, o = {}) => flatLabel(labels, t, sub, x, z, w, d, rot, Object.assign({ color: '#1c1b3a', halo: 'rgba(255,255,255,0.85)' }, o));
+  const ring = mat('#7a1f3d', { transparent: true, opacity: 0.18 });
+  VIP.tables.forEach(([x, z], i) => {
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(VIP.tableR, VIP.tableR, 0.04, 32), cloth); top.position.set(x, 0.76, z); top.castShadow = true; seats.add(top);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.25, 0.74, 12), cloth); leg.position.set(x, 0.37, z); seats.add(leg);
+    const foot = new THREE.Mesh(new THREE.RingGeometry(VIP.seatR - 0.03, VIP.seatR, 48), ring); foot.rotation.x = -Math.PI / 2; foot.position.set(x, 0.02, z); seats.add(foot);
+    for (let k = 0; k < 4; k++) {
+      const a = Math.PI / 4 + k * Math.PI / 2, cx = x + Math.cos(a) * 0.72, cz = z + Math.sin(a) * 0.72;
+      box(seats, cx, cz, 0, 0.45, 0.46, 0.45, chair, -a);
+      box(seats, x + Math.cos(a) * 0.93, z + Math.sin(a) * 0.93, 0.46, 0.05, 0.45, 0.45, chair, -a);
+    }
+    ctx.colliders.push({ x1: x - 0.01, z1: z, x2: x + 0.01, z2: z, r: 0.95, seat: true, low: true });
+    lab('T' + (i + 1), '', x, z, 0.5, 0.3, false, { y: 0.785 });
+  });
+  VIP.counters.forEach(([x0, z0, x1, z1], i) => {
+    box(seats, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0 - 0.03, 0.76, z1 - z0, wood); rectCollide(ctx, x0, z0, x1, z1, 0.76, { seat: true });
+    lab('C' + (i + 1), '', (x0 + x1) / 2, (z0 + z1) / 2, 0.55, 0.32, false, { y: 0.77, color: '#ffffff', halo: 'rgba(0,0,0,0.45)' });
+  });
+  const [tx0, tz0, tx1, tz1] = VIP.tv;
+  box(seats, (tx0 + tx1) / 2, (tz0 + tz1) / 2, 0, tx1 - tx0, 0.6, tz1 - tz0, wood); rectCollide(ctx, tx0, tz0, tx1, tz1, 0.6);
+  box(seats, tx0 + 0.2, (tz0 + tz1) / 2, 0.6, 0.05, 0.72, 1.24, dark);           // 55-inch TV on the unit
+  VIP.sofas.forEach(([x0, z0, x1, z1], i) => {
+    box(seats, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, 0.45, z1 - z0, sofa); rectCollide(ctx, x0, z0, x1, z1, 0.45, { seat: true });
+    if (i === 0) box(seats, x1 - 0.1, (z0 + z1) / 2, 0.45, 0.2, 0.4, z1 - z0, sofa); else box(seats, (x0 + x1) / 2, z0 + 0.1, 0.45, x1 - x0, 0.4, 0.2, sofa);
+  });
+  const [c0, d0, c1, d1] = VIP.coffee; box(seats, (c0 + c1) / 2, (d0 + d1) / 2, 0, c1 - c0, 0.42, d1 - d0, wood);
+  const [b0, e0, b1, e1] = VIP.basin;
+  box(seats, (b0 + b1) / 2, (e0 + e1) / 2, 0, b1 - b0, 0.82, e1 - e0, white); rectCollide(ctx, b0, e0, b1, e1, 0.82);
+  box(seats, (b0 + b1) / 2, e1 - 0.03, 1.1, 0.5, 0.6, 0.03, mat('#a9c7d8', { metalness: 0.4, roughness: 0.2 }));   // mirror
+
+  // floor marking, all in feet
+  const strip = mat('#ffffff', { transparent: true, opacity: 0.55 });
+  [[116.2, 1.72, 125.35, 2.58], [126.52, 1.72, 127.34, 11.75]].forEach(([x0, z0, x1, z1]) => venue.add(flat(rectPts([x0, z0, x1, z1]), 0.016, strip)));
+  lab('Staff lane 3′', '', 120.8, 2.15, 2.2, 0.55, false);
+  lab('Staff lane 2′10″', '', 126.93, 7.2, 2.6, 0.55, true);
+  lab('Counter tables C1–C5 · 6′ × 3′ each', '', 120.8, 4.1, 4.6, 0.45, false);
+  lab('Counter tables C6–C10 · 6′ × 3′ each', '', 124.95, 7.2, 4.6, 0.45, true);
+  lab('10′ c/c', '3′ clear', 118.48, 5.8, 0.85, 0.7, false);
+  lab('Round table 3′ dia', '4 chairs · 7′ dia with chairs', 120.0, 10.4, 2.3, 0.5, false);
+  lab('TV unit 6′ × 1′6″', '55-inch TV', 116.35, 10.75, 1.5, 0.5, false);
+  lab('Sofa 7′ × 3′', '', 118.21, 9.47, 1.9, 0.38, true, { y: 0.47 });
+  lab('Sofa 7′ × 3′', '', 116.67, 7.6, 1.9, 0.38, false, { y: 0.47 });
+  lab('Hand wash basin', '2′ × 1′8″', 118.25, 12.2, 1.4, 0.55, false);
+  lab('Guest entry', '', 116.3, 12.75, 1.3, 0.4, false);
+  lab('Service entry', '', 126.6, 12.75, 1.3, 0.4, false);
 }
 
 function buildVenue(ctx) {
@@ -220,7 +283,8 @@ function buildVenue(ctx) {
   PLAN.seats.forEach(([x, z], i) => { m4.makeTranslation(x, 0, z); si.setMatrixAt(i, m4); bi.setMatrixAt(i, m4); });
   seats.add(si, bi);
   const tan = mat('#d8b58c'), wood = mat('#b98a55'), orange = mat('#e0762a');
-  PLAN.sofas.forEach(([x0, z0, x1, z1]) => box(seats, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, 0.55, z1 - z0, tan));
+  PLAN.sofas.forEach(([x0, z0, x1, z1]) => { if (!(x0 > 115.3 && x1 < 127.6 && z1 < 13.3)) box(seats, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, 0.55, z1 - z0, tan); });   // VIP Lounge sofas: see buildVipLounge
+  buildVipLounge(venue, ctx);
   PLAN.ochairs.forEach(([x0, z0, x1, z1]) => box(seats, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, 0.75, z1 - z0, orange));
   PLAN.table.forEach(([x0, z0, x1, z1]) => { box(seats, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, 0.75, z1 - z0, wood); rectCollide(ctx, x0, z0, x1, z1, 0.75, { seat: true }); });
   for (let i = 0; i < 8; i++) { box(seats, 96.6 + i * 0.95, 2.2, 0, 0.5, 0.8, 0.5, mat('#333')); box(seats, 96.6 + i * 0.95, 12.6, 0, 0.5, 0.8, 0.5, mat('#333')); }   // Sahebji and Sadhvi ji seating rows
@@ -580,9 +644,9 @@ const TOUR = [
   { p: [81.6, 8.2], stop: S('Session Hall · W7', 'Printed “Section Hall 38′ × 90′” · testimonials and VK 1 to 4 session pictures on the far wall · schedule and map standee by the door', [93, 3.5]) },
   { p: [79.85, 12.2] }, { p: [79.85, 14.9] },
   { p: [106.6, 15.9], stop: S('Sahebji Khand', '38 × 30 ft · beside the Session Hall', [109.5, 9]) },
-  { p: [116.3, 14.9] }, { p: [116.3, 11.6] },
-  { p: [118.3, 9.2], stop: S('VIP Lounge and Dining · W8, W9', 'GG, Sahebji and Jyot on the first wall · tweets, letters and testimonials on the others', [121, 1.7]) },
-  { p: [116.3, 11.6] }, { p: [116.3, 14.9] },
+  { p: [116.3, 14.9] }, { p: [116.3, 11.6] }, { p: [118.9, 11.1] },
+  { p: [121.5, 10.4], stop: S('VIP Lounge and Dining · W8, W9', '6 round tables, 10 counter tables, 2 sofas with a TV unit, hand wash basin · GG, Sahebji and Jyot on the first wall', [121, 1.7]) },
+  { p: [118.9, 11.1] }, { p: [116.3, 11.6] }, { p: [116.3, 14.9] },
   { p: [132.8, 15.2], stop: S('Washroom and Maintenance Room', 'Washroom 39′6″ × 66′ · Maintenance Room 16′4″ × 48′ · Store Room beside the VIP Lounge', [141, 9]) },
   { p: [106.2, 15.2], stop: S('Sadhu ji Khand and Sadhvi ji Khand', '18 × 30 ft each', [106.2, 20]) },
   { p: [92, 15.0], stop: S('GG Khand · W10', '18 × 40 ft · banner outside, to relate with the branding inside (to be decided)', [92, 16.8]) },
