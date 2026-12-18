@@ -14,7 +14,8 @@ const ACC = `    <h2>Also shown</h2>
     <ul>
       <li>Entry arch across the 50 ft Main Entry</li>
       <li>Partition down the middle of the entry approach, branded on both faces (W13)</li>
-      <li>LED wall on the hall stage, 36′ × 12′ (carried over from the earlier model)</li>
+      <li>No backdrop behind the hall stage: the Mountain Area is the backdrop</li>
+      <li>QR scan point before Registration for visitors who have not pre-registered; jail barricades on the VIP lane, at the VIP desk and on the way out; emergency exits marked in green</li>
       <li>20 ft LED screen on the Introduction stage, LED TVs and the Feed Back Wall in Dhruv Khel, as printed on the layout</li>
       <li>Mountain set piece in the Mountain Area: a placeholder, the layout only draws the route round it</li>
       <li>Pink floor arrows are the ones drawn on the layout. Blue arrows fill in the stretches the layout leaves without arrows.</li>
@@ -22,12 +23,26 @@ const ACC = `    <h2>Also shown</h2>
     <h2>For every design</h2>
     <ul><li>Your note: make the designs and text in Hindi, English and Kannada.</li></ul>
 `;
-const NOTES = `    <h2>VIP Lounge arrangement (18 Dec 2026, revised: 5 counter tables)</h2>
+const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
+    <ul>
+      <li>Registration: counter 6 is the VIP desk, in a barricaded lane beside the VIP gate. A jail barricade runs from the VIP gate along the south side of the Introduction to the Exhibition door, so nobody in the hall can step into the lane or reach a VIP gate. The lane end near the Exhibition door needs a staffed gate (assumed).</li>
+      <li>QR scan point: three QR standees in the corridor just before the Registration desks, for visitors who have not pre-registered. The QR codes shown are placeholders.</li>
+      <li>Media byte spots: all six (two rows of three) are inside the media byte room; the corridor side of the lounge is closed off with a partition.</li>
+      <li>Inventory Room: the gap to the Introduction is closed; it opens only from the Office.</li>
+      <li>GG Khand: second door in the corridor wall (Enter west, Exit east) with the way through in a U round the inside. The banner W10 moved clear of the new door.</li>
+      <li>Multipurpose Room: closed to the Mountain Area. Entry and exit is from the end of the corridor, through a door beside the shoe rack.</li>
+      <li>Emergency exits: one at the end of the corridor by the washroom (the gate already built), one out of the VK Exhibition between Showcases 4 and 5, with green arrows to the gate at the exit corridor.</li>
+      <li>Hall stage: backdrop removed.</li>
+      <li>Khands in order from the GG Khand: Sadhvi ji Khand, Sadhvi ji wada (touching), a 1 ft gap, Sadhu ji Khand, Sadhu ji wada (touching). The two hatched blocks moved with the wadas.</li>
+      <li>Podcast Rooms: the two doors sit side by side at the corner, either side of the dividing wall.</li>
+      <li>Jail barricade on the exit pathway inside the Main Entry, keeping the way out apart from the way in (assumed position: across the entry hall at about 108 ft from the north wall).</li>
+    </ul>
+    <h2>VIP Lounge arrangement (18 Dec 2026, revised: 5 counter tables)</h2>
     <ul>
       <li>Room inside: 39′0″ × 37′8″ (about 1,470 sq ft). Guest entry by the Sahebji Khand side door, service entry by the Store Room side door.</li>
       <li>Round tables: 9 (T1 to T9), 3 ft dia, 4 chairs each = 36 seats. With chairs a table takes a 7 ft circle. Tables sit 10 ft centre to centre, so there is at least 3 ft clear between seated guests (a normal banquet leaves about 1′6″).</li>
       <li>Counter tables: 5 (C1 to C5), 6 × 3 ft, food and service counters along the Store Room wall. Staff lane behind 2′10″, guest queue space in front 4 ft.</li>
-      <li>Lounge corner: TV unit 6′ × 1′6″ with a 55-inch TV on the Sahebji Khand wall, two 3-seater sofas 7′ × 3′ in an L, coffee table 3′ × 1′6″. Sofa to TV about 6 ft.</li>
+      <li>Lounge corner: two 3-seater sofas 7′ × 3′ in an L in the far corner straight ahead of the guest door, coffee table 3′ × 1′6″. TV unit 6′ × 1′6″ with a 55-inch TV on the Sahebji Khand wall, about 18 ft from the sofas.</li>
       <li>Hand wash basin 2′ × 1′8″ with a mirror, by the guest entry, with 3′3″ standing space. Needs a water line and drain, or a self-contained portable basin.</li>
       <li>Herbal tea stall kept where drawn, between the two doors.</li>
     </ul>
@@ -37,7 +52,7 @@ const NOTES = `    <h2>VIP Lounge arrangement (18 Dec 2026, revised: 5 counter t
       <li>Earlier version with 10 counter tables: 6 round tables.</li>
       <li>All counters moved out of the room: about 12 exclusive. Empty room, round tables only: about 16 exclusive or 21 at normal banquet spacing.</li>
       <li>For 20 exclusive tables the lounge needs about 2,000 sq ft of seating space, roughly twice this room.</li>
-      <li>The first row of tables sits close to W8: chair backs about 8 inches from the wall. W9 panels behind the TV unit should start about 4 ft up.</li>
+      <li>The first row of tables sits close to W8: chair backs about 8 inches from the wall. W8 and W9 panels behind the sofas and the TV unit start about 3 to 4½ ft up.</li>
     </ul>
     <h2>What comes from where</h2>
     <ul>
@@ -50,7 +65,6 @@ const NOTES = `    <h2>VIP Lounge arrangement (18 Dec 2026, revised: 5 counter t
       <li>The drawing prints “Total length = 470 feet”, but at the scale of every other dimension the dome is drawn about 499 ft long (outer wall to outer wall). Width matches: about 172 ft against “170 feet”.</li>
       <li>Chair rows are drawn about 2 ft apart. Real rows usually need about 3 ft, so the 1,080 hall chairs, 324 in the Introduction and 90 in the Session Hall may not all fit as drawn.</li>
       <li>The Session Hall is drawn with 90 chairs and a table for 12; your note says about 250 people.</li>
-      <li>The Multipurpose Room door opens into the Mountain Area, not onto a corridor.</li>
       <li>There are two feedback walls: one printed inside Dhruv Khel, one in your note by the exit.</li>
     </ul>
     <h2>Assumed, please confirm</h2>

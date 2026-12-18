@@ -2,7 +2,7 @@
 // The geometry comes straight from the drawing's own lines (src/plan.json, made by tools/plan.py).
 // The print is turned a quarter turn clockwise: the Main Entry is on the left, x runs up the length of the dome
 // and z runs across it. All plan coordinates are metres.
-import { THREE, mat, box, flatLabel, signTexture, canvasTexture, FONT, DISPLAY } from '../util.js';
+import { THREE, mat, box, flatLabel, signTexture, canvasTexture, rng, FONT, DISPLAY } from '../util.js';
 import { brandWalls, placePanels } from '../panels.js';
 import PLAN from '../plan.json';
 
@@ -14,44 +14,88 @@ const H_OUT = 12 * FT, H_WALL = 10 * FT, H_THIN = 8 * FT, H_SHOW = 12 * FT;
 const INK = '#1d1b4b', SAFFRON = '#e8891a', GOLD = '#f0c15a';
 const SHOW = PLAN.showcases;
 
+// ---------------------------------------------------------------- layout changes of 18 Dec 2026, applied to the geometry read from the drawing
+const WALL_LISTS = [PLAN.walls, PLAN.thin, PLAN.red];
+const sameSeg = (s, t) => s.every((v, i) => Math.abs(v - t[i]) < 0.03);
+function dropSegs(...segs) { WALL_LISTS.forEach((L) => { for (let i = L.length - 1; i >= 0; i--) if (segs.some((t) => sameSeg(L[i], t))) L.splice(i, 1); }); }
+function openH(zc, g0, g1) {                       // cut a door gap g0..g1 (metres along x) out of the walls that run across x at z = zc
+  WALL_LISTS.forEach((L) => {
+    for (let i = L.length - 1; i >= 0; i--) {
+      const [a, b, c, d] = L[i], lx = Math.min(a, c), hx = Math.max(a, c), lo = Math.min(b, d), hi = Math.max(b, d);
+      if (hx - lx <= hi - lo || zc < lo - 0.2 || zc > hi + 0.2 || hx <= g0 || lx >= g1) continue;
+      const parts = [];
+      if (g0 - lx > 0.05) parts.push([lx, b, Math.min(hx, g0), d]);
+      if (hx - g1 > 0.05) parts.push([Math.max(lx, g1), b, hx, d]);
+      L.splice(i, 1, ...parts);
+    }
+  });
+}
+// Inventory Room: no way into the Introduction, it is reached only through the Office
+PLAN.walls.push([23.89, 9.93, 24.96, 10.08]);
+// GG Khand: a second door in the corridor wall, so the way through is a U: in by the west door, round the inside, out by the east door
+openH(16.88, 95.3, 96.55);
+// Khands, in order from the GG Khand: Sadhvi ji Khand, Sadhvi ji wada (touching), a 1 ft gap, Sadhu ji Khand, Sadhu ji wada (touching)
+dropSegs([115.38, 16.8, 115.54, 20.95], [106.39, 18.13, 106.55, 22.43], [107.82, 16.8, 115.54, 16.96], [105.87, 16.8, 106.5, 16.96], [96.75, 16.8, 104.55, 16.96], [96.75, 22.3, 115.33, 22.43],
+  [131.3, 18.57, 131.3, 20.29], [124.21, 17.27, 124.21, 20.29], [121.7, 18.1, 121.7, 22.4], [124.21, 17.27, 129.81, 17.27], [115.54, 18.08, 121.71, 18.08], [124.21, 20.29, 131.3, 20.29], [116.71, 22.43, 121.71, 22.43],
+  [124.213, 20.294, 131.298, 20.294], [131.298, 21.362, 124.213, 21.362], [115.537, 16.803, 122.623, 16.803], [122.623, 18.08, 115.537, 18.08]);
+PLAN.walls.push(
+  [97.25, 16.8, 104.4, 16.96], [105.7, 16.8, 113.9, 16.96], [115.2, 16.8, 122.16, 16.96],            // corridor wall, doors at 104.4–105.7 and 113.9–115.2
+  [97.25, 22.3, 116.0, 22.43],                                                                       // hall side (the Tunnel wall carries on from 116.0)
+  [106.4, 16.96, 106.56, 19.5], [106.4, 20.8, 106.56, 22.3],                                         // Sadhvi ji Khand | its wada, door between
+  [112.6, 18.1, 112.76, 22.43], [113.0, 16.96, 113.16, 22.3],                                        // end of the wada, then the 1 ft gap, then the Sadhu ji Khand
+  [122.0, 16.96, 122.16, 18.3], [122.0, 19.5, 122.16, 22.43]);                                       // Sadhu ji Khand | its wada, door between
+PLAN.thin.push([122.16, 17.27, 129.2, 17.27], [122.16, 20.29, 129.2, 20.29], [129.2, 17.27, 129.2, 20.29]);
+// Media byte room: closed on the corridor side of the lounge so the six spots stay inside it
+PLAN.thin.push([53.07, 10.37, 56.12, 10.37]);
+// Multipurpose Room: no way in from the Mountain Area. The way in and out is from the end of the corridor, beside the shoe rack
+openH(22.85, 147.2, 148.7);
+PLAN.walls.push([146.9, 22.85, 147.06, 24.85]);
+// Podcast Rooms: the two doors side by side at the corner, either side of the dividing wall
+dropSegs([63.25, 6.49, 66.3, 6.64], [67.53, 6.49, 70.57, 6.64], [69.92, 6.49, 73.62, 6.64], [74.84, 6.49, 78.39, 6.64]);
+PLAN.walls.push([63.25, 6.49, 69.1, 6.64], [71.9, 6.49, 78.39, 6.64]);
+// Emergency exits: one at the end of the corridor by the washroom (gate already built), one out of the VK Exhibition between Showcases 4 and 5
+PLAN.green.push([150.42, 14.3, 151.41, 16.1]);
+openH(46.29, 32.9, 34.7);
+
 // ---------------------------------------------------------------- areas (name, size, rectangle x0,z0,x1,z1)
 const R = 'Rooms and halls', E = 'Exhibition', C = 'Corridors, entry and services';
 const A = (name, sub, r, group, o = {}) => Object.assign({ name, sub, r, group, h: 3.4 }, o);
 const show = (n, where) => A('Showcase ' + n, '20 × 40 ft · ' + where, SHOW[n].slice(0, 4), E, { c: '#ffb38f', h: 4.2, y: 0.2, w: 7, at: showAt(n) });
 function showAt(n) { const [x0, z0, x1, z1, side] = SHOW[n]; return side === 'n' ? [(x0 + x1) / 2, z1 - 1.7] : side === 's' ? [(x0 + x1) / 2, z0 + 1.7] : [x1 - 1.7, (z0 + z1) / 2]; }
 export const AREAS = [
-  A('Registration', '23 × 57′7″ · six counters with queue lanes · VIP entry lane on the south side', [4.6, 4.7, 11.7, 22.3], R, { c: '#bfe3f5', at: [10.1, 8.4], w: 6.5, rot: 1 }),
+  A('Registration', '23 × 57′7″ · six counters with queue lanes · counter 6 is the VIP desk, in a barricaded lane beside the VIP gate', [4.6, 4.7, 11.7, 22.3], R, { c: '#bfe3f5', at: [10.1, 8.4], w: 6.5, rot: 1 }),
   A('Introduction', '40 × 60 ft · 324 chairs drawn · stage 32 × 10 ft, 2′6″ high, with a 20 ft LED screen', [11.9, 10.1, 30.0, 22.3], R, { c: '#cdeccf', at: [19.4, 16.25], w: 9, y: 0.03 }),
   A('Office and First Aid', '18 × 40 ft', [11.9, 4.7, 23.9, 9.9], R, { c: '#d9defa' }),
-  A('Inventory Room', '18 × 20 ft · entered through the Office', [24.1, 4.7, 30.0, 9.9], R, { c: '#f6c9c4' }),
+  A('Inventory Room', '18 × 20 ft · entered only through the Office, no door to the Introduction', [24.1, 4.7, 30.0, 9.9], R, { c: '#f6c9c4' }),
   A('Media Room', '18 × 34 ft · office space for media people (your note)', [30.2, 4.7, 40.4, 9.9], R, { c: '#cdeccf' }),
   A('Dhruv Khel', '40 × 34 ft · forecourt open to the exhibition, two entries to the inner room, which opens into Nyay Setu · the print puts a Feed Back Wall and two 55-inch LED TVs on its Media Room side', [30.2, 10.1, 40.4, 22.4], R, { c: '#d9defa', at: [35.3, 13.2], w: 7 }),
   A('Nyay Setu', '43 × 40 ft · six 55-inch LED TVs on the corridor-side wall', [40.6, 4.7, 52.8, 17.8], R, { c: '#d9defa', at: [46.7, 11.5], w: 8 }),
-  A('Media Lounge', '43 × 18 ft · six media byte spots, 8 × 6 ft · standee backdrops for media bytes (your note)', [53.1, 4.9, 58.0, 17.8], R, { c: '#cdeccf', at: [55.5, 11.2], w: 5.5, rot: 1 }),
+  A('Media Lounge', 'Media byte room · all six media byte spots, 8 × 6 ft, inside this room · standee backdrops for media bytes (your note)', [53.1, 4.9, 58.0, 10.4], R, { c: '#cdeccf', at: [55.5, 7.65], w: 4.3 }),
   A('Maintenance Room (centre)', '16′6″ × 52′8″ · closed service room', [44.1, 17.8, 59.4, 22.8], R, { c: '#9a9a9a', light: 1, y: H_WALL + 0.04, label: 'Maintenance Room' }),
   A('Podcast Room 1', '18 × 24 ft · raised landing with steps in front', [63.4, 1.3, 70.5, 6.5], R, { c: '#d9defa' }),
   A('Podcast Room 2', '18 × 24 ft · raised landing with steps in front', [70.6, 1.3, 77.8, 6.5], R, { c: '#d9defa' }),
   A('Shoe Stall', '8 × 12 ft', [76.3, 6.6, 78.8, 10.3], R, { c: '#f3b08a', w: 2.3 }),
   A('Session Hall', 'Printed “Section Hall 38′ × 90′” · 90 chairs and a table for 12 drawn, Sahebji and Sadhvi ji seating along the side walls · your note: about 250 people', [78.9, 1.7, 106.0, 13.2], R, { c: '#ffe6bd', pen: true, at: [92.5, 10.4], w: 11, y: 0.03 }),
   A('Sahebji Khand', '38 × 30 ft', [106.2, 1.7, 115.3, 13.2], R, { c: '#ffe6bd' }),
-  A('VIP Lounge and Dining', '39′ × 37′8″ inside · 9 round tables (3 ft dia, 4 chairs each, 10 ft centre to centre) · 5 counter tables 6 × 3 ft · 2 sofas with a TV unit · hand wash basin · herbal tea stall', [115.5, 1.7, 127.4, 13.2], R, { c: '#c5c7fb', at: [121.5, 7.43], w: 2.9 }),
+  A('VIP Lounge and Dining', '39′ × 37′8″ inside · 9 round tables (3 ft dia, 4 chairs each, 10 ft centre to centre) · 5 counter tables 6 × 3 ft · 2 sofas in the corner facing the guest door, TV unit on the west wall · hand wash basin · herbal tea stall', [115.5, 1.7, 127.4, 13.2], R, { c: '#c5c7fb', at: [121.5, 7.43], w: 2.9 }),
   A('Store Room', '38 × 12 ft', [127.5, 1.7, 131.2, 13.2], R, { c: '#f3b08a' }),
   A('Washroom', '39′6″ × 66′', [131.3, 0.55, 151.4, 12.6], R, { c: '#efefef', at: [141.3, 6.6], w: 7 }),
   A('Maintenance Room (east)', '16′4″ × 48′', [131.3, 17.9, 145.9, 22.8], R, { c: '#e4e2dc', label: 'Maintenance Room' }),
-  A('GG Khand', '18 × 40 ft · your note: decide the branding inside, so the banner outside can relate', [85.2, 16.9, 97.3, 22.3], R, { c: '#ffe6bd' }),
-  A('Sadhu ji Khand', '18 × 30 ft', [97.4, 16.9, 106.4, 22.3], R, { c: '#ffc46b' }),
-  A('Sadhvi ji Khand', '18 × 30 ft · door through to the Sadhvi ji wada', [106.5, 16.9, 115.4, 22.3], R, { c: '#ffc46b' }),
-  A('Sadhvi ji wada', '14 × 20 ft', [115.5, 18.1, 121.7, 22.4], R, { c: '#c5c7fb' }),
-  A('Sadhu ji wada', '10 × 23 ft', [124.2, 17.3, 131.3, 20.3], R, { c: '#c5c7fb' }),
+  A('GG Khand', '18 × 40 ft · a U-shaped way through: entry door and exit door on the corridor side · your note: decide the branding inside, so the banner outside can relate', [85.2, 16.9, 97.3, 22.3], R, { c: '#ffe6bd' }),
+  A('Sadhvi ji Khand', '18 × 30 ft · next to the GG Khand · door through to the Sadhvi ji wada', [97.4, 16.9, 106.4, 22.3], R, { c: '#ffc46b' }),
+  A('Sadhvi ji wada', '14 × 20 ft · touches the Sadhvi ji Khand', [106.5, 18.1, 112.7, 22.4], R, { c: '#c5c7fb' }),
+  A('Sadhu ji Khand', '18 × 30 ft · 1 ft gap after the Sadhvi ji wada · door through to the Sadhu ji wada', [113.0, 16.9, 122.0, 22.3], R, { c: '#ffc46b' }),
+  A('Sadhu ji wada', '10 × 23 ft · touches the Sadhu ji Khand', [122.1, 17.3, 129.2, 20.3], R, { c: '#c5c7fb' }),
   A('Main Sabha Khand', 'Hall Area on the print · 100 × 170 ft · 1,080 chairs drawn in 9 blocks', [69.2, 22.5, 115.6, 48.2], R, { c: '#d6d3cb', pen: true, at: [80.5, 36.5], w: 14, rot: 1, h: 4 }),
   A('Stage', '60 × 20 ft', [115.6, 29.2, 121.7, 47.5], R, { c: '#f2c9a0', h: 5.4, y: 1.27 }),
   A('Tunnel', '50 × 10 × 10 ft · from the hall into the Mountain Area', [106.5, 22.4, 121.7, 25.5], R, { c: '#d9d4cc', at: [114.1, 23.95], w: 8.5, y: H_WALL + 0.12 }),
   A('Mountain Area', '93 × 72′6″ · one-way loop from the Tunnel, out by the exit corridor', [121.7, 22.8, 143.8, 51.8], R, { c: '#e7efe4', at: [132.5, 47.3], w: 12 }),
-  A('Multipurpose Room', '25 × 80 ft · its door is on the Mountain Area side', [143.9, 25.0, 151.4, 49.1], R, { c: '#ffe6bd', pen: true }),
+  A('Multipurpose Room', '25 × 80 ft · entry and exit from the end of the corridor, beside the shoe rack · closed to the Mountain Area', [143.9, 25.0, 151.4, 49.1], R, { c: '#ffe6bd', pen: true }),
   A('VK Exhibition', 'About 211 × 74 ft · 7 showcases around the Central Vistara', [4.6, 23.6, 68.9, 46.3], E, { c: '#d6d3cb', pen: true, at: [47.6, 34.9], w: 13, h: 4.2 }),
   show(1, 'north row, middle · first on the route'), show(2, 'north row, east end'), show(3, 'south row, east end'), show(4, 'south row, middle'),
   show(5, 'south row, west end'), show(6, 'west end, its back to the Main Entry'), show(7, 'north row, west end · last before the Central Vistara'),
   A('Central Vistara', 'Eight-sided, about 31 × 31 ft · the flow arrows on the print go round it clockwise', [29.0, 30.2, 38.5, 39.7], E, { c: '#ffd27a', h: 4, at: [33.74, 36.7], w: 5, y: 0.26, poly: PLAN.vistara }),
+  A('QR scan point', 'Visitors who have not pre-registered scan a QR code here, before the Registration desks', [2.3, 23.9, 4.5, 27.5], C, { c: '#fff2b3', h: 2, at: [3.4, 25.7], w: 3.0, rot: 1, noLabel: 1 }),
   A('Main Entry', '50 ft wide · arch and steps', [-2.4, GATE[0], 4.5, GATE[1]], C, { h: 6, at: [1.9, 30.9], w: 9, rot: 1 }),
   A('Entry approach', 'Printed “80 ft corridor” · 50 ft wide, curved · your note: frames of 10 × 10 ft along it', [-22, 23, -2.4, 62], C, { h: 5, noLabel: 1 }),
   A('8 ft corridor', 'From the Main Entry along the west and north sides to the Media Lounge · your question: is this for the common public?', [0.6, 0.6, 61, 3.4], C, { c: '#f4e36c', at: [31, 2.3], w: 8, sub0: 1 }),
@@ -67,16 +111,17 @@ export const AREAS = [
 const DOORS = [
   ['Introduction · Main entry', 11.8, 13.1, 1, 2.4], ['VIP entry', 11.8, 19.9, 1, 1.3], ['VK Exhibition', 26.45, 22.35, 0, 1.6],
   ['Office and First Aid', 12.65, 4.65, 0, 1.6], ['Media Room', 39.75, 4.65, 0, 1.4], ['Media Lounge · Nyay Setu', 54.45, 4.75, 0, 2.2],
-  ['Podcast Room 1', 66.9, 6.55, 0, 1.6], ['Podcast Room 2', 74.2, 6.55, 0, 1.6], ['Session Hall', 79.85, 13.25, 0, 1.5], ['Session Hall', 105.2, 13.25, 0, 1.4],
+  ['Podcast Room 1', 69.76, 6.55, 0, 1.3], ['Podcast Room 2', 71.23, 6.55, 0, 1.3], ['Session Hall', 79.85, 13.25, 0, 1.5], ['Session Hall', 105.2, 13.25, 0, 1.4],
   ['Sahebji Khand', 107.15, 13.25, 0, 1.5], ['VIP Lounge', 116.3, 13.25, 0, 1.4], ['VIP Lounge', 126.6, 13.25, 0, 1.3], ['Store Room', 128.5, 13.25, 0, 1.3],
-  ['GG Khand', 85.85, 16.9, 0, 1.5], ['Sadhu ji Khand', 105.2, 16.9, 0, 1.4], ['Sadhvi ji Khand', 107.15, 16.9, 0, 1.4],
+  ['GG Khand · Enter', 85.85, 16.9, 0, 1.5], ['GG Khand · Exit', 95.93, 16.9, 0, 1.5], ['Sadhvi ji Khand', 105.05, 16.9, 0, 1.4], ['Sadhu ji Khand', 114.55, 16.9, 0, 1.4],
+  ['Inventory · via Office', 24.02, 9.4, 1, 1.0], ['Multipurpose Room · Entry and Exit', 147.95, 22.85, 0, 1.9],
   ['Multipurpose Room', 150.4, 24.95, 0, 1.6], ['Tunnel', 106.5, 23.95, 1, 3.0], ['Mountain Area', 121.7, 24.15, 1, 2.6], ['Exit', 121.6, 50.05, 1, 3.3],
 ];
 
 export const TAGS = [
   ['Main Sabha Khand', [92, 37], 1], ['VK Exhibition', [47.6, 34.9], 1], ['Session Hall', [92.5, 7.4], 1], ['Mountain Area', [132.5, 37.5], 1],
   ['Registration', [8.2, 13.5]], ['Introduction', [20, 16.2]], ['Dhruv Khel', [35.3, 16.2]], ['Nyay Setu and Media Lounge', [50, 11.5]],
-  ['Central Vistara', [33.74, 34.92]], ['Stage', [118.6, 38.3]], ['VIP Lounge and Dining', [121.4, 7.4]], ['Khands', [101, 19.6]], ['Main Entry', [-1.5, 30.9]],
+  ['Central Vistara', [33.74, 34.92]], ['Stage', [118.6, 38.3]], ['VIP Lounge and Dining', [121.4, 7.4]], ['Khands', [105, 19.6]], ['Main Entry', [-1.5, 30.9]],
   ['Tunnel', [114.1, 24]], ['Multipurpose Room', [147.6, 37]], ['Podcast Rooms', [70.5, 3.9]], ['Exit corridor', [60, 50]],
 ];
 
@@ -90,7 +135,7 @@ const COUNTERS = [                                                  // x0,z0,x1,
   [69.2, 23.6, 71.8, 27.6, 1.0, '#2fc9c2', 'Drinking water'], [69.2, 42.0, 71.8, 46.0, 1.0, '#2fc9c2', 'Drinking water'],
   [109.75, 2.5, 111.6, 3.41, 0.45, '#e8891a', ''], [76.4, 6.7, 78.7, 10.2, 1.0, '#8a6a4a', 'Shoe stall'],
 ];
-const GREYBLOCKS = [[44.1, 17.8, 59.4, 22.8], [59.4, 17.8, 60.2, 21.2], [68.1, 16.3, 75.7, 16.8], [115.5, 16.8, 122.6, 18.1], [124.2, 20.3, 131.3, 21.4]];
+const GREYBLOCKS = [[44.1, 17.8, 59.4, 22.8], [59.4, 17.8, 60.2, 21.2], [68.1, 16.3, 75.7, 16.8], [106.5, 16.8, 112.7, 18.1], [122.1, 20.3, 129.2, 21.4]];
 
 function wallBox(parent, ctx, x0, z0, x1, z1, y0, h, material, collide = true) {
   const m = box(parent, (x0 + x1) / 2, (z0 + z1) / 2, y0, Math.max(x1 - x0, 0.08), h, Math.max(z1 - z0, 0.08), material);
@@ -130,10 +175,10 @@ function buildShowcase(venue, ctx, n) {
 // Inside the room: x 115.48 to 127.36 (39′0″), z 1.69 to 13.18 (37′8″). Doors on the corridor side at both corners.
 // Round tables 3 ft dia with 4 chairs: seated footprint 7 ft dia, 10 ft centre to centre, so at least 3 ft clear between seated guests.
 export const VIP = {
-  tables: [[116.95, 2.85], [120.0, 2.85], [123.05, 2.85], [116.95, 5.9], [120.0, 5.9], [123.05, 5.9], [120.0, 8.95], [123.05, 8.95], [120.8, 12.0]],
+  tables: [[120.0, 2.85], [123.05, 2.85], [116.95, 6.0], [120.0, 5.9], [123.05, 5.9], [116.95, 10.8], [120.0, 8.95], [123.05, 8.95], [120.8, 12.0]],
   tableR: 0.457, seatR: 1.067,
   counters: [0, 1, 2, 3, 4].map((i) => [125.59, 2.6 + i * 1.829, 126.504, 2.6 + (i + 1) * 1.829]),   // 5 counter tables, 6 × 3 ft, staff lane behind
-  tv: [115.5, 8.0, 115.957, 9.83], sofas: [[117.75, 7.85, 118.664, 9.983], [115.6, 7.1, 117.733, 8.014]], coffee: [116.4, 8.45, 116.857, 9.364],
+  tv: [115.5, 7.5, 115.957, 9.33], sofas: [[115.65, 1.75, 117.78, 2.664, 'n'], [115.65, 2.7, 116.564, 4.833, 'w']], coffee: [117.1, 3.25, 118.0, 3.7],      // sofas in the corner straight ahead of the guest door
   basin: [117.95, 12.67, 118.56, 13.18],
 };
 function buildVipLounge(venue, ctx) {
@@ -160,9 +205,9 @@ function buildVipLounge(venue, ctx) {
   const [tx0, tz0, tx1, tz1] = VIP.tv;
   box(seats, (tx0 + tx1) / 2, (tz0 + tz1) / 2, 0, tx1 - tx0, 0.6, tz1 - tz0, wood); rectCollide(ctx, tx0, tz0, tx1, tz1, 0.6);
   box(seats, tx0 + 0.2, (tz0 + tz1) / 2, 0.6, 0.05, 0.72, 1.24, dark);           // 55-inch TV on the unit
-  VIP.sofas.forEach(([x0, z0, x1, z1], i) => {
+  VIP.sofas.forEach(([x0, z0, x1, z1, back]) => {
     box(seats, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, 0.45, z1 - z0, sofa); rectCollide(ctx, x0, z0, x1, z1, 0.45, { seat: true });
-    if (i === 0) box(seats, x1 - 0.1, (z0 + z1) / 2, 0.45, 0.2, 0.4, z1 - z0, sofa); else box(seats, (x0 + x1) / 2, z0 + 0.1, 0.45, x1 - x0, 0.4, 0.2, sofa);
+    if (back === 'w') box(seats, x0 + 0.1, (z0 + z1) / 2, 0.45, 0.2, 0.4, z1 - z0, sofa); else box(seats, (x0 + x1) / 2, z0 + 0.1, 0.45, x1 - x0, 0.4, 0.2, sofa);
   });
   const [c0, d0, c1, d1] = VIP.coffee; box(seats, (c0 + c1) / 2, (d0 + d1) / 2, 0, c1 - c0, 0.42, d1 - d0, wood);
   const [b0, e0, b1, e1] = VIP.basin;
@@ -174,15 +219,33 @@ function buildVipLounge(venue, ctx) {
   [[126.52, 1.72, 127.34, 11.75]].forEach(([x0, z0, x1, z1]) => venue.add(flat(rectPts([x0, z0, x1, z1]), 0.016, strip)));
   lab('Staff lane 2′10″', '', 126.93, 7.2, 2.6, 0.55, true);
   lab('Counter tables C1–C5 · 6′ × 3′ each', '', 124.95, 7.2, 4.6, 0.45, true);
-  lab('10′ c/c', '3′ clear', 118.48, 2.85, 0.85, 0.7, false);
-  lab('10′ c/c', '3′ clear', 118.48, 5.9, 0.85, 0.7, false);
+  lab('10′ c/c', '3′ clear', 121.52, 2.85, 0.85, 0.7, false);
+  lab('10′ c/c', '3′ clear', 118.48, 5.95, 0.85, 0.7, false);
   lab('Round table 3′ dia', '4 chairs · 7′ dia with chairs', 120.0, 10.47, 2.3, 0.5, false);
-  lab('TV unit 6′ × 1′6″', '55-inch TV', 116.35, 10.3, 1.5, 0.5, false);
-  lab('Sofa 7′ × 3′', '', 118.21, 8.92, 1.9, 0.38, true, { y: 0.47 });
-  lab('Sofa 7′ × 3′', '', 116.67, 7.56, 1.9, 0.38, false, { y: 0.47 });
+  lab('TV unit 6′ × 1′6″', '55-inch TV', 116.5, 8.42, 1.5, 0.5, false);
+  lab('Sofa 7′ × 3′', '', 116.72, 2.21, 1.9, 0.38, false, { y: 0.47 });
+  lab('Sofa 7′ × 3′', '', 116.11, 3.77, 1.9, 0.38, true, { y: 0.47 });
   lab('Hand wash basin', '2′ × 1′8″', 118.25, 12.2, 1.4, 0.55, false);
   lab('Guest entry', '', 116.3, 12.75, 1.3, 0.4, false);
   lab('Service entry', '', 126.6, 12.75, 1.3, 0.4, false);
+}
+
+// Crowd-control barricade ("jail" type): 2 m mesh panels, 1.1 m high, steel frame. pts is a polyline of [x, z].
+function jail(venue, ctx, pts, col = '#7b8089') {
+  const H = 1.1, frame = mat(col, { metalness: 0.5, roughness: 0.45 });
+  const meshTex = canvasTexture(128, 128, (c, w, h) => { c.strokeStyle = '#e4e7ec'; c.lineWidth = 5; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo(i * w / 4, 0); c.lineTo(i * w / 4, h); c.stroke(); c.beginPath(); c.moveTo(0, i * h / 4); c.lineTo(w, i * h / 4); c.stroke(); } });
+  const meshMat = new THREE.MeshBasicMaterial({ map: meshTex, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, z1] = pts[i], [x2, z2] = pts[i + 1], len = Math.hypot(x2 - x1, z2 - z1), n = Math.max(1, Math.round(len / 2)), ang = -Math.atan2(z2 - z1, x2 - x1);
+    ctx.colliders.push({ x1, z1, x2, z2, r: 0.06, top: H });
+    for (let k = 0; k < n; k++) {
+      const ax = x1 + (x2 - x1) * k / n, az = z1 + (z2 - z1) * k / n, bx = x1 + (x2 - x1) * (k + 1) / n, bz = z1 + (z2 - z1) * (k + 1) / n, mx = (ax + bx) / 2, mz = (az + bz) / 2, pl = len / n;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(pl - 0.06, H - 0.2), meshMat); m.position.set(mx, 0.1 + (H - 0.2) / 2, mz); m.rotation.y = ang; venue.add(m);
+      box(venue, mx, mz, H - 0.1, pl, 0.05, 0.05, frame, ang); box(venue, mx, mz, 0.05, pl, 0.05, 0.05, frame, ang);
+      box(venue, ax, az, 0, 0.06, H, 0.06, frame);
+    }
+    box(venue, x2, z2, 0, 0.06, H, 0.06, frame);
+  }
 }
 
 function buildVenue(ctx) {
@@ -208,6 +271,11 @@ function buildVenue(ctx) {
   wallBox(venue, ctx, 0, 0, LEN, IN.z0, 0, H_OUT, outer); wallBox(venue, ctx, 0, IN.z1, LEN, WID, 0, H_OUT, outer); wallBox(venue, ctx, IN.x1, 0, LEN, WID, 0, H_OUT, outer);
   wallBox(venue, ctx, 0, 0, IN.x0, GATE[0], 0, H_OUT, outer); wallBox(venue, ctx, 0, GATE[1], IN.x0, WID, 0, H_OUT, outer);
   const exitMat = mat('#2f9e57'), exitSign = new THREE.MeshBasicMaterial({ map: signTexture('EXIT', { w: 256, h: 96, bg: '#2f9e57', accent: '' }) });
+  // emergency exit out of the VK Exhibition, between Showcases 4 and 5, leading to the exit corridor and the gate at x 41.5 to 43.2
+  { const s = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.36, 0.08), [exitMat, exitMat, exitMat, exitMat, exitSign, exitSign]); s.position.set(33.8, 2.45, 46.29); venue.add(s);
+    venue.add(flat(rectPts([32.9, 44.9, 34.7, 48.3]), 0.016, mat('#2f9e57', { transparent: true, opacity: 0.4 })));
+    flatLabel(ctx.groups.labels, 'Emergency exit', 'VK Exhibition', 33.8, 43.9, 2.6, 0.7, false, { y: 0.05, color: '#14653a' });
+    flatLabel(ctx.groups.labels, 'Emergency exit', 'end of the corridor', 148.9, 15.2, 2.6, 0.7, false, { y: 0.05, color: '#14653a' }); }
   PLAN.green.forEach(([x0, z0, x1, z1]) => {
     const alongX = (x1 - x0) > (z1 - z0), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
     const px = alongX ? cx : (cx < LEN / 2 ? IN.x0 + 0.03 : IN.x1 - 0.03), pz = alongX ? (cz < WID / 2 ? IN.z0 + 0.03 : IN.z1 - 0.03) : cz;
@@ -263,8 +331,7 @@ function buildVenue(ctx) {
   });
   // media byte spots (8 × 6 ft pads)
   const pad = mat('#b9e3c0');
-  [[53.1, 12.0], [53.1, 13.83], [53.1, 15.67]].forEach(([x, z]) => venue.add(flat(rectPts([x + 0.05, z + 0.05, x + 1.78, z + 1.78]), 0.02, pad)));
-  [[56.1, 4.9], [56.1, 6.73], [56.1, 8.57]].forEach(([x, z]) => venue.add(flat(rectPts([x + 0.05, z + 0.05, x + 1.78, z + 1.78]), 0.02, pad)));
+  [53.1, 56.1].forEach((x) => [4.9, 6.73, 8.57].forEach((z) => venue.add(flat(rectPts([x + 0.05, z + 0.05, x + 1.78, z + 1.78]), 0.02, pad))));   // two rows of three, all inside the media byte room
   // LED TVs printed on the layout: six in Nyay Setu, two on the Feed Back Wall, two at Registration
   const tv = (x, z, rot) => { const b = box(venue, x, z, 1.15, 1.22, 0.7, 0.06, mat('#111'), rot); b.castShadow = false; };
   for (let i = 0; i < 6; i++) tv(42.2 + i * 1.75, 4.76, 0);
@@ -290,7 +357,30 @@ function buildVenue(ctx) {
     [-0.66, 0.66].forEach((d) => { box(venue, 5.9, z + d, 0.9, 1.2, 0.05, 0.05, rail); [5.3, 6.5].forEach((x) => box(venue, x, z + d, 0, 0.05, 0.92, 0.05, rail)); ctx.colliders.push({ x1: 5.3, z1: z + d, x2: 6.5, z2: z + d, r: 0.04 }); });
   });
   // VIP entry lane along the south side of the Introduction
-  box(venue, 18.9, 21.25, 0.9, 12.6, 0.05, 0.05, rail); for (let x = 12.6; x <= 25.3; x += 2.1) box(venue, x, 21.25, 0, 0.05, 0.92, 0.05, rail);
+  // jail barricade the whole way, from the VIP gate in the Registration wall to the Exhibition door, so nobody in the hall can step into the lane or reach a VIP gate
+  jail(venue, ctx, [[11.9, 19.2], [13.0, 19.2], [13.0, 21.25], [25.3, 21.25]], '#7a1f3d');
+  flatLabel(ctx.groups.labels, 'VIP lane · barricaded', 'staffed gate at the end', 19.2, 21.78, 5.6, 0.5, false, { y: 0.05, color: '#7a1f3d' });
+  // Registration side: counter 6 is the VIP desk, barricaded off from the visitor queues
+  jail(venue, ctx, [[4.9, 18.55], [11.75, 18.55]], '#7a1f3d');
+  flatLabel(ctx.groups.labels, 'VIP desk · barricaded lane', '', 6.9, 21.55, 4.2, 0.5, false, { y: 0.05, color: '#7a1f3d' });
+  // exit pathway inside the Main Entry: the stream going out is kept apart from the stream coming in
+  jail(venue, ctx, [[0.7, 33.2], [4.45, 33.2]], '#7b8089');
+  flatLabel(ctx.groups.labels, 'Way out · barricaded', '', 2.55, 33.75, 3.4, 0.45, false, { y: 0.05 });
+  // QR scan point before Registration, for visitors who have not pre-registered
+  venue.add(flat(rectPts([2.3, 23.9, 4.5, 27.5]), 0.016, mat('#fff2b3', { transparent: true, opacity: 0.9 })));
+  const qr = canvasTexture(256, 256, (c, w, h) => {
+    c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#111'; const N = 25, u = (w - 24) / N, r = rng(7);
+    const inFinder = (i, j) => (i < 8 && j < 8) || (i >= N - 8 && j < 8) || (i < 8 && j >= N - 8);
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (!inFinder(i, j) && r() > 0.5) c.fillRect(12 + i * u, 12 + j * u, u, u);
+    [[0, 0], [N - 7, 0], [0, N - 7]].forEach(([i, j]) => { c.fillStyle = '#111'; c.fillRect(12 + i * u, 12 + j * u, 7 * u, 7 * u); c.fillStyle = '#fff'; c.fillRect(12 + (i + 1) * u, 12 + (j + 1) * u, 5 * u, 5 * u); c.fillStyle = '#111'; c.fillRect(12 + (i + 2) * u, 12 + (j + 2) * u, 3 * u, 3 * u); });
+  });
+  const qrFace = new THREE.MeshBasicMaterial({ map: qr }), qrHead = new THREE.MeshBasicMaterial({ map: signTexture('Not pre-registered?', { w: 512, h: 190, bg: '#1d1b4b', sub: 'Scan to register first' }) });
+  [24.4, 25.7, 27.0].forEach((z) => {
+    box(venue, 4.2, z, 0, 0.06, 1.95, 1.0, mat('#f6f4ef')); rectCollide(ctx, 4.17, z - 0.5, 4.23, z + 0.5, 1.95);
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.72), qrFace); q.position.set(4.165, 1.05, z); q.rotation.y = -Math.PI / 2; venue.add(q);
+    const hd = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.34), qrHead); hd.position.set(4.165, 1.68, z); hd.rotation.y = -Math.PI / 2; venue.add(hd);
+  });
+  flatLabel(ctx.groups.labels, 'QR scan point', 'not pre-registered? scan here first', 3.4, 25.7, 3.4, 0.9, true, { y: 0.05 });
 
   // names on the floor
   const labels = ctx.groups.labels;
@@ -474,7 +564,7 @@ export const BRAND = [
       ['Shown as', 'A 10 × 8 ft Sahebji panel with an 8 × 7 ft panel each side for Gitarth Ganga and Jyot.'],
       ['Open point', 'Which wall is the “1st wall” is an assumption. A scribble beside this room on the print (“for media …”) could not be read.'],
     ],
-    panels: [I(8, 7, 2, 'logo', 'Gitarth Ganga', { s: 1.2, no: 1 }), I(10, 8, 1.5, 'story', 'Sahebji · the visionary', { s: 10.4, no: 2 }), I(8, 7, 2, 'logo', 'Jyot', { s: 21.6, no: 3 })],
+    panels: [I(8, 6.8, 3.2, 'logo', 'Gitarth Ganga', { s: 1.2, no: 1 }), I(10, 8, 1.5, 'story', 'Sahebji · the visionary', { s: 10.4, no: 2 }), I(8, 7, 2, 'logo', 'Jyot', { s: 21.6, no: 3 })],
   },
   {
     id: 'W9', name: 'VIP Lounge, other walls', a: [115.62, 12.9], b: [115.62, 2.0], n: [1, 0], hFt: 10, lenFt: 36, back: 0.3,
@@ -483,7 +573,7 @@ export const BRAND = [
       ['Content (from your print)', 'Deep contents relating to Sahebji: tweets and letters. The other three walls can be filled with all the testimonials.'],
       ['Shown as', 'Three panels 10 × 7 ft: tweets, letters, testimonials.'],
     ],
-    panels: [I(10, 7, 2, 'quote', 'Tweets', { s: 1.5, no: 1 }), I(10, 7, 2, 'story', 'Letters', { s: 13, no: 2 }), I(10, 7, 2, 'quote', 'Testimonials', { s: 24.5, no: 3 })],
+    panels: [I(10, 7, 2, 'quote', 'Tweets', { s: 1.5, no: 1 }), I(10, 5, 4.5, 'story', 'Letters', { s: 13, no: 2 }), I(10, 6.8, 3.2, 'quote', 'Testimonials', { s: 24.5, no: 3 })],
   },
   {
     id: 'W10', name: 'GG Khand banner', a: [97.2, 16.78], b: [86.8, 16.78], n: [0, -1], hFt: 10, lenFt: 34, back: 0.3,
@@ -492,11 +582,11 @@ export const BRAND = [
       ['Content (from your print)', 'Branding inside GG Khand? Who is doing it, and what: so that the banner outside and inside can relate.'],
       ['Shown as', 'One 20 × 7 ft banner outside, marked “to be decided”.'],
     ],
-    panels: [I(20, 7, 2, 'story', 'Gitarth Ganga · to be decided', { s: 7, no: 1 })],
+    panels: [I(20, 7, 2, 'story', 'Gitarth Ganga · to be decided', { s: 12, no: 1 })],
   },
   {
-    id: 'W11', name: 'Media byte backdrops', a: [53.14, 17.5], b: [53.14, 12.0], n: [1, 0], hFt: 8, lenFt: 18, back: 0.3,
-    where: 'The six media byte spots (8 × 6 ft) in the Media Lounge: three by Nyay Setu, three by the corridor.',
+    id: 'W11', name: 'Media byte backdrops', a: [53.14, 10.4], b: [53.14, 4.9], n: [1, 0], hFt: 8, lenFt: 18, back: 0.3,
+    where: 'The six media byte spots (8 × 6 ft) inside the media byte room: two rows of three, backdrops on the two long sides.',
     rows: [
       ['Content (from your print)', 'Standee backdrop for media bytes.'],
       ['Shown as', 'One 5 × 7 ft backdrop at the back of each of the six spots.'],
@@ -505,8 +595,8 @@ export const BRAND = [
     outside: { a: [57.86, 4.9], n: [-1, 0], panels: rep(3, (i) => I(5, 7, 0.3, 'logo', 'VK 5.0 · media byte', { s: 0.5 + i * 6.02 })) },
   },
   {
-    id: 'W12', name: 'Podcast Rooms front', a: [67.7, 6.62], b: [73.4, 6.62], n: [0, 1], hFt: 10, lenFt: 19, back: 0.3,
-    where: 'Front wall of the two Podcast Rooms, between their doors, above the landing.',
+    id: 'W12', name: 'Podcast Rooms front', a: [63.5, 6.62], b: [69.0, 6.62], n: [0, 1], hFt: 10, lenFt: 18, back: 0.3,
+    where: 'Front wall of Podcast Room 1, beside the two doors that now sit together at the corner, above the landing.',
     rows: [
       ['Content (from your print)', 'Ask Purva or Rithvi for the design element. (The second name is hard to read on the print.)'],
       ['Shown as', 'One 16 × 6 ft placeholder panel.'],
@@ -578,7 +668,7 @@ export const FLOW = [
   { p: [[32.55, 22.6], [32.55, 17.2]], n: 1 }, { p: [[36.5, 13.2], [41.8, 13.2], [46.5, 11.6], [52.6, 8.6], [55.4, 11.0], [59.6, 13.6]], step: 5 },
   { p: [[60.6, 11.3], [77.3, 11.3]], n: 3 }, { p: [[77.6, 12.2], [77.6, 14.4]], n: 1 }, { p: [[80.5, 15.0], [130, 15.0]], step: 8 },
   { p: [[82, 17.4], [82, 26.5]], n: 2 }, { p: [[85, 24.1], [104.8, 24.1]], n: 3 }, { p: [[108, 23.95], [120.6, 23.95]], n: 2 },
-  { p: [[141.6, 24.1], [149.4, 23.9]], n: 1 },
+  { p: [[135, 15.2], [147.95, 15.2], [147.95, 23.6], [150.4, 24.0]], step: 7 },
   { p: [[119.4, 50.0], [4.4, 50.0]], step: 9.5 }, { p: [[2.0, 49.4], [2.0, 40.5], [0.4, 36.5], [-3.4, 35.2]], n: 3 },
   { p: [[-4.2, 35.4], LANE_OUT[1], LANE_OUT[3], LANE_OUT[5], LANE_OUT[7]], step: 7 },
 ];
@@ -605,6 +695,8 @@ const TOUR = [
   { p: LANE_IN[6] }, { p: LANE_IN[4] }, { p: LANE_IN[2] }, { p: LANE_IN[0] },
   { p: [-3.4, 30.2], stop: S('Main Entry · VK banner selfie booth · W6', '50 ft wide, arch and steps · straight ahead, on the back of Showcase 6: the VK banner as a selfie booth (your note)', [4.5, 34.9]) },
   { p: [1.9, 31.0] },
+  { p: [2.0, 26.6] },
+  { p: [2.0, 25.4], stop: S('QR scan point', 'Visitors who have not pre-registered scan the QR code here, before the Registration desks', [4.2, 25.7]) },
   { p: [2.0, 22.5] },
   { p: [2.5, 21.0], stop: S('Panellists and schedule wall · W4', 'Panellists and schedule of sessions, day-wise (pending)', [IN.x0, 9]) },
   { p: [2.2, 13.0] },
@@ -633,7 +725,7 @@ const TOUR = [
   { p: [41.6, 13.2] },
   { p: [46.6, 11.8], stop: S('Nyay Setu', '43 × 40 ft · six 55-inch LED TVs on the corridor-side wall', [46.6, 4.7]) },
   { p: [52.2, 8.6] },
-  { p: [55.6, 11.3], stop: S('Media Lounge · W11', '43 × 18 ft · six media byte spots with standee backdrops', [53.2, 14.8]) },
+  { p: [55.6, 11.3], stop: S('Media Lounge · W11', 'Media byte room · six media byte spots inside it, with standee backdrops', [55.5, 7.6]) },
   { p: [59.8, 13.6] }, { p: [61.2, 11.3] },
   { p: [70.5, 11.3], stop: S('Podcast Rooms · W12', 'Two rooms, 18 × 24 ft, on a raised landing · design element to be briefed', [70.5, 6.5]) },
   { p: [77.6, 11.5] }, { p: [77.6, 14.9] }, { p: [79.85, 14.6] }, { p: [79.85, 12.2] },
@@ -641,10 +733,14 @@ const TOUR = [
   { p: [79.85, 12.2] }, { p: [79.85, 14.9] },
   { p: [106.6, 15.9], stop: S('Sahebji Khand', '38 × 30 ft · beside the Session Hall', [109.5, 9]) },
   { p: [116.3, 14.9] }, { p: [116.3, 11.6] }, { p: [118.9, 11.1] },
-  { p: [121.5, 10.4], stop: S('VIP Lounge and Dining · W8, W9', '9 round tables, 5 counter tables, 2 sofas with a TV unit, hand wash basin · GG, Sahebji and Jyot on the first wall', [121, 1.7]) },
+  { p: [121.5, 10.4], stop: S('VIP Lounge and Dining · W8, W9', '9 round tables, 5 counter tables, 2 sofas in the far corner facing the guest door, TV unit, hand wash basin · GG, Sahebji and Jyot on the first wall', [121, 1.7]) },
   { p: [118.9, 11.1] }, { p: [116.3, 11.6] }, { p: [116.3, 14.9] },
   { p: [132.8, 15.2], stop: S('Washroom and Maintenance Room', 'Washroom 39′6″ × 66′ · Maintenance Room 16′4″ × 48′ · Store Room beside the VIP Lounge', [141, 9]) },
-  { p: [106.2, 15.2], stop: S('Sadhu ji Khand and Sadhvi ji Khand', '18 × 30 ft each', [106.2, 20]) },
+  { p: [140, 15.2] }, { p: [147.95, 15.2], stop: S('Emergency exit · end of the corridor', 'The gate already built at the end of the corridor, marked as an emergency exit', [151.3, 15.2]) },
+  { p: [147.95, 23.2] }, { p: [150.4, 24.2] }, { p: [150.4, 26.2] },
+  { p: [149.8, 28.0], stop: S('Multipurpose Room', '25 × 80 ft · entry and exit from the end of the corridor, beside the shoe rack · closed to the Mountain Area', [147.6, 42]) },
+  { p: [150.4, 26.2] }, { p: [150.4, 24.2] }, { p: [147.95, 23.2] }, { p: [147.95, 15.2] }, { p: [140, 15.2] },
+  { p: [106.2, 15.2], stop: S('Sadhvi ji and Sadhu ji Khands', 'Sadhvi ji Khand and wada, a 1 ft gap, then Sadhu ji Khand and wada · 18 × 30 ft each', [108, 20]) },
   { p: [92, 15.0], stop: S('GG Khand · W10', '18 × 40 ft · banner outside, to relate with the branding inside (to be decided)', [92, 16.8]) },
   { p: [82, 15.2] }, { p: [82, 21] },
   { p: [82, 25.2], stop: S('Map and schedule standee · S2', 'By the GG Khand corner, on the way into the hall', [86.2, 24.2]) },
@@ -653,9 +749,7 @@ const TOUR = [
   { p: [104.6, 24.2], stop: S('Tunnel', '50 × 10 × 10 ft · from the hall into the Mountain Area', [114, 23.95]) },
   { p: [107.5, 23.95] }, { p: [121.0, 23.95] }, { p: [122.6, 24.2] },
   { p: [126.5, 24.8], stop: S('Mountain Area', '93 × 72′6″ · one-way loop, as the arrows on the print', [133, 37]) },
-  { p: [141.6, 24.1] }, { p: [150.4, 23.85] }, { p: [150.4, 26.2] },
-  { p: [149.8, 28.0], stop: S('Multipurpose Room', '25 × 80 ft · its door is on the Mountain Area side', [147.6, 42]) },
-  { p: [150.4, 26.2] }, { p: [150.4, 23.85] }, { p: [142.2, 24.4] }, { p: [142.1, 37.5] }, { p: [140.4, 46.5] }, { p: [133, 49.8] }, { p: [124, 50.2] }, { p: [121.2, 50.0] },
+  { p: [141.6, 24.1] }, { p: [142.2, 24.4] }, { p: [142.1, 37.5] }, { p: [140.4, 46.5] }, { p: [133, 49.8] }, { p: [124, 50.2] }, { p: [121.2, 50.0] },
   w1stop(117.8, 'Exit corridor · W1 begins'), w1stop(98, 'Exit corridor · W1'), w1stop(79, 'Exit corridor · W1'), w1stop(61, 'Exit corridor · W1'), w1stop(42, 'Exit corridor · W1'), w1stop(24, 'Exit corridor · W1'), w1stop(9, 'Exit corridor · W1 ends'),
   { p: [2.2, 50.0] },
   { p: [2.7, 49.6], stop: S('Best wishes and Feedback wall · W2', 'Last wall before the way out', [IN.x0, 43]) },
@@ -691,6 +785,8 @@ function buildDecor(ctx) {
   const arrow = (x, z, ux, uz, m, s = 1) => { const a = new THREE.Mesh(ageo, m); a.name = 'flow'; a.position.set(x, 0.045, z); a.rotation.y = Math.atan2(-uz, ux); a.scale.setScalar(s); g.add(a); };
   PLAN.arrows.forEach(([x, z, ux, uz]) => arrow(x, z, ux, uz, printed, 0.8));
   FLOW.forEach((f) => flowArrows(f).forEach(([x, z, ux, uz]) => arrow(x, z, ux, uz, added)));
+  const green = new THREE.MeshBasicMaterial({ color: 0x2f9e57 });
+  flowArrows({ p: [[33.8, 44.2], [33.8, 49.6], [41.2, 49.6], [42.3, 50.4]], step: 2.6 }).forEach(([x, z, ux, uz]) => arrow(x, z, ux, uz, green, 0.7));      // emergency way out of the VK Exhibition
 
   // entry arch across the 50 ft Main Entry
   const gzc = (GATE[0] + GATE[1]) / 2;
@@ -707,16 +803,9 @@ function buildDecor(ctx) {
   [[131.5, 37.3, 6.2, 8.0, snow], [127.2, 33.2, 3.4, 4.2, rock], [127.6, 41.6, 3.6, 4.6, rock], [135.6, 33.0, 3.2, 3.8, rock], [135.4, 42.0, 3.6, 4.4, rock], [131.2, 30.4, 2.6, 3.0, rock], [131.6, 44.6, 2.8, 3.2, rock]]
     .forEach(([x, z, r, h, m]) => { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), m); c.position.set(x, h / 2, z); c.rotation.y = x; c.castShadow = true; g.add(c); ctx.colliders.push({ x1: x - 0.01, z1: z, x2: x + 0.01, z2: z, r: r * 0.8 }); });
 
-  // LED walls: hall stage (36 × 12 ft with two wings) and the 20 ft LED screen printed on the Introduction stage
-  const west = -Math.PI / 2, sy = 4 * FT, sx = HALLSTAGE[2] - 0.35, sz = (HALLSTAGE[1] + HALLSTAGE[3]) / 2;
-  const led = canvasTexture(1152, 384, (c, w, h) => {
-    const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#15143f'); gr.addColorStop(0.6, '#2c2a7c'); gr.addColorStop(1, '#c76a12');
-    c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = GOLD; c.beginPath(); c.arc(w * 0.84, h * 0.5, h * 0.26, 0, 7); c.fill();
-    c.fillStyle = '#fff'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = `400 150px ${DISPLAY}`; c.fillText('VK 5.0', 70, 190);
-    c.font = `400 54px ${DISPLAY}`; c.fillStyle = GOLD; c.fillText('Vasudhaiva Kutumbakam Ki Oar', 74, 276);
-  });
-  box(g, sx + 0.08, sz, sy + 0.2, 0.12, 3.86, 17.4, mat('#111'));
-  const ledMesh = new THREE.Mesh(new THREE.PlaneGeometry(36 * FT, 12 * FT), new THREE.MeshBasicMaterial({ map: led })); ledMesh.position.set(sx, sy + 0.3 + 1.83, sz); ledMesh.rotation.y = west; g.add(ledMesh);
+  // 20 ft LED screen printed on the Introduction stage
+  // (no backdrop on the hall stage: the Mountain Area behind it is the backdrop)
+  const west = -Math.PI / 2;
   box(g, INTROSTAGE[2] - 0.1, 16.25, 2.5 * FT + 0.3, 0.1, 3.5, 20 * FT + 0.2, mat('#111'));
   const led2 = new THREE.Mesh(new THREE.PlaneGeometry(20 * FT, 11 * FT), new THREE.MeshBasicMaterial({ map: signTexture('VK 5.0', { w: 800, h: 440, bg: '#15143f', font: DISPLAY, weight: 400, sub: '20 ft LED screen' }) })); led2.position.set(INTROSTAGE[2] - 0.16, 2.5 * FT + 0.38 + 5.5 * FT, 16.25); led2.rotation.y = west; g.add(led2);
 
