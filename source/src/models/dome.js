@@ -58,7 +58,7 @@ PLAN.thin.push([122.16, 17.27, 129.2, 17.27], [122.16, 20.29, 129.2, 20.29], [12
 PLAN.thin.push([53.07, 10.37, 56.12, 10.37]);
 dropSegs([52.75, 11.9, 53.07, 17.79], [52.6, 11.9, 52.6, 17.79]);      // the Nyay Setu side wall of spots 4 to 6 is opened
 PLAN.thin.push([55.7, 12.1, 55.7, 17.6], [53.07, 12.1, 55.7, 12.1]);
-PLAN.walls.push([53.41, 4.58, 55.46, 4.74]);        // the entry from the 8 ft corridor into the Media Lounge is closed
+PLAN.walls.push([53.41, 4.58, 53.9, 4.74], [55.2, 4.58, 55.46, 4.74]);        // the corridor side of the Media Lounge is closed, except one emergency entry (1.3 m) just before spot 1
 // Multipurpose Room: no way in from the Mountain Area. The way in and out is from the end of the corridor, beside the shoe rack
 openH(22.85, 147.2, 148.7);
 PLAN.walls.push([146.9, 22.85, 147.06, 24.85]);
@@ -123,7 +123,7 @@ export const AREAS = [
 // name signs over doors: text, x, z, 1 = door in a wall that runs across the dome (north to south), sign width in metres
 const DOORS = [
   ['Introduction · Main entry', 11.8, 13.1, 1, 2.4], ['VIP entry', 11.8, 19.9, 1, 1.3], ['VK Exhibition', 26.45, 22.35, 0, 1.6],
-  ['Office and First Aid', 12.65, 4.65, 0, 1.6], ['Media Room', 39.75, 4.65, 0, 1.4], ['Podcast Room 1', 69.76, 6.55, 0, 1.3], ['Podcast Room 2', 71.23, 6.55, 0, 1.3], ['Session Hall', 79.85, 13.25, 0, 1.5], ['Session Hall', 105.2, 13.25, 0, 1.4],
+  ['Office and First Aid', 12.65, 4.65, 0, 1.6], ['Media Room', 39.75, 4.65, 0, 1.4], ['Emergency entry · VIP panelists and media byte', 54.55, 4.65, 0, 1.3], ['Podcast Room 1', 69.76, 6.55, 0, 1.3], ['Podcast Room 2', 71.23, 6.55, 0, 1.3], ['Session Hall', 79.85, 13.25, 0, 1.5], ['Session Hall', 105.2, 13.25, 0, 1.4],
   ['Sahebji Khand', 107.15, 13.25, 0, 1.5], ['VIP Lounge', 116.3, 13.25, 0, 1.4], ['VIP Lounge', 126.6, 13.25, 0, 1.3], ['Store Room', 128.5, 13.25, 0, 1.3],
   ['GG Khand · Enter', 85.14, 17.85, 1, 1.3], ['GG Khand · Exit', 85.14, 21.35, 1, 1.3], ['Sadhvi ji Khand', 105.05, 16.9, 0, 1.4], ['Sadhu ji Khand', 114.55, 16.9, 0, 1.4],
   ['Inventory · via Office', 24.02, 9.4, 1, 1.0], ['Multipurpose Room · Entry and Exit', 147.95, 22.85, 0, 1.9],
