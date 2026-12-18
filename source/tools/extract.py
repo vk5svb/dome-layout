@@ -14,6 +14,15 @@ for d in D:
             a,b=it[1],it[2]
             if sc: segs[sc].append((a.x,a.y,b.x,b.y))
             if pts_all is not None: pts_all+= [(a.x,a.y),(b.x,b.y)]
+        elif it[0]=='c':
+            # curves (door swings, arcs): sampled as short chords
+            P0,P1,P2,P3=it[1],it[2],it[3],it[4]; pts=[]
+            for k in range(7):
+                t=k/6; u=1-t
+                pts.append((u**3*P0.x+3*u*u*t*P1.x+3*u*t*t*P2.x+t**3*P3.x, u**3*P0.y+3*u*u*t*P1.y+3*u*t*t*P2.y+t**3*P3.y))
+            if sc:
+                for k in range(6): segs[sc].append(pts[k]+pts[k+1])
+            pts_all=None
         elif it[0]=='qu':
             q=it[1]; P=[(q.ul.x,q.ul.y),(q.ur.x,q.ur.y),(q.lr.x,q.lr.y),(q.ll.x,q.ll.y)]
             if sc:
