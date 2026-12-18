@@ -108,7 +108,6 @@ export const AREAS = [
   show(1, 'north row, middle · first on the route'), show(2, 'north row, east end'), show(3, 'south row, east end'), show(4, 'south row, middle'),
   show(5, 'south row, west end'), show(6, 'west end, its back to the Main Entry'), show(7, 'north row, west end · last before the Central Vistara'),
   A('Central Vistara', 'Eight-sided, about 31 × 31 ft · the flow arrows on the print go round it clockwise', [29.0, 30.2, 38.5, 39.7], E, { c: '#ffd27a', h: 4, at: [33.74, 36.7], w: 5, y: 0.26, poly: PLAN.vistara }),
-  A('QR scan point', 'Visitors who have not pre-registered scan a QR code here, before the Registration desks', [2.3, 23.9, 4.5, 27.5], C, { c: '#fff2b3', h: 2, at: [3.4, 25.7], w: 3.0, rot: 1, noLabel: 1 }),
   A('Main Entry', '50 ft wide · arch and steps', [-2.4, GATE[0], 4.5, GATE[1]], C, { h: 6, at: [1.9, 30.9], w: 9, rot: 1 }),
   A('Entry approach', 'Printed “80 ft corridor” · 50 ft wide, curved · your note: frames of 10 × 10 ft along it', [-22, 23, -2.4, 62], C, { h: 5, noLabel: 1 }),
   A('8 ft corridor', 'From the Main Entry along the west and north sides to the Media Lounge · your question: is this for the common public?', [0.6, 0.6, 61, 3.4], C, { c: '#f4e36c', at: [31, 2.3], w: 8, sub0: 1 }),
@@ -412,21 +411,6 @@ function buildVenue(ctx) {
   // exit lane: from the Mountain Area exit door along the 10 ft exit corridor, jail barricade on the hall side the whole way (gap at the VK Exhibition emergency exit), ending before the Feedback wall W2
   jail(venue, ctx, [[120.9, 48.75], [35.2, 48.75]], '#7b8089'); jail(venue, ctx, [[32.4, 48.75], [4.4, 48.75]], '#7b8089');
   flatLabel(ctx.groups.labels, 'Exit lane · jail barricade', 'from the Mountain Area exit to the Feedback wall', 100, 49.5, 8, 0.5, false, { y: 0.05 });
-  // QR scan point before Registration, for visitors who have not pre-registered
-  venue.add(flat(rectPts([2.3, 23.9, 4.5, 27.5]), 0.016, mat('#fff2b3', { transparent: true, opacity: 0.9 })));
-  const qr = canvasTexture(256, 256, (c, w, h) => {
-    c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#111'; const N = 25, u = (w - 24) / N, r = rng(7);
-    const inFinder = (i, j) => (i < 8 && j < 8) || (i >= N - 8 && j < 8) || (i < 8 && j >= N - 8);
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (!inFinder(i, j) && r() > 0.5) c.fillRect(12 + i * u, 12 + j * u, u, u);
-    [[0, 0], [N - 7, 0], [0, N - 7]].forEach(([i, j]) => { c.fillStyle = '#111'; c.fillRect(12 + i * u, 12 + j * u, 7 * u, 7 * u); c.fillStyle = '#fff'; c.fillRect(12 + (i + 1) * u, 12 + (j + 1) * u, 5 * u, 5 * u); c.fillStyle = '#111'; c.fillRect(12 + (i + 2) * u, 12 + (j + 2) * u, 3 * u, 3 * u); });
-  });
-  const qrFace = new THREE.MeshBasicMaterial({ map: qr }), qrHead = new THREE.MeshBasicMaterial({ map: signTexture('Not pre-registered?', { w: 512, h: 190, bg: '#1d1b4b', sub: 'Scan to register first' }) });
-  [24.4, 25.7, 27.0].forEach((z) => {
-    box(venue, 4.2, z, 0, 0.06, 1.95, 1.0, mat('#f6f4ef')); rectCollide(ctx, 4.17, z - 0.5, 4.23, z + 0.5, 1.95);
-    const q = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.72), qrFace); q.position.set(4.165, 1.05, z); q.rotation.y = -Math.PI / 2; venue.add(q);
-    const hd = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.34), qrHead); hd.position.set(4.165, 1.68, z); hd.rotation.y = -Math.PI / 2; venue.add(hd);
-  });
-  flatLabel(ctx.groups.labels, 'QR scan point', 'not pre-registered? scan here first', 3.4, 25.7, 3.4, 0.9, true, { y: 0.05 });
 
   // names on the floor
   const labels = ctx.groups.labels;
@@ -750,7 +734,6 @@ const TOUR = [
   { p: [-3.4, 30.2], stop: S('Main Entry · VK banner selfie booth · W6', '50 ft wide, arch and steps · straight ahead, on the back of Showcase 6: the VK banner as a selfie booth (your note)', [4.5, 34.9]) },
   { p: [1.9, 31.0] },
   { p: [2.0, 26.6] },
-  { p: [2.0, 25.4], stop: S('QR scan point', 'Visitors who have not pre-registered scan the QR code here, before the Registration desks', [4.2, 25.7]) },
   { p: [2.0, 22.5] },
   { p: [2.5, 21.0], stop: S('Panellists and schedule wall · W4', 'Panellists and schedule of sessions, day-wise (pending)', [IN.x0, 9]) },
   { p: [2.2, 13.0] },

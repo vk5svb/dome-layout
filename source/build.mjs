@@ -15,7 +15,7 @@ const ACC = `    <h2>Also shown</h2>
       <li>Entry arch across the 50 ft Main Entry</li>
       <li>Partition down the middle of the entry approach, branded on both faces (W13)</li>
       <li>No backdrop behind the hall stage: the Mountain Area is the backdrop</li>
-      <li>QR scan point before Registration for visitors who have not pre-registered; jail barricades on the VIP lane, at the VIP desk and on the way out; emergency exits marked in green</li>
+      <li>Jail barricades on the VIP lane, at the VIP desk and on the way out; emergency exits marked in green</li>
       <li>20 ft LED screen on the Introduction stage, LED TVs as printed on the layout</li>
       <li>Mountain set piece in the Mountain Area: a placeholder, the layout only draws the route round it</li>
       <li>Pink floor arrows are the ones drawn on the layout. Blue arrows fill in the stretches the layout leaves without arrows.</li>
@@ -26,7 +26,7 @@ const ACC = `    <h2>Also shown</h2>
 const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
     <ul>
       <li>Registration: counter 6 is the VIP desk, in a barricaded lane beside the VIP gate. A jail barricade runs from the VIP gate along the south side of the Introduction to the Exhibition door, so nobody in the hall can step into the lane or reach a VIP gate. The lane end near the Exhibition door needs a staffed gate (assumed).</li>
-      <li>QR scan point: three QR standees in the corridor just before the Registration desks, for visitors who have not pre-registered. The QR codes shown are placeholders.</li>
+      <li>The QR scan point before Registration is removed.</li>
       <li>Media byte spots: all six (two rows of three) are inside the media byte room; the corridor side of the lounge is closed off with a partition.</li>
       <li>Inventory Room: the gap to the Introduction is closed; it opens only from the Office.</li>
       <li>GG Khand: second door in the corridor wall (Enter east, Exit west) with the way through in a U round the inside. The banner W10 moved clear of the new door.</li>
