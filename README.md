@@ -6,7 +6,8 @@ with the content plan from the hand-marked prints.
 `index.html` is the whole site:
 - Explore (3D or Plan), Walk (eye level or top view, with a mini-map) and Tour (39 stops, speed 0.5x to 2x)
 - Click any area, wall or standee to see it on its own
-- List: every place, the content plan (W1 to W13, S1 to S3) and notes
+- List: every place, the content plan (W1 to W13, S1 to S3), branding and notes
+- Branding tab: brand kit and placements, edit `source/src/branding.js`
 - Show: tick boxes for names, content panels, flow arrows and decor, seating
 
 ## Files

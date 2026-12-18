@@ -181,6 +181,23 @@ body[data-mode="walk"] .dock-walk .hint { animation: fadeout 0.6s ease 9s forwar
   .topbar h1 { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { body[data-mode="model"] #dock { animation-duration: 0.01s; } }
+.tabs button { padding-inline: 4px; font-size: 13px; }
+#branding { display: grid; gap: 12px; }
+.tbd { color: var(--accent-ink); font-style: italic; }
+.bk-status { display: inline-block; align-self: start; background: var(--soft); border: 1px dashed var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+.bk-logo { display: grid; place-items: center; height: 96px; border: 2px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: 13px; background: var(--soft); text-align: center; padding: 8px; }
+.bk-logo img { max-height: 80px; max-width: 100%; }
+.swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.swatch { display: flex; gap: 8px; align-items: center; font-size: 12px; }
+.swatch i { width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--line); flex: none; }
+.swatch b { display: block; color: var(--ink); font-size: 13px; }
+.swatch code { font-size: 12px; }
+.spots { list-style: none; padding: 0 !important; }
+.spots li { display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--line); padding-top: 6px; }
+.spots li div { flex: 1; }
+.spots b { color: var(--ink); }
+.spots small { display: block; color: var(--muted); }
+.spots button { padding: 4px 8px; font-size: 12px; }
 </style>
 </head>
 <body data-mode="model" data-view="eye">
@@ -219,6 +236,7 @@ body[data-mode="walk"] .dock-walk .hint { animation: fadeout 0.6s ease 9s forwar
   <div class="tabs" role="tablist">
     <button type="button" role="tab" data-tab="places" aria-selected="true">Places</button>
     <button type="button" role="tab" data-tab="brand" aria-selected="false">Content plan</button>
+    <button type="button" role="tab" data-tab="branding" aria-selected="false">Branding</button>
     <button type="button" role="tab" data-tab="notes" aria-selected="false">Notes</button>
   </div>
   <div class="tabpane" id="tab-places">
@@ -229,6 +247,9 @@ body[data-mode="walk"] .dock-walk .hint { animation: fadeout 0.6s ease 9s forwar
     <p class="lede">What goes where, taken from your hand-marked prints. Each place has an orange line and a number in the model. Panel artwork is a placeholder; sizes and counts are a first layout to react to.</p>
     <div id="brand-list" style="display:grid;gap:10px"></div>
 {{ACCESSORIES}}
+  </div>
+  <div class="tabpane" id="tab-branding" hidden>
+    <div id="branding"></div>
   </div>
   <div class="tabpane" id="tab-notes" hidden>
 {{NOTES}}

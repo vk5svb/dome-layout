@@ -1,5 +1,6 @@
 // VK 5.0 venue viewer: 3D model, walk-through and guided tour (eye level or top view).
 import { THREE, canvasTexture, FONT } from './util.js';
+import { BRANDING, TBD } from './branding.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 const $ = (id) => document.getElementById(id);
@@ -497,6 +498,29 @@ export function start(model) {
     b.addEventListener('click', () => { if (mode !== 'model') { setMode('model'); setPanel(true); } select(items.findIndex((it) => it.key === w.id)); closePanelOnPhone(); });
     card.appendChild(b); brandList.appendChild(card);
   });
+  {
+    const K = BRANDING, esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const val = (v) => (v.startsWith(TBD) ? `<span class="tbd">${esc(v)}</span>` : esc(v));
+    const dl = (rows) => `<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${val(v)}</dd>`).join('')}</dl>`;
+    const card = (title, body) => `<article class="wall"><header><h3>${title}</h3></header>${body}</article>`;
+    const logo = K.logo.src ? `<img src="${esc(K.logo.src)}" alt="${esc(K.name)} logo">` : 'Logo goes here<br>(send the logo file)';
+    const root = $('branding');
+    root.innerHTML = `<p class="lede">Brand kit for <b>${esc(K.name)}</b> and where it goes on the dome. Items in italics are waiting for the branding input.</p>
+      <span class="bk-status">${esc(K.status)}</span>
+      ${card('Identity', dl(K.identity))}
+      ${card('Logo', `<div class="bk-logo">${logo}</div>${dl(K.logo.rows)}`)}
+      ${card('Colours', `<p>Shown with the colours the model uses now. Send the brand colours to replace them.</p><div class="swatches">${K.colours.map((c) => `<div class="swatch"><i style="background:${esc(c.hex)}"></i><span><b>${esc(c.name)}</b><code>${esc(c.hex)}</code><br>${esc(c.note)}</span></div>`).join('')}</div>`)}
+      ${card('Typography', dl(K.type))}
+      ${card('Placements on the dome', `<ul class="spots">${K.placements.map((p, i) => `<li><div><b>${esc(p.spot)}</b><small>${esc(p.where)} · ${val(p.size)}</small></div><button type="button" class="ghost" data-spot="${i}">Show</button></li>`).join('')}</ul>`)}
+      ${card('Needed from you', `<ul>${K.needed.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`)}`;
+    root.querySelectorAll('[data-spot]').forEach((b) => b.addEventListener('click', () => {
+      const s = K.placements[+b.dataset.spot].show;
+      const i = items.findIndex((it) => (s.wall ? it.key === s.wall : it.type === 'area' && it.name === s.area));
+      if (i < 0) return;
+      if (mode !== 'model') { setMode('model'); setPanel(true); }
+      select(i); closePanelOnPhone();
+    }));
+  }
   document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
     document.querySelectorAll('.tabpane').forEach((p) => { p.hidden = p.id !== 'tab-' + b.dataset.tab; });
