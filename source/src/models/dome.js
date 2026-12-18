@@ -31,6 +31,8 @@ function openH(zc, g0, g1) {                       // cut a door gap g0..g1 (met
     }
   });
 }
+// Media Room: the opening to Nyay Setu at its north-east corner is closed
+PLAN.walls.push([40.41, 4.74, 40.56, 5.6]);
 // Media Room: the sofa group in the centre goes, tables and chairs run wall to wall instead
 PLAN.sofas = PLAN.sofas.filter(([x0, z0, x1, z1]) => !(x0 > 30.3 && x1 < 38.4 && z0 > 5.2 && z1 < 9.4));
 // Podcast Rooms: the original seating goes, the set is rebuilt against the wall on the main gate side of each room
