@@ -80,7 +80,7 @@ export const AREAS = [
   A('Office and First Aid', '18 × 40 ft', [11.9, 4.7, 23.9, 9.9], R, { c: '#d9defa' }),
   A('Inventory Room', '18 × 20 ft · entered only through the Office, no door to the Introduction', [24.1, 4.7, 30.0, 9.9], R, { c: '#f6c9c4' }),
   A('Media Room', '18 × 34 ft · office space for media people (your note) · tables and chairs wall to wall round the room, no sofas', [30.2, 4.7, 40.4, 9.9], R, { c: '#cdeccf' }),
-  A('Dhruv Khel', '40 × 34 ft · forecourt open to the exhibition, two entries to the inner room, which opens into Nyay Setu · the print puts a Feed Back Wall and two 55-inch LED TVs on its Media Room side', [30.2, 10.1, 40.4, 22.4], R, { c: '#d9defa', at: [35.3, 13.2], w: 7 }),
+  A('Dhruv Khel', '40 × 34 ft · forecourt open to the exhibition, two entries to the inner room, which opens into Nyay Setu', [30.2, 10.1, 40.4, 22.4], R, { c: '#d9defa', at: [35.3, 13.2], w: 7 }),
   A('Nyay Setu', '43 × 40 ft · six 55-inch LED TVs, three centred on the left wall and three on the right wall as you walk in', [40.6, 4.7, 52.8, 17.8], R, { c: '#d9defa', at: [46.7, 11.5], w: 8 }),
   A('Media Lounge', 'Media byte room · three of the six media byte spots, 8 × 6 ft, here; the other three are boxes beside it, towards the Maintenance Room, built the same way · standee backdrops for media bytes (your note)', [53.1, 4.9, 58.0, 10.4], R, { c: '#cdeccf', at: [55.5, 7.65], w: 4.3 }),
   A('Maintenance Room (centre)', '16′6″ × 52′8″ · closed service room', [44.1, 17.8, 59.4, 22.8], R, { c: '#9a9a9a', light: 1, y: H_WALL + 0.04, label: 'Maintenance Room' }),
@@ -373,14 +373,13 @@ function buildVenue(ctx) {
   };
   booths(55.46, 57.9, [4.9, 6.72, 8.55, 10.37], 1, true);
   booths(53.18, 55.62, [17.6, 15.77, 13.94, 12.11], 4, true);
-  // LED TVs printed on the layout: six in Nyay Setu, two on the Feed Back Wall, four in the Registration holding area, one in the VIP lane
+  // LED TVs printed on the layout: six in Nyay Setu, four in the Registration holding area, one in the VIP lane
   const tv = (x, z, rot) => { const b = box(venue, x, z, 1.15, 1.22, 0.7, 0.06, mat('#111'), rot); b.castShadow = false; };
   // Nyay Setu: entering from Dhruv Khel, three TV units centred on the left (north) wall and three on the right (south) wall, so it can be used from both sides
   [44.95, 46.7, 48.45].forEach((x) => { tv(x, 4.78, 0); tv(x, 17.72, 0); });
-  tv(33.0, 10.16, 0); tv(37.6, 10.16, 0); tv(7.9, 22.24, 0);
+  tv(7.9, 22.24, 0);
   // Registration holding area (the five visitor counters): two TV units on the north wall and two on the east wall
   [6.4, 9.4].forEach((x) => tv(x, 4.76, 0)); [7.5, 16.3].forEach((z) => tv(11.62, z, Math.PI / 2));
-  const fb = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3), new THREE.MeshBasicMaterial({ map: signTexture('Feed Back Wall', { w: 416, h: 208, bg: '#3a2a78', sub: 'as printed on the layout' }) })); fb.position.set(35.3, 1.5, 10.17); venue.add(fb);
 
   // furniture: chairs as drawn (blue), sofas, the Session Hall table, registration counters and queue rails
   const seats = ctx.groups.chairs;
@@ -537,7 +536,6 @@ export const BRAND = [
     rows: [
       ['Wall', 'About 40 ft between the corner and the Main Entry'],
       ['Content (from your print)', 'Best wishes (the name in brackets could not be read) · Feedback wall.'],
-      ['Note', 'The layout also prints a “Feed Back Wall” inside Dhruv Khel. Decide whether both are wanted.'],
     ],
     panels: pack(W2A, W2B, [I(12, 8, 2, 'story', 'Best wishes'), I(20, 8, 2, 'quote', 'Feedback wall')]),
   },
@@ -777,7 +775,6 @@ const TOUR = [
   { p: [32.55, 24.0] },
   { p: [32.55, 19.6], stop: S('Dhruv Khel', '40 × 34 ft · forecourt, then two entries to the inner room', [35.3, 13]) },
   { p: [32.55, 15.2] },
-  { p: [35.3, 13.6], stop: S('Dhruv Khel · Feed Back Wall', 'Printed on the layout, with two 55-inch LED TVs · the inner room opens into Nyay Setu', [35.3, 10.1]) },
   { p: [41.6, 13.2] },
   { p: [46.6, 11.8], stop: S('Nyay Setu', '43 × 40 ft · six 55-inch LED TVs, three centred on the left wall and three on the right wall as you walk in', [46.6, 4.7]) },
   { p: [52.2, 8.6] },
