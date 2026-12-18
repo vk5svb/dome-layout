@@ -31,10 +31,13 @@ function openH(zc, g0, g1) {                       // cut a door gap g0..g1 (met
     }
   });
 }
+// Media Room: the sofa group in the centre goes, tables and chairs run wall to wall instead
+PLAN.sofas = PLAN.sofas.filter(([x0, z0, x1, z1]) => !(x0 > 30.3 && x1 < 38.4 && z0 > 5.2 && z1 < 9.4));
 // Inventory Room: no way into the Introduction, it is reached only through the Office
 PLAN.walls.push([23.89, 9.93, 24.96, 10.08]);
 // GG Khand: a second door in the corridor wall, so the way through is a U: in by the west door, round the inside, out by the east door
-openH(16.88, 95.3, 96.55);
+openH(16.88, 95.9, 97.2);
+PLAN.walls.push([91.17, 16.96, 91.33, 20.3]);                                  // GG Khand: lengthwise divider, in at the left door, round the end, back out by the right door
 // Khands, in order from the GG Khand: Sadhvi ji Khand, Sadhvi ji wada (touching), a 1 ft gap, Sadhu ji Khand, Sadhu ji wada (touching)
 dropSegs([115.38, 16.8, 115.54, 20.95], [106.39, 18.13, 106.55, 22.43], [107.82, 16.8, 115.54, 16.96], [105.87, 16.8, 106.5, 16.96], [96.75, 16.8, 104.55, 16.96], [96.75, 22.3, 115.33, 22.43],
   [131.3, 18.57, 131.3, 20.29], [124.21, 17.27, 124.21, 20.29], [121.7, 18.1, 121.7, 22.4], [124.21, 17.27, 129.81, 17.27], [115.54, 18.08, 121.71, 18.08], [124.21, 20.29, 131.3, 20.29], [116.71, 22.43, 121.71, 22.43],
@@ -68,7 +71,7 @@ export const AREAS = [
   A('Introduction', '40 × 60 ft · 324 chairs drawn · stage 32 × 10 ft, 2′6″ high, with a 20 ft LED screen', [11.9, 10.1, 30.0, 22.3], R, { c: '#cdeccf', at: [19.4, 16.25], w: 9, y: 0.03 }),
   A('Office and First Aid', '18 × 40 ft', [11.9, 4.7, 23.9, 9.9], R, { c: '#d9defa' }),
   A('Inventory Room', '18 × 20 ft · entered only through the Office, no door to the Introduction', [24.1, 4.7, 30.0, 9.9], R, { c: '#f6c9c4' }),
-  A('Media Room', '18 × 34 ft · office space for media people (your note)', [30.2, 4.7, 40.4, 9.9], R, { c: '#cdeccf' }),
+  A('Media Room', '18 × 34 ft · office space for media people (your note) · tables and chairs wall to wall round the room, no sofas', [30.2, 4.7, 40.4, 9.9], R, { c: '#cdeccf' }),
   A('Dhruv Khel', '40 × 34 ft · forecourt open to the exhibition, two entries to the inner room, which opens into Nyay Setu · the print puts a Feed Back Wall and two 55-inch LED TVs on its Media Room side', [30.2, 10.1, 40.4, 22.4], R, { c: '#d9defa', at: [35.3, 13.2], w: 7 }),
   A('Nyay Setu', '43 × 40 ft · six 55-inch LED TVs on the corridor-side wall', [40.6, 4.7, 52.8, 17.8], R, { c: '#d9defa', at: [46.7, 11.5], w: 8 }),
   A('Media Lounge', 'Media byte room · all six media byte spots, 8 × 6 ft, inside this room · standee backdrops for media bytes (your note)', [53.1, 4.9, 58.0, 10.4], R, { c: '#cdeccf', at: [55.5, 7.65], w: 4.3 }),
@@ -82,7 +85,7 @@ export const AREAS = [
   A('Store Room', '38 × 12 ft', [127.5, 1.7, 131.2, 13.2], R, { c: '#f3b08a' }),
   A('Washroom', '39′6″ × 66′', [131.3, 0.55, 151.4, 12.6], R, { c: '#efefef', at: [141.3, 6.6], w: 7 }),
   A('Maintenance Room (east)', '16′4″ × 48′', [131.3, 17.9, 145.9, 22.8], R, { c: '#e4e2dc', label: 'Maintenance Room' }),
-  A('GG Khand', '18 × 40 ft · a U-shaped way through: entry door and exit door on the corridor side · your note: decide the branding inside, so the banner outside can relate', [85.2, 16.9, 97.3, 22.3], R, { c: '#ffe6bd' }),
+  A('GG Khand', '18 × 40 ft · two doors in one line on the corridor side, one at each end (left in, right out), with a divider so visitors go in, turn round the end and come back out · your note: decide the branding inside, so the banner outside can relate', [85.2, 16.9, 97.3, 22.3], R, { c: '#ffe6bd' }),
   A('Sadhvi ji Khand', '18 × 30 ft · next to the GG Khand · door through to the Sadhvi ji wada', [97.4, 16.9, 106.4, 22.3], R, { c: '#ffc46b' }),
   A('Sadhvi ji wada', '14 × 20 ft · touches the Sadhvi ji Khand', [106.5, 18.1, 112.7, 22.4], R, { c: '#c5c7fb' }),
   A('Sadhu ji Khand', '18 × 30 ft · 1 ft gap after the Sadhvi ji wada · door through to the Sadhu ji wada', [113.0, 16.9, 122.0, 22.3], R, { c: '#ffc46b' }),
@@ -115,7 +118,7 @@ const DOORS = [
   ['Office and First Aid', 12.65, 4.65, 0, 1.6], ['Media Room', 39.75, 4.65, 0, 1.4], ['Media Lounge · Nyay Setu', 54.45, 4.75, 0, 2.2],
   ['Podcast Room 1', 69.76, 6.55, 0, 1.3], ['Podcast Room 2', 71.23, 6.55, 0, 1.3], ['Session Hall', 79.85, 13.25, 0, 1.5], ['Session Hall', 105.2, 13.25, 0, 1.4],
   ['Sahebji Khand', 107.15, 13.25, 0, 1.5], ['VIP Lounge', 116.3, 13.25, 0, 1.4], ['VIP Lounge', 126.6, 13.25, 0, 1.3], ['Store Room', 128.5, 13.25, 0, 1.3],
-  ['GG Khand · Enter', 85.85, 16.9, 0, 1.5], ['GG Khand · Exit', 95.93, 16.9, 0, 1.5], ['Sadhvi ji Khand', 105.05, 16.9, 0, 1.4], ['Sadhu ji Khand', 114.55, 16.9, 0, 1.4],
+  ['GG Khand · Enter', 85.85, 16.9, 0, 1.5], ['GG Khand · Exit', 96.55, 16.9, 0, 1.3], ['Sadhvi ji Khand', 105.05, 16.9, 0, 1.4], ['Sadhu ji Khand', 114.55, 16.9, 0, 1.4],
   ['Inventory · via Office', 24.02, 9.4, 1, 1.0], ['Multipurpose Room · Entry and Exit', 147.95, 22.85, 0, 1.9],
   ['Multipurpose Room', 150.4, 24.95, 0, 1.6], ['Tunnel', 106.5, 23.95, 1, 3.0], ['Mountain Area', 121.7, 24.15, 1, 2.6], ['Exit', 121.6, 50.05, 1, 3.3],
 ];
@@ -332,6 +335,15 @@ function buildVenue(ctx) {
     box(venue, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, h, z1 - z0, mat(col)); rectCollide(ctx, x0, z0, x1, z1, h);
     if (sign) flatLabel(ctx.groups.labels, sign, '', (x0 + x1) / 2, (z0 + z1) / 2, Math.max(x1 - x0, z1 - z0) * 0.85, 1.0, (z1 - z0) > (x1 - x0), { color: '#ffffff', halo: 'rgba(0,0,0,0.45)', y: h + 0.03 });
   });
+  // Media Room: tables and chairs wall to wall round the room (the sofas are gone), the middle left free to walk
+  { const sg = ctx.groups.chairs, wood = mat('#b98a55'), blue = mat('#2f49d1');
+    const desk = (x, z, w, d) => { box(sg, x, z, 0.72, w, 0.04, d, wood); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => box(sg, x + a * (w / 2 - 0.06), z + b * (d / 2 - 0.06), 0, 0.05, 0.72, 0.05, wood)); rectCollide(ctx, x - w / 2, z - d / 2, x + w / 2, z + d / 2, 0.76); };
+    const chair = (x, z, dx, dz) => { box(sg, x, z, 0, 0.45, 0.46, 0.45, blue); box(sg, x + dx * 0.2, z + dz * 0.2, 0.46, dx ? 0.05 : 0.45, 0.45, dz ? 0.05 : 0.45, blue); };
+    [6.3, 8.2].forEach((z) => { desk(30.55, z, 0.6, 1.8); chair(31.25, z, 1, 0); });
+    [31.95, 33.95, 35.95, 37.95].forEach((x) => { desk(x, 5.04, 1.9, 0.6); [-0.5, 0.5].forEach((o) => chair(x + o, 5.75, 0, 1)); });
+    [31.9, 33.8, 35.7, 37.6, 39.5].forEach((x) => { desk(x, 9.63, 1.8, 0.6); [-0.5, 0.5].forEach((o) => chair(x + o, 8.9, 0, -1)); });
+    desk(40.11, 6.9, 0.6, 1.8); [6.5, 7.3].forEach((z) => chair(39.4, z, -1, 0));
+    flatLabel(ctx.groups.labels, 'Tables and chairs wall to wall', '', 35.3, 7.3, 5.2, 0.6, false, { y: 0.05 }); }
   // media byte spots (8 × 6 ft pads)
   const pad = mat('#b9e3c0');
   [53.1, 56.1].forEach((x) => [4.9, 6.73, 8.57].forEach((z) => venue.add(flat(rectPts([x + 0.05, z + 0.05, x + 1.78, z + 1.78]), 0.02, pad))));   // two rows of three, all inside the media byte room
