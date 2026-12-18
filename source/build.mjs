@@ -25,6 +25,7 @@ const ACC = `    <h2>Also shown</h2>
 `;
 const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
     <ul>
+      <li>Sizes and positions brought up to the drawing “FREEDOM PARK DOME_FP_081226 Model (1)” of 18 Dec: Podcast Rooms 20 × 30 ft, Session Hall 38 × 78 ft with a partition before the long table area, Media Lounge 43 × 18 ft with six media byte boxes, Tunnel 80 ft, hall Stage 60 × 20 ft moved closer to the chairs, Mountain Area 95 × 100 ft, drama stage 10 × 20 ft with steps, Dhruv Khel inner room 30′1″ deep, Introduction main entry door moved, Nyay Setu TVs where drawn, Shoe Stall gone. Your earlier changes are kept where the drawing differs: Khand and wada order with the 1 ft gap, GG Khand doors, no Feed Back Wall, no QR point, VIP Lounge sofas and round tables, Media Lounge walls and emergency entry.</li>
       <li>Registration: counter 6 is the VIP desk, in a barricaded lane beside the VIP gate. A jail barricade runs from the VIP gate along the south side of the Introduction to the Exhibition door, so nobody in the hall can step into the lane or reach a VIP gate. The lane end near the Exhibition door needs a staffed gate (assumed).</li>
       <li>The QR scan point before Registration is removed.</li>
       <li>Media byte spots: all six (two rows of three) are inside the media byte room; the corridor side of the lounge is closed off with a partition.</li>
@@ -44,7 +45,7 @@ const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
       <li>Media Lounge: one emergency entry from the 8 ft corridor, just before media byte spot 1, for VIP panellists and media bytes.</li>
       <li>Media Room: sofas removed, tables and chairs wall to wall round the room.</li>
       <li>Hall stage: backdrop removed.</li>
-      <li>Drama stage: 24 × 8 ft stage with a 16 ft LED screen on the exit corridor side of the Main Sabha Khand, for the evening Pathshala drama competition.</li>
+      <li>Drama stage: 10 × 20 ft stage (as drawn) with a 16 ft LED screen on the exit corridor side of the Main Sabha Khand, for the evening Pathshala drama competition.</li>
       <li>Exit lane: jail barricade along the exit corridor from the Mountain Area exit to the Feedback wall (W2), with a gap at the emergency exit.</li>
       <li>Khands in order from the GG Khand: Sadhvi ji Khand, Sadhvi ji wada (touching), a 1 ft gap, Sadhu ji Khand, Sadhu ji wada (touching). The two hatched blocks moved with the wadas.</li>
       <li>Podcast Rooms: the two doors sit side by side at the corner, either side of the dividing wall.</li>
@@ -52,7 +53,7 @@ const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
     </ul>
     <h2>VIP Lounge arrangement (18 Dec 2026, revised: 5 counter tables)</h2>
     <ul>
-      <li>Room inside: 39′0″ × 37′8″ (about 1,470 sq ft). Guest entry by the Sahebji Khand side door, service entry by the Store Room side door.</li>
+      <li>Printed 38′ × 40′; inside as drawn 39′0″ × 37′8″ (about 1,470 sq ft). The 8 × 8 ft box the drawing puts in the corner is left out, as the sofas sit there. Guest entry by the Sahebji Khand side door, service entry by the Store Room side door.</li>
       <li>Round tables: 9 (T1 to T9), 3 ft dia, 4 chairs each = 36 seats. With chairs a table takes a 7 ft circle. Tables sit 10 ft centre to centre, so there is at least 3 ft clear between seated guests (a normal banquet leaves about 1′6″).</li>
       <li>Counter tables: 5 (C1 to C5), 6 × 3 ft, food and service counters along the Store Room wall. Staff lane behind 2′10″, guest queue space in front 4 ft.</li>
       <li>Lounge corner: two 3-seater sofas 7′ × 3′ in an L in the far corner straight ahead of the guest door, coffee table 3′ × 1′6″. TV unit 6′ × 1′6″ with a 55-inch TV on the Sahebji Khand wall, about 18 ft from the sofas.</li>
@@ -69,15 +70,15 @@ const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
     </ul>
     <h2>What comes from where</h2>
     <ul>
-      <li>Walls, partitions, doors, corridors, columns, chairs, sofas, counters, showcases and the flow arrows are read straight from the CAD drawing “FREEDOM PARK DOME FP”, PDF dated 10 Dec 2026. The plan view here is that drawing turned a quarter turn, with the Main Entry on the left.</li>
+      <li>Walls, partitions, doors, corridors, columns, chairs, sofas, counters, showcases and the flow arrows are read straight from the CAD drawing “FREEDOM PARK DOME_FP_081226 Model (1)”, PDF of 18 Dec 2026 (first built from the version dated 10 Dec). The plan view here is that drawing turned a quarter turn, with the Main Entry on the left.</li>
       <li>Content panels, standees and frames come from the notes on your four hand-marked prints. Sizes, counts and exact positions are a first layout for you to correct.</li>
       <li>Names kept from the earlier models: Main Sabha Khand (printed “Hall Area”), VK Exhibition, Session Hall (printed “Section Hall”).</li>
     </ul>
     <h2>Check on the drawing</h2>
     <ul>
       <li>The drawing prints “Total length = 470 feet”, but at the scale of every other dimension the dome is drawn about 499 ft long (outer wall to outer wall). Width matches: about 172 ft against “170 feet”.</li>
-      <li>Chair rows are drawn about 2 ft apart. Real rows usually need about 3 ft, so the 1,080 hall chairs, 324 in the Introduction and 90 in the Session Hall may not all fit as drawn.</li>
-      <li>The Session Hall is drawn with 90 chairs and a table for 12; your note says about 250 people.</li>
+      <li>Chair rows are drawn about 2 ft apart. Real rows usually need about 3 ft, so the 864 hall chairs, 306 in the Introduction and 90 in the Session Hall may not all fit as drawn.</li>
+      <li>The Session Hall is drawn with 90 chairs and a table for 12; your note says about 250 people. The long table area is outlined on the drawing (shown as a carpet); the line across the hall in front of it is shown as an 8 ft partition.</li>
       <li>The Feed Back Wall inside Dhruv Khel (with its two TVs) is removed; only the Feedback wall by the exit remains.</li>
     </ul>
     <h2>Assumed, please confirm</h2>

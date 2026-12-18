@@ -2,6 +2,7 @@
 # Model frame: x runs from the Main Entry wall (0) up the length of the dome, z runs across it
 # (0 = the wall on the left of the print). The print is turned a quarter turn clockwise, so the Main Entry is on the left.
 # usage: python3 -I plan.py raw.json plan.json
+# The drawing of 18 Dec ("FREEDOM PARK DOME_FP_081226 Model (1)", A1) is first mapped into the frame of the 10 Dec print by tools/remap.py.
 import sys, json, math, collections
 R=json.load(open(sys.argv[1])); S=R['segs']; F=R['fills']
 FT=0.3048; PT=56.16/40.0            # points per foot (a 40 ft showcase side is 56.16 pt)
@@ -230,17 +231,19 @@ for a,b,c,d in thin:
 thin=nt
 # ---- hand corrections (plan metres)
 def near(v,t,e=0.15): return all(abs(a-b)<e for a,b in zip(v,t))
-walls=[w for w in walls if not (near(w,[63.3,7.9,76.3,8.2],0.2) or near(w,[63.3,8.5,76.3,8.8],0.2))]            # step lines beside the podcast landing, not walls
-BOOTHS=[(52.9,11.8,55.1,17.9),(55.9,4.75,58.1,10.6)]                                                              # media byte spots: drawn as floor pads
+walls=[w for w in walls if not (near(w,[63.3,7.9,76.3,8.2],0.2) or near(w,[63.3,8.5,76.3,8.8],0.2) or near(w,[63.25,8.81,81.84,9.11],0.2) or near(w,[63.25,9.42,81.84,9.73],0.2))]   # step lines beside the podcast landing, not walls
+BOOTHS=[(52.5,11.8,55.6,17.9),(57.9,4.5,60.3,10.5)]                                                              # media byte spots: drawn as floor pads
 def inb(a,b,c,d,B): return any(B_[0]<=min(a,c) and max(a,c)<=B_[2] and B_[1]<=min(b,d) and max(b,d)<=B_[3] for B_ in B)
 DROP=[[76.3,9.1,63.3,9.1],[106.5,22.4,106.5,25.5],[-14.8,55.7,-14.8,57.1],[-14.7,54.4,-14.8,55.7],[-14.6,53.1,-14.7,54.4],[56.1,4.6,52.8,4.6],
       [115.6,29.2,115.6,47.5],[121.7,29.2,115.6,29.2],[121.7,47.5,115.6,47.5],[27.1,11.3,27.1,21.2],[29.2,11.3,27.1,11.3],[29.2,21.2,27.1,21.2],     # stages: built as platforms
+      [107.21,29.22,107.21,47.51],[107.22,29.22,113.31,29.22],[107.22,47.51,113.31,47.51],[88.93,22.44,88.93,25.48],[63.25,10.03,81.84,10.03],[52.75,4.58,58.06,4.58],[-14.79,56.49,-14.5,52.64],
       [71.8,23.6,69.2,23.6],[71.8,23.6,71.8,27.6],[71.8,27.6,69.2,27.6],[71.8,42,69.2,42],[71.8,42,71.8,46],[71.8,46,69.2,46]]                       # drinking water units: built as counters
 keep=[]
 for t in thin:
     if any(near(t,d) or near(t,[d[2],d[3],d[0],d[1]]) for d in DROP) or (inb(*t,BOOTHS) and math.hypot(t[2]-t[0],t[3]-t[1])<6): continue
     # the Mountain Area line: open it at the tunnel mouth and at the way out to the exit corridor
     if abs(t[0]-121.7)<0.1 and abs(t[2]-121.7)<0.1 and abs(t[3]-t[1])>20: keep+= [[121.7,18.1,121.7,22.4],[121.7,25.5,121.7,48.3]]; continue
+    if abs(t[0]-113.31)<0.1 and abs(t[2]-113.31)<0.1 and abs(t[3]-t[1])>20: keep+= [[113.31,25.48,113.31,47.51]]; continue   # drawing of 18 Dec: open at the tunnel mouth and at the steps down to the exit corridor
     keep.append(t)
 thin=keep+[[4.59,41.0,4.59,46.3]]
 out['walls']=[[round(v,2) for v in w] for w in walls]; out['thin']=[[round(v,2) for v in t] for t in thin]; out['doors']=[[round(v,2) for v in d] for d in doors]
