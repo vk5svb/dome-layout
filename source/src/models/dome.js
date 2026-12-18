@@ -859,11 +859,81 @@ function buildDecor(ctx) {
   pots.castShadow = leaves.castShadow = true; g.add(pots, leaves);
 }
 
+// ---------------------------------------------------------------- roof: blue steel frame as in the original 3D model (shown with the Roof button)
+// Pitched lattice trusses across the width at every bay of the side columns, purlins and diagonal bracing along the length,
+// quilted blue sheeting on top, gable ends open. Eave about 23 ft, ridge about 36 ft: heights are a first guess, to be corrected.
+const EAVE = 7.0, TOPEDGE = EAVE + 0.9, RIDGE = EAVE + 4.1;
+function buildRoof(ctx) {
+  const g = ctx.groups.roof, Z0 = 0.85, Z1 = 51.55, ZM = (Z0 + Z1) / 2, X0 = 0.85, X1 = 151.11;
+  const steel = mat('#1d4fc0', { metalness: 0.35, roughness: 0.5 });
+  const segs = [];                                   // [x1, y1, z1, x2, y2, z2, thickness]
+  const S = (a, b, t) => segs.push([...a, ...b, t]);
+  const topY = (z) => TOPEDGE + (RIDGE - TOPEDGE) * (1 - Math.abs(z - ZM) / (ZM - Z0));
+  // trusses at the side-column bays (and across the three door bays where the drawing has no column)
+  const side = PLAN.columns.filter(([, z]) => z > 51).map(([x]) => x).concat([33.39, 78.35, 123.45]).sort((a, b) => a - b);
+  const N = 20, zs = Array.from({ length: N + 1 }, (_, i) => Z0 + (Z1 - Z0) * i / N);
+  side.forEach((x) => {
+    for (let i = 0; i < N; i++) {
+      const za = zs[i], zb = zs[i + 1];
+      S([x, topY(za), za], [x, topY(zb), zb], 0.22);              // top chord
+      S([x, EAVE, za], [x, EAVE, zb], 0.2);                       // bottom chord
+      const up = (i < N / 2) ? [za, zb] : [zb, za];               // diagonals lean towards the ridge
+      S([x, EAVE, up[0]], [x, topY(up[1]), up[1]], 0.1);
+    }
+    zs.forEach((z) => S([x, EAVE, z], [x, topY(z), z], 0.1));   // verticals
+  });
+  // purlins along the length at every top-chord node, bottom-chord ties at every second node, eave beams
+  zs.forEach((z, i) => { S([X0, topY(z) + 0.16, z], [X1, topY(z) + 0.16, z], 0.14); if (i % 2 === 0) S([X0, EAVE, z], [X1, EAVE, z], 0.1); });
+  // diagonal bracing in the roof plane between trusses
+  for (let k = 0; k < side.length - 1; k++) {
+    const xa = side[k], xb = side[k + 1];
+    for (let i = 0; i < N; i++) {
+      const za = zs[i], zb = zs[i + 1];
+      if ((i + k) % 2) S([xa, topY(za) + 0.12, za], [xb, topY(zb) + 0.12, zb], 0.07); else S([xa, topY(zb) + 0.12, zb], [xb, topY(za) + 0.12, za], 0.07);
+    }
+  }
+  // columns: the perimeter columns of the drawing carried up to the roof
+  PLAN.columns.forEach(([x, z]) => {
+    const edge = z < 1.5 || z > 51 || x < 1.5 || x > 150.5;
+    if (!edge) return;
+    const h = (z < 1.5 || z > 51) ? TOPEDGE : EAVE;
+    segs.push([x, 0, z, x, h, z, 0.42]);
+  });
+  const geo = new THREE.BoxGeometry(1, 1, 1), im = new THREE.InstancedMesh(geo, steel, segs.length);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3(), sc = new THREE.Vector3();
+  segs.forEach(([x1, y1, z1, x2, y2, z2, t], i) => {
+    a.set(x1, y1, z1); b.set(x2, y2, z2); d.subVectors(b, a); const l = d.length(); d.normalize();
+    q.setFromUnitVectors(X, d); sc.set(l, t, t); m4.compose(a.clone().add(b).multiplyScalar(0.5), q, sc); im.setMatrixAt(i, m4);
+  });
+  g.add(im);
+  // sheeting: two slopes with a quilted blue panel pattern, seen the same from inside and outside
+  const quilt = canvasTexture(128, 128, (c, w, h) => {
+    c.fillStyle = '#1b2f6e'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      const cx = (i + 0.5) * w / 4, cy = (j + 0.5) * h / 4, gr = c.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, w / 6);
+      gr.addColorStop(0, '#6f8fd6'); gr.addColorStop(1, '#22397e'); c.fillStyle = gr;
+      c.beginPath(); c.moveTo(cx, cy - h / 8 + 2); c.lineTo(cx + w / 8 - 2, cy); c.lineTo(cx, cy + h / 8 - 2); c.lineTo(cx - w / 8 + 2, cy); c.closePath(); c.fill();
+    }
+  });
+  quilt.wrapS = quilt.wrapT = THREE.RepeatWrapping;
+  const slope = Math.hypot(ZM - Z0, RIDGE - TOPEDGE), L = X1 - X0 + 1.2;
+  quilt.repeat.set(L / 4, slope / 4);
+  const sheet = new THREE.MeshStandardMaterial({ map: quilt, roughness: 0.75, metalness: 0.1, side: THREE.DoubleSide });
+  [[Z0, 1], [Z1, -1]].forEach(([ze, s]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(L, slope + 0.6), sheet);
+    const ang = Math.atan2(RIDGE - TOPEDGE, ZM - Z0);
+    m.rotation.order = 'YXZ'; m.rotation.x = -Math.PI / 2 + s * ang;
+    m.position.set((X0 + X1) / 2, (TOPEDGE + RIDGE) / 2 + 0.3, (ze + ZM) / 2);
+    g.add(m);
+  });
+  g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });
+}
+
 export default {
   id: 'dome', packed: () => BRAND.map((w) => [w.id, w.panels.length, w.panels.missing || 0]), X: same, Z: same, TAGS, BRAND, AREAS,
   start: { x: LANE_IN[8][0], z: LANE_IN[8][1], yaw: Math.atan2(LANE_IN[6][0] - LANE_IN[8][0], -(LANE_IN[6][1] - LANE_IN[8][1])) },
   hallBox: [-24, -1, 153.5, 62], shadowHalf: 120,
-  buildVenue, buildTour, buildBranding, buildDecor,
+  buildVenue, buildTour, buildBranding, buildDecor, buildRoof,
   overviewDir: (aspect) => (aspect > 1 ? [0.08, 0.74, 0.78] : [-0.85, 0.7, 0.35]),
   clampPick(pt) { pt.z = Math.min(Math.max(pt.z, -3), 60); pt.x = Math.min(pt.x, 151); },
   drawMini(g, mx, mz, ms) {

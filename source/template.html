@@ -57,6 +57,7 @@ button { cursor: pointer; }
 :root[data-theme="dark"] .seg button[aria-pressed="true"] { color: #1b1a34; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { color: #1b1a34; } }
 .ghost { border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 6px 10px; font-weight: 600; }
+#roof-toggle[aria-pressed="true"] { background: #1d4fc0; color: #fff; border-color: #1d4fc0; }
 .ghost:hover, .seg button:hover { background: var(--soft); }
 .seg button[aria-pressed="true"]:hover { background: var(--ink); }
 
@@ -211,6 +212,7 @@ body[data-mode="walk"] .dock-walk .hint { animation: fadeout 0.6s ease 9s forwar
       <label><input type="checkbox" id="layer-seats" checked> Seating</label>
     </div>
   </details>
+  <button type="button" class="ghost" id="roof-toggle" aria-pressed="false" title="Show or hide the roof">Roof: off</button>
   <button type="button" class="ghost" id="panel-toggle" aria-expanded="false" aria-controls="panel">List</button>
 </header>
 <aside id="panel" class="card" data-open="false">

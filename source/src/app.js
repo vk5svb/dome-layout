@@ -19,13 +19,15 @@ export function start(model) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 1, 1500);
-  const ctx = { scene, colliders: [], decks: [], groups: { labels: new THREE.Group(), chairs: new THREE.Group(), brand: new THREE.Group(), decor: new THREE.Group(), tags: new THREE.Group(), badges: new THREE.Group() } };
+  const ctx = { scene, colliders: [], decks: [], groups: { labels: new THREE.Group(), chairs: new THREE.Group(), brand: new THREE.Group(), decor: new THREE.Group(), tags: new THREE.Group(), badges: new THREE.Group(), roof: new THREE.Group() } };
   Object.values(ctx.groups).forEach((g) => scene.add(g));
 
   const venue = model.buildVenue(ctx);
   const tour = model.buildTour();
   model.buildBranding(ctx);
   model.buildDecor(ctx, tour.route);
+  if (model.buildRoof) model.buildRoof(ctx);
+  let roofOn = window.VK_ROOF === true || new URLSearchParams(location.search).get('roof') === '1'; ctx.groups.roof.visible = roofOn;
   const W = ctx.size.W, DEP = ctx.size.D;
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8f8a7c, 0.86));
@@ -403,6 +405,8 @@ export function start(model) {
     const far = (mode === 'model' || view === 'top') && !isolated();
     ctx.groups.tags.visible = $('layer-names').checked && far;
     ctx.groups.badges.visible = $('layer-brand').checked && far;
+    ctx.groups.roof.visible = roofOn && !isolated();
+    const rb = $('roof-toggle'); if (rb) { rb.setAttribute('aria-pressed', String(roofOn)); rb.textContent = roofOn ? 'Roof: on' : 'Roof: off'; }
   }
   document.querySelectorAll('button[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   document.querySelectorAll('button[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
@@ -411,6 +415,8 @@ export function start(model) {
   $('zoom-in').addEventListener('click', () => { topH = Math.max(10, topH * 0.8); dirty = true; });
   $('zoom-out').addEventListener('click', () => { topH = Math.min(170, topH * 1.25); dirty = true; });
 
+  // roof on and off
+  $('roof-toggle').addEventListener('click', () => { roofOn = !roofOn; syncTags(); dirty = true; });
   // layers
   [['layer-names', 'labels'], ['layer-brand', 'brand'], ['layer-decor', 'decor'], ['layer-seats', 'chairs']].forEach(([id, g]) => {
     $(id).addEventListener('change', () => { ctx.groups[g].visible = $(id).checked; syncTags(); refreshShadows(); });
