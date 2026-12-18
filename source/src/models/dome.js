@@ -120,6 +120,7 @@ export const AREAS = [
   A('10 ft corridor', 'Past the Media Lounge and the Podcast Rooms', [60.2, 10.27, 81.84, 13.32], C, { c: '#f4e36c', at: [71.5, 11.8], w: 8, sub0: 1 }),
   A('11 ft corridor', 'Between the Session Hall block and the Khands', [81.84, 13.32, 131.3, 16.8], C, { c: '#f4e36c', at: [100, 15.1], w: 8, sub0: 1 }),
   A('10 ft exit corridor', 'From the steps out of the Mountain Area back to the Main Entry · about 355 ft · your note: 350 to 370 ft of wall for content', [0.6, 47.51, 111.8, 51.8], C, { c: '#f4e36c', at: [60, 50], w: 10, sub0: 1 }),
+  A('Shoe rack (12 × 3 ft)', 'Outside Podcast Room 2, along its front wall and against the Session Hall wall (your note) · size assumed', [78.18, 7.56, 81.84, 8.47], C, { noLabel: 1, h: 2 }),
   A('Shoe rack (12 × 36 ft)', 'At the way into the hall from the corridors', [68.1, 16.3, 78.9, 18.1], C, { noLabel: 1, h: 2 }),
   A('Shoe rack (10 × 23 ft)', 'On the exit corridor side of the hall', [73.3, 46.2, 80.3, 47.5], C, { noLabel: 1, h: 2 }),
   A('Drinking water', 'Two points between the hall and the exhibition · Table for Jakhi, 14 × 2′6″, between them', [69.2, 23.6, 71.8, 46.0], C, { noLabel: 1, h: 2 }),
@@ -148,7 +149,7 @@ const DESK_Z = [6.86, 9.45, 12.04, 14.63, 17.22, 19.81];           // six regist
 const COUNTERS = [                                                  // x0,z0,x1,z1, height, colour, sign
   [122.18, 12.05, 124.76, 13.1, 1.0, '#b98a55', 'Herbal tea stall'],
   [145.94, 17.98, 146.83, 22.8, 1.5, '#8a6a4a', 'Shoe rack'], [69.11, 31.89, 69.9, 36.16, 0.76, '#b98a55', 'Table for Jakhi'],
-  [68.07, 16.85, 78.86, 18.08, 1.5, '#8a6a4a', 'Shoe rack'], [73.28, 46.24, 80.29, 47.49, 1.5, '#8a6a4a', 'Shoe rack'],
+  [68.07, 16.85, 78.86, 18.08, 1.5, '#8a6a4a', 'Shoe rack'], [78.18, 7.56, 81.84, 8.47, 1.5, '#8a6a4a', 'Shoe rack'], [73.28, 46.24, 80.29, 47.49, 1.5, '#8a6a4a', 'Shoe rack'],
   [69.2, 23.6, 71.8, 27.6, 1.0, '#2fc9c2', 'Drinking water'], [69.2, 42.0, 71.8, 46.0, 1.0, '#2fc9c2', 'Drinking water'],
 ];
 const GREYBLOCKS = [[44.1, 17.8, 59.4, 22.8], [59.4, 17.8, 60.2, 21.2], [68.1, 16.3, 75.7, 16.8], [106.5, 16.8, 112.7, 18.1], [122.1, 20.3, 129.2, 21.4]];

@@ -41,6 +41,7 @@ const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
       <li>Media byte: three spots with backdrops on the Media Lounge east wall (towards the Sabha), the other three on the wall beside the Maintenance Room, facing the Mountain; each of the six spots is a numbered box (1 to 6) with a low partition either side; a gate on the Media Lounge way out towards the Sabha.</li>
       <li>Podcast Rooms: the session set (two armchairs, a table and a backdrop) moved against the wall on the main gate side of each room.</li>
       <li>Media Room: the opening to Nyay Setu is closed with a wall.</li>
+      <li>Shoe rack outside Podcast Room 2, along its front wall and against the Session Hall wall. Size assumed: 12 × 3 ft.</li>
       <li>Roof: blue steel lattice trusses, purlins and bracing, quilted blue sheeting, as in the original 3D model. Use the "Roof" button to switch it on and off. Eave about 23 ft, ridge about 36 ft: first guess, to be corrected.</li>
       <li>Media Lounge: one emergency entry from the 8 ft corridor, just before media byte spot 1, for VIP panellists and media bytes.</li>
       <li>Media Room: sofas removed, tables and chairs wall to wall round the room.</li>
