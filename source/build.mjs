@@ -29,10 +29,12 @@ const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
       <li>QR scan point: three QR standees in the corridor just before the Registration desks, for visitors who have not pre-registered. The QR codes shown are placeholders.</li>
       <li>Media byte spots: all six (two rows of three) are inside the media byte room; the corridor side of the lounge is closed off with a partition.</li>
       <li>Inventory Room: the gap to the Introduction is closed; it opens only from the Office.</li>
-      <li>GG Khand: second door in the corridor wall (Enter west, Exit east) with the way through in a U round the inside. The banner W10 moved clear of the new door.</li>
+      <li>GG Khand: second door in the corridor wall (Enter east, Exit west) with the way through in a U round the inside. The banner W10 moved clear of the new door.</li>
       <li>Multipurpose Room: closed to the Mountain Area. Entry and exit is from the end of the corridor, through a door beside the shoe rack.</li>
       <li>Emergency exits: one at the end of the corridor by the washroom (the gate already built), one out of the VK Exhibition between Showcases 4 and 5, with green arrows to the gate at the exit corridor.</li>
-      <li>GG Khand: two doors in one line on the corridor wall, one at each end (left in, right out), with a divider inside so visitors walk in, turn round the end and come back out.</li>
+      <li>GG Khand: two doors in one line on the corridor wall, one at each end (right in, left out), with a divider inside so visitors walk in, turn round the end and come back out.</li>
+      <li>Registration holding area: two TV units on the north wall and two on the east wall for the five visitor counters.</li>
+      <li>Nyay Setu: the six TV units split, three on the west wall and three on the east wall, so it can be used from both sides.</li>
       <li>Media Room: sofas removed, tables and chairs wall to wall round the room.</li>
       <li>Hall stage: backdrop removed.</li>
       <li>Drama stage: 24 × 8 ft stage with a 16 ft LED screen on the exit corridor side of the Main Sabha Khand, for the evening Pathshala drama competition.</li>
