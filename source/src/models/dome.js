@@ -54,7 +54,7 @@ PLAN.walls.push(
 PLAN.thin.push([122.16, 17.27, 129.2, 17.27], [122.16, 20.29, 129.2, 20.29], [129.2, 17.27, 129.2, 20.29]);
 // Media byte room: closed on the corridor side of the lounge so the six spots stay inside it
 PLAN.thin.push([53.07, 10.37, 56.12, 10.37]);
-PLAN.thin.push([55.7, 12.1, 55.7, 17.6]);            // wall facing spots 4 to 6, so those three boxes are enclosed on the far side
+PLAN.thin.push([55.7, 12.1, 55.7, 17.6], [53.07, 12.1, 55.7, 12.1]);   // spots 4 to 6 built as a mirror of 1 to 3: backdrop wall, wall at the north end, wall at the south end, boxes of the same size            // wall facing spots 4 to 6, so those three boxes are enclosed on the far side
 PLAN.walls.push([53.41, 4.58, 55.46, 4.74]);        // the entry from the 8 ft corridor into the Media Lounge is closed
 openH(10.37, 54.7, 56.1);                           // gate gap on the way out of the Media Lounge towards the Sabha, closed by a gate (drawn in buildVenue)
 // Multipurpose Room: no way in from the Mountain Area. The way in and out is from the end of the corridor, beside the shoe rack
