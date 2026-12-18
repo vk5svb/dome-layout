@@ -33,6 +33,8 @@ const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
       <li>Multipurpose Room: closed to the Mountain Area. Entry and exit is from the end of the corridor, through a door beside the shoe rack.</li>
       <li>Emergency exits: one at the end of the corridor by the washroom (the gate already built), one out of the VK Exhibition between Showcases 4 and 5, with green arrows to the gate at the exit corridor.</li>
       <li>Hall stage: backdrop removed.</li>
+      <li>Drama stage: 24 × 8 ft stage with a 16 ft LED screen on the exit corridor side of the Main Sabha Khand, for the evening Pathshala drama competition.</li>
+      <li>Exit lane: jail barricade along the exit corridor from the Mountain Area exit to the Feedback wall (W2), with a gap at the emergency exit.</li>
       <li>Khands in order from the GG Khand: Sadhvi ji Khand, Sadhvi ji wada (touching), a 1 ft gap, Sadhu ji Khand, Sadhu ji wada (touching). The two hatched blocks moved with the wadas.</li>
       <li>Podcast Rooms: the two doors sit side by side at the corner, either side of the dividing wall.</li>
       <li>Jail barricade on the exit pathway inside the Main Entry, keeping the way out apart from the way in (assumed position: across the entry hall at about 108 ft from the north wall).</li>
@@ -48,7 +50,7 @@ const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
     </ul>
     <h2>VIP Lounge: plus and minus</h2>
     <ul>
-      <li>9 round tables is the most that fits at this exclusive spacing with the 5 counters, sofas, TV, basin and tea stall inside.</li>
+      <li>10 round tables is the most that fits at this spacing with the 5 counters, sofas, TV, basin and tea stall inside.</li>
       <li>Earlier version with 10 counter tables: 6 round tables.</li>
       <li>All counters moved out of the room: about 12 exclusive. Empty room, round tables only: about 16 exclusive or 21 at normal banquet spacing.</li>
       <li>For 20 exclusive tables the lounge needs about 2,000 sq ft of seating space, roughly twice this room.</li>

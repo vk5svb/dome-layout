@@ -13,6 +13,7 @@ const GATE = [23.24, 38.62];                    // the Main Entry opening in the
 const H_OUT = 12 * FT, H_WALL = 10 * FT, H_THIN = 8 * FT, H_SHOW = 12 * FT;
 const INK = '#1d1b4b', SAFFRON = '#e8891a', GOLD = '#f0c15a';
 const SHOW = PLAN.showcases;
+const DRAMASTAGE = [96.0, 45.6, 103.3, 48.0];      // 24 × 8 ft, against the exit corridor wall of the hall, a little right of centre, clear of the chairs (last row at z 44.7)
 
 // ---------------------------------------------------------------- layout changes of 18 Dec 2026, applied to the geometry read from the drawing
 const WALL_LISTS = [PLAN.walls, PLAN.thin, PLAN.red];
@@ -77,7 +78,7 @@ export const AREAS = [
   A('Shoe Stall', '8 × 12 ft', [76.3, 6.6, 78.8, 10.3], R, { c: '#f3b08a', w: 2.3 }),
   A('Session Hall', 'Printed “Section Hall 38′ × 90′” · 90 chairs and a table for 12 drawn, Sahebji and Sadhvi ji seating along the side walls · your note: about 250 people', [78.9, 1.7, 106.0, 13.2], R, { c: '#ffe6bd', pen: true, at: [92.5, 10.4], w: 11, y: 0.03 }),
   A('Sahebji Khand', '38 × 30 ft', [106.2, 1.7, 115.3, 13.2], R, { c: '#ffe6bd' }),
-  A('VIP Lounge and Dining', '39′ × 37′8″ inside · 9 round tables (3 ft dia, 4 chairs each, 10 ft centre to centre) · 5 counter tables 6 × 3 ft · 2 sofas in the corner facing the guest door, TV unit on the west wall · hand wash basin · herbal tea stall', [115.5, 1.7, 127.4, 13.2], R, { c: '#c5c7fb', at: [121.5, 7.43], w: 2.9 }),
+  A('VIP Lounge and Dining', '39′ × 37′8″ inside · 10 round tables (3 ft dia, 4 chairs each, 10 ft centre to centre) · 5 counter tables 6 × 3 ft · 2 sofas in the corner facing the guest door, TV unit on the west wall · hand wash basin · herbal tea stall', [115.5, 1.7, 127.4, 13.2], R, { c: '#c5c7fb', at: [121.5, 7.43], w: 2.9 }),
   A('Store Room', '38 × 12 ft', [127.5, 1.7, 131.2, 13.2], R, { c: '#f3b08a' }),
   A('Washroom', '39′6″ × 66′', [131.3, 0.55, 151.4, 12.6], R, { c: '#efefef', at: [141.3, 6.6], w: 7 }),
   A('Maintenance Room (east)', '16′4″ × 48′', [131.3, 17.9, 145.9, 22.8], R, { c: '#e4e2dc', label: 'Maintenance Room' }),
@@ -87,6 +88,7 @@ export const AREAS = [
   A('Sadhu ji Khand', '18 × 30 ft · 1 ft gap after the Sadhvi ji wada · door through to the Sadhu ji wada', [113.0, 16.9, 122.0, 22.3], R, { c: '#ffc46b' }),
   A('Sadhu ji wada', '10 × 23 ft · touches the Sadhu ji Khand', [122.1, 17.3, 129.2, 20.3], R, { c: '#c5c7fb' }),
   A('Main Sabha Khand', 'Hall Area on the print · 100 × 170 ft · 1,080 chairs drawn in 9 blocks', [69.2, 22.5, 115.6, 48.2], R, { c: '#d6d3cb', pen: true, at: [80.5, 36.5], w: 14, rot: 1, h: 4 }),
+  A('Drama stage', 'Pathshala drama competition, evening · 24 × 8 ft stage, 2′6″ high, with a 16 ft LED screen behind it, on the exit corridor side of the Main Sabha Khand', DRAMASTAGE, R, { c: '#f2c9a0', h: 3.4, y: 0.8, noLabel: 1 }),
   A('Stage', '60 × 20 ft', [115.6, 29.2, 121.7, 47.5], R, { c: '#f2c9a0', h: 5.4, y: 1.27 }),
   A('Tunnel', '50 × 10 × 10 ft · from the hall into the Mountain Area', [106.5, 22.4, 121.7, 25.5], R, { c: '#d9d4cc', at: [114.1, 23.95], w: 8.5, y: H_WALL + 0.12 }),
   A('Mountain Area', '93 × 72′6″ · one-way loop from the Tunnel, out by the exit corridor', [121.7, 22.8, 143.8, 51.8], R, { c: '#e7efe4', at: [132.5, 47.3], w: 12 }),
@@ -175,7 +177,7 @@ function buildShowcase(venue, ctx, n) {
 // Inside the room: x 115.48 to 127.36 (39′0″), z 1.69 to 13.18 (37′8″). Doors on the corridor side at both corners.
 // Round tables 3 ft dia with 4 chairs: seated footprint 7 ft dia, 10 ft centre to centre, so at least 3 ft clear between seated guests.
 export const VIP = {
-  tables: [[120.0, 2.85], [123.05, 2.85], [116.95, 6.0], [120.0, 5.9], [123.05, 5.9], [116.95, 10.8], [120.0, 8.95], [123.05, 8.95], [120.8, 12.0]],
+  tables: [[120.0, 2.85], [123.05, 2.85], [116.95, 5.9], [120.0, 5.9], [123.05, 5.9], [116.95, 10.9], [120.0, 8.95], [123.05, 8.95], [120.0, 12.0], [123.05, 12.0]],
   tableR: 0.457, seatR: 1.067,
   counters: [0, 1, 2, 3, 4].map((i) => [125.59, 2.6 + i * 1.829, 126.504, 2.6 + (i + 1) * 1.829]),   // 5 counter tables, 6 × 3 ft, staff lane behind
   tv: [115.5, 7.5, 115.957, 9.33], sofas: [[115.65, 1.75, 117.78, 2.664, 'n'], [115.65, 2.7, 116.564, 4.833, 'w']], coffee: [117.1, 3.25, 118.0, 3.7],      // sofas in the corner straight ahead of the guest door
@@ -319,6 +321,7 @@ function buildVenue(ctx) {
   const centre = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 3.0, 8), mat('#e8582a')); centre.position.set(vc[0], 1.74, vc[1]); centre.castShadow = true; venue.add(centre);
   const stage = (r, h, top, front) => { const [x0, z0, x1, z1] = r; box(venue, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, h, z1 - z0, mat(front)); venue.add(flat(rectPts(r), h + 0.012, mat(top))); rectCollide(ctx, x0, z0, x1, z1, h); };
   stage(HALLSTAGE, 4 * FT, '#b23a2e', '#f3efe6'); stage(INTROSTAGE, 2.5 * FT, '#b23a2e', '#f3efe6');
+  stage(DRAMASTAGE, 2.5 * FT, '#b23a2e', '#f3efe6');                // evening Pathshala drama competition stage, on the exit corridor side of the hall
 
   // podcast landing (blue on the print) and its steps
   box(venue, 69.8, 7.25, 0, 13.0, 0.3, 1.3, mat('#3d57e0')); box(venue, 69.8, 8.2, 0, 13.0, 0.2, 0.6, mat('#c9c4bb')); box(venue, 69.8, 8.8, 0, 13.0, 0.1, 0.6, mat('#c9c4bb'));
@@ -366,6 +369,9 @@ function buildVenue(ctx) {
   // exit pathway inside the Main Entry: the stream going out is kept apart from the stream coming in
   jail(venue, ctx, [[0.7, 33.2], [4.45, 33.2]], '#7b8089');
   flatLabel(ctx.groups.labels, 'Way out · barricaded', '', 2.55, 33.75, 3.4, 0.45, false, { y: 0.05 });
+  // exit lane: from the Mountain Area exit door along the 10 ft exit corridor, jail barricade on the hall side the whole way (gap at the VK Exhibition emergency exit), ending before the Feedback wall W2
+  jail(venue, ctx, [[120.9, 48.75], [35.2, 48.75]], '#7b8089'); jail(venue, ctx, [[32.4, 48.75], [4.4, 48.75]], '#7b8089');
+  flatLabel(ctx.groups.labels, 'Exit lane · jail barricade', 'from the Mountain Area exit to the Feedback wall', 100, 49.5, 8, 0.5, false, { y: 0.05 });
   // QR scan point before Registration, for visitors who have not pre-registered
   venue.add(flat(rectPts([2.3, 23.9, 4.5, 27.5]), 0.016, mat('#fff2b3', { transparent: true, opacity: 0.9 })));
   const qr = canvasTexture(256, 256, (c, w, h) => {
@@ -733,7 +739,7 @@ const TOUR = [
   { p: [79.85, 12.2] }, { p: [79.85, 14.9] },
   { p: [106.6, 15.9], stop: S('Sahebji Khand', '38 × 30 ft · beside the Session Hall', [109.5, 9]) },
   { p: [116.3, 14.9] }, { p: [116.3, 11.6] }, { p: [118.9, 11.1] },
-  { p: [121.5, 10.4], stop: S('VIP Lounge and Dining · W8, W9', '9 round tables, 5 counter tables, 2 sofas in the far corner facing the guest door, TV unit, hand wash basin · GG, Sahebji and Jyot on the first wall', [121, 1.7]) },
+  { p: [121.5, 10.4], stop: S('VIP Lounge and Dining · W8, W9', '10 round tables, 5 counter tables, 2 sofas in the far corner facing the guest door, TV unit, hand wash basin · GG, Sahebji and Jyot on the first wall', [121, 1.7]) },
   { p: [118.9, 11.1] }, { p: [116.3, 11.6] }, { p: [116.3, 14.9] },
   { p: [132.8, 15.2], stop: S('Washroom and Maintenance Room', 'Washroom 39′6″ × 66′ · Maintenance Room 16′4″ × 48′ · Store Room beside the VIP Lounge', [141, 9]) },
   { p: [140, 15.2] }, { p: [147.95, 15.2], stop: S('Emergency exit · end of the corridor', 'The gate already built at the end of the corridor, marked as an emergency exit', [151.3, 15.2]) },
@@ -806,6 +812,11 @@ function buildDecor(ctx) {
   // 20 ft LED screen printed on the Introduction stage
   // (no backdrop on the hall stage: the Mountain Area behind it is the backdrop)
   const west = -Math.PI / 2;
+  // 16 ft LED screen behind the drama stage, on the hall's exit corridor wall, facing the chairs
+  { const dz = DRAMASTAGE[3] - 0.12, dx = (DRAMASTAGE[0] + DRAMASTAGE[2]) / 2, dy = 2.5 * FT;
+    box(g, dx, dz, dy + 0.3, 16 * FT + 0.2, 3.1, 0.1, mat('#111'));
+    const dl = new THREE.Mesh(new THREE.PlaneGeometry(16 * FT, 9 * FT), new THREE.MeshBasicMaterial({ map: signTexture('Pathshala Drama', { w: 800, h: 450, bg: '#15143f', font: DISPLAY, weight: 400, sub: '16 ft LED screen' }) }));
+    dl.position.set(dx, dy + 0.38 + 4.5 * FT, dz - 0.07); dl.rotation.y = Math.PI; g.add(dl); }
   box(g, INTROSTAGE[2] - 0.1, 16.25, 2.5 * FT + 0.3, 0.1, 3.5, 20 * FT + 0.2, mat('#111'));
   const led2 = new THREE.Mesh(new THREE.PlaneGeometry(20 * FT, 11 * FT), new THREE.MeshBasicMaterial({ map: signTexture('VK 5.0', { w: 800, h: 440, bg: '#15143f', font: DISPLAY, weight: 400, sub: '20 ft LED screen' }) })); led2.position.set(INTROSTAGE[2] - 0.16, 2.5 * FT + 0.38 + 5.5 * FT, 16.25); led2.rotation.y = west; g.add(led2);
 
