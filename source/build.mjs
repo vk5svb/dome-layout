@@ -35,6 +35,7 @@ const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
       <li>GG Khand: two doors in one line in the end wall facing the main gate (Enter at the north end, Exit at the south end), with a divider inside so visitors walk in, turn round the far end and come back out. The corridor wall is closed.</li>
       <li>Registration holding area: two TV units on the north wall and two on the east wall for the five visitor counters.</li>
       <li>Nyay Setu: the six TV units split, three centred on the left wall and three on the right wall as you walk in. The Nyay Setu west wall carries three media byte backdrops; the corridor holds none.</li>
+      <li>Media Lounge: the entry from the 8 ft corridor is closed. Visitors come in from Nyay Setu and go out by the gate towards the Sabha.</li>
       <li>Media byte: three spots with backdrops on the Media Lounge east wall (towards the Sabha), the other three on the Nyay Setu west wall facing them; a gate on the Media Lounge way out towards the Sabha.</li>
       <li>Podcast Rooms: the session set (two armchairs, a table and a backdrop) moved against the wall on the main gate side of each room.</li>
       <li>Media Room: sofas removed, tables and chairs wall to wall round the room.</li>

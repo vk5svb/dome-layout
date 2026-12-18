@@ -54,6 +54,7 @@ PLAN.walls.push(
 PLAN.thin.push([122.16, 17.27, 129.2, 17.27], [122.16, 20.29, 129.2, 20.29], [129.2, 17.27, 129.2, 20.29]);
 // Media byte room: closed on the corridor side of the lounge so the six spots stay inside it
 PLAN.thin.push([53.07, 10.37, 56.12, 10.37]);
+PLAN.walls.push([53.41, 4.58, 55.46, 4.74]);        // the entry from the 8 ft corridor into the Media Lounge is closed
 openH(10.37, 54.6, 56.2);                           // gate gap on the way out of the Media Lounge towards the Sabha, closed by a gate (drawn in buildVenue)
 // Multipurpose Room: no way in from the Mountain Area. The way in and out is from the end of the corridor, beside the shoe rack
 openH(22.85, 147.2, 148.7);
@@ -119,7 +120,7 @@ export const AREAS = [
 // name signs over doors: text, x, z, 1 = door in a wall that runs across the dome (north to south), sign width in metres
 const DOORS = [
   ['Introduction · Main entry', 11.8, 13.1, 1, 2.4], ['VIP entry', 11.8, 19.9, 1, 1.3], ['VK Exhibition', 26.45, 22.35, 0, 1.6],
-  ['Office and First Aid', 12.65, 4.65, 0, 1.6], ['Media Room', 39.75, 4.65, 0, 1.4], ['Media Lounge · Nyay Setu', 54.45, 4.75, 0, 2.2],
+  ['Office and First Aid', 12.65, 4.65, 0, 1.6], ['Media Room', 39.75, 4.65, 0, 1.4], ['Media Lounge · Exit to the Sabha', 55.4, 10.37, 0, 1.6],
   ['Podcast Room 1', 69.76, 6.55, 0, 1.3], ['Podcast Room 2', 71.23, 6.55, 0, 1.3], ['Session Hall', 79.85, 13.25, 0, 1.5], ['Session Hall', 105.2, 13.25, 0, 1.4],
   ['Sahebji Khand', 107.15, 13.25, 0, 1.5], ['VIP Lounge', 116.3, 13.25, 0, 1.4], ['VIP Lounge', 126.6, 13.25, 0, 1.3], ['Store Room', 128.5, 13.25, 0, 1.3],
   ['GG Khand · Enter', 85.14, 17.85, 1, 1.3], ['GG Khand · Exit', 85.14, 21.35, 1, 1.3], ['Sadhvi ji Khand', 105.05, 16.9, 0, 1.4], ['Sadhu ji Khand', 114.55, 16.9, 0, 1.4],
