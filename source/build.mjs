@@ -35,9 +35,8 @@ const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
       <li>GG Khand: two doors in one line in the end wall facing the main gate (Enter at the north end, Exit at the south end), with a divider inside so visitors walk in, turn round the far end and come back out. The corridor wall is closed.</li>
       <li>Registration holding area: two TV units on the north wall and two on the east wall for the five visitor counters.</li>
       <li>Nyay Setu: the six TV units split, three centred on the left wall and three on the right wall as you walk in. All six media byte backdrops are inside the Media Lounge; Nyay Setu and the corridor hold none.</li>
-      <li>Media Lounge: the entry from the 8 ft corridor is closed. Visitors come in from Nyay Setu and go out by the gate towards the Sabha.</li>
-      <li>Media byte 4 to 6: the Nyay Setu side wall is opened, the backdrops are on the Sabha-side wall, and there is an open entry and exit gate like 1 to 3.</li>
-      <li>Media Lounge gate: an open gate, no door, between spots 1 to 3 and spots 4 to 6; a wall stands opposite spots 4 to 6.</li>
+      <li>Media Lounge: the entry from the 8 ft corridor is closed, and there is no gate towards the Sabha. Spots 1 to 3 and 4 to 6 are reached from the Nyay Setu side.</li>
+      <li>Media byte 4 to 6: the Nyay Setu side wall is opened and the backdrops are on the Sabha-side wall, like 1 to 3. There is no gate on either group; the sides facing each other are walled.</li>
       <li>Media byte: three spots with backdrops on the Media Lounge east wall (towards the Sabha), the other three on the wall beside the Maintenance Room, facing the Mountain; each of the six spots is a numbered box (1 to 6) with a low partition either side; a gate on the Media Lounge way out towards the Sabha.</li>
       <li>Podcast Rooms: the session set (two armchairs, a table and a backdrop) moved against the wall on the main gate side of each room.</li>
       <li>Media Room: sofas removed, tables and chairs wall to wall round the room.</li>
