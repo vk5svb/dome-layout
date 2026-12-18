@@ -54,7 +54,9 @@ PLAN.walls.push(
 PLAN.thin.push([122.16, 17.27, 129.2, 17.27], [122.16, 20.29, 129.2, 20.29], [129.2, 17.27, 129.2, 20.29]);
 // Media byte room: closed on the corridor side of the lounge so the six spots stay inside it
 PLAN.thin.push([53.07, 10.37, 56.12, 10.37]);
-PLAN.thin.push([55.7, 12.1, 55.7, 17.6], [53.07, 12.1, 55.7, 12.1]);   // spots 4 to 6 built as a mirror of 1 to 3: backdrop wall, wall at the north end, wall at the south end, boxes of the same size            // wall facing spots 4 to 6, so those three boxes are enclosed on the far side
+dropSegs([52.75, 11.9, 53.07, 17.79], [52.6, 11.9, 52.6, 17.79]);      // the Nyay Setu side wall of spots 4 to 6 is opened
+PLAN.thin.push([55.7, 12.1, 55.7, 17.6], [53.07, 12.1, 55.7, 12.1]);
+openH(12.1, 54.2, 55.6);                                                  // entry and exit gate for spots 4 to 6, same as for 1 to 3   // spots 4 to 6 built as a mirror of 1 to 3: backdrop wall, wall at the north end, wall at the south end, boxes of the same size            // wall facing spots 4 to 6, so those three boxes are enclosed on the far side
 PLAN.walls.push([53.41, 4.58, 55.46, 4.74]);        // the entry from the 8 ft corridor into the Media Lounge is closed
 openH(10.37, 54.7, 56.1);                           // gate gap on the way out of the Media Lounge towards the Sabha, closed by a gate (drawn in buildVenue)
 // Multipurpose Room: no way in from the Mountain Area. The way in and out is from the end of the corridor, beside the shoe rack
@@ -121,7 +123,7 @@ export const AREAS = [
 // name signs over doors: text, x, z, 1 = door in a wall that runs across the dome (north to south), sign width in metres
 const DOORS = [
   ['Introduction · Main entry', 11.8, 13.1, 1, 2.4], ['VIP entry', 11.8, 19.9, 1, 1.3], ['VK Exhibition', 26.45, 22.35, 0, 1.6],
-  ['Office and First Aid', 12.65, 4.65, 0, 1.6], ['Media Room', 39.75, 4.65, 0, 1.4], ['Media Lounge · Exit to the Sabha', 55.4, 10.37, 0, 1.4],
+  ['Office and First Aid', 12.65, 4.65, 0, 1.6], ['Media Room', 39.75, 4.65, 0, 1.4], ['Media Lounge · Exit to the Sabha', 55.4, 10.37, 0, 1.4], ['Media byte 4 to 6 · Entry and Exit', 54.9, 12.1, 0, 1.4],
   ['Podcast Room 1', 69.76, 6.55, 0, 1.3], ['Podcast Room 2', 71.23, 6.55, 0, 1.3], ['Session Hall', 79.85, 13.25, 0, 1.5], ['Session Hall', 105.2, 13.25, 0, 1.4],
   ['Sahebji Khand', 107.15, 13.25, 0, 1.5], ['VIP Lounge', 116.3, 13.25, 0, 1.4], ['VIP Lounge', 126.6, 13.25, 0, 1.3], ['Store Room', 128.5, 13.25, 0, 1.3],
   ['GG Khand · Enter', 85.14, 17.85, 1, 1.3], ['GG Khand · Exit', 85.14, 21.35, 1, 1.3], ['Sadhvi ji Khand', 105.05, 16.9, 0, 1.4], ['Sadhu ji Khand', 114.55, 16.9, 0, 1.4],
@@ -364,6 +366,8 @@ function buildVenue(ctx) {
     }); }
   // media byte spots (8 × 6 ft pads)
   const pad = mat('#b9e3c0');
+  // gate for spots 4 to 6 on their north side, the same open gate as for 1 to 3
+  { const gm = mat('#7a1f3d'); [54.2, 55.6].forEach((x) => box(venue, x, 12.1, 0, 0.12, 2.1, 0.12, gm)); box(venue, 54.9, 12.1, 2.0, 1.52, 0.1, 0.12, gm); }
   // each of the six media byte spots is a box (8 × 6 ft, numbered 1 to 6): floor mat, a low partition either side, the backdrop behind. 1 to 3 on the Media Lounge east wall, 4 to 6 on the wall beside the Maintenance Room, facing the Mountain
   const bpart = mat('#cdeccf', { transparent: true, opacity: 0.55 }), partFrame = mat('#2f9e57');
   const booths = (x0, x1, edges, first, skipLast) => {
@@ -375,7 +379,7 @@ function buildVenue(ctx) {
     }
   };
   booths(55.46, 57.9, [4.9, 6.72, 8.55, 10.37], 1, true);
-  booths(53.12, 55.56, [17.6, 15.77, 13.94, 12.11], 4);
+  booths(53.18, 55.62, [17.6, 15.77, 13.94, 12.11], 4, true);
   // LED TVs printed on the layout: six in Nyay Setu, two on the Feed Back Wall, four in the Registration holding area, one in the VIP lane
   const tv = (x, z, rot) => { const b = box(venue, x, z, 1.15, 1.22, 0.7, 0.06, mat('#111'), rot); b.castShadow = false; };
   // Nyay Setu: entering from Dhruv Khel, three TV units centred on the left (north) wall and three on the right (south) wall, so it can be used from both sides
@@ -644,8 +648,8 @@ export const BRAND = [
     panels: rep(3, (i) => I(5, 7, 0.3, 'logo', 'VK 5.0 · media byte', { s: 0.5 + i * 6.02, no: i + 1 })),
   },
   {
-    id: 'W11B', name: 'Media byte backdrops · Maintenance Room wall', a: [53.09, 17.6], b: [53.09, 12.1], n: [1, 0], hFt: 8, lenFt: 18, back: 0.3,
-    where: 'The other three media byte spots (4 to 6), on the wall beside the Maintenance Room, facing the Mountain. Each spot is a box, 8 × 6 ft, with a low partition either side.',
+    id: 'W11B', name: 'Media byte backdrops · Maintenance Room wall', a: [55.62, 17.6], b: [55.62, 12.1], n: [-1, 0], hFt: 8, lenFt: 18, back: 0.3,
+    where: 'The other three media byte spots (4 to 6), built the same as 1 to 3: backdrops on the Sabha-side wall, the Nyay Setu side open, an open gate for entry and exit. Each spot is a box, 8 × 6 ft, with a low partition either side.',
     rows: [
       ['Content (from your print)', 'Standee backdrop for media bytes.'],
       ['Shown as', 'One 5 × 7 ft backdrop at the back of each of these three spots.'],
