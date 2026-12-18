@@ -25,7 +25,7 @@ const ACC = `    <h2>Also shown</h2>
 `;
 const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
     <ul>
-      <li>Sizes and positions brought up to the drawing “FREEDOM PARK DOME_FP_081226 Model (1)” of 18 Dec: Podcast Rooms 20 × 30 ft, Session Hall 38 × 78 ft with a partition before the long table area, Media Lounge 43 × 18 ft with six media byte boxes, Tunnel 80 ft, hall Stage 60 × 20 ft moved closer to the chairs, Mountain Area 95 × 100 ft, drama stage 10 × 20 ft with steps, Dhruv Khel inner room 30′1″ deep, Introduction main entry door moved, Nyay Setu TVs where drawn, Shoe Stall gone. Your earlier changes are kept where the drawing differs: Khand and wada order with the 1 ft gap, GG Khand doors, no Feed Back Wall, no QR point, VIP Lounge sofas and round tables, Media Lounge walls and emergency entry.</li>
+      <li>Sizes and positions brought up to the drawing “FREEDOM PARK DOME_FP_081226 Model (1)” of 18 Dec: Podcast Rooms 20 × 30 ft, Session Hall 38 × 78 ft, Media Lounge 43 × 18 ft with six media byte boxes, Tunnel 80 ft, hall Stage 60 × 20 ft moved closer to the chairs, Mountain Area 95 × 100 ft, drama stage 10 × 20 ft with steps, Dhruv Khel inner room 30′1″ deep, Introduction main entry door moved, Nyay Setu TVs where drawn, Shoe Stall gone. Your earlier changes are kept where the drawing differs: Khand and wada order with the 1 ft gap, GG Khand doors, no Feed Back Wall, no QR point, VIP Lounge sofas and round tables, Media Lounge walls and emergency entry.</li>
       <li>Registration: counter 6 is the VIP desk, in a barricaded lane beside the VIP gate. A jail barricade runs from the VIP gate along the south side of the Introduction to the Exhibition door, so nobody in the hall can step into the lane or reach a VIP gate. The lane end near the Exhibition door needs a staffed gate (assumed).</li>
       <li>The QR scan point before Registration is removed.</li>
       <li>Media byte spots: all six (two rows of three) are inside the media byte room; the corridor side of the lounge is closed off with a partition.</li>
@@ -78,7 +78,7 @@ const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
     <ul>
       <li>The drawing prints “Total length = 470 feet”, but at the scale of every other dimension the dome is drawn about 499 ft long (outer wall to outer wall). Width matches: about 172 ft against “170 feet”.</li>
       <li>Chair rows are drawn about 2 ft apart. Real rows usually need about 3 ft, so the 864 hall chairs, 306 in the Introduction and 90 in the Session Hall may not all fit as drawn.</li>
-      <li>The Session Hall is drawn with 90 chairs and a table for 12; your note says about 250 people. The long table area is outlined on the drawing (shown as a carpet); the line across the hall in front of it is shown as an 8 ft partition.</li>
+      <li>The Session Hall is drawn with 90 chairs and a table for 12; your note says about 250 people. The long table area is outlined on the drawing (shown as a carpet). The line drawn across the hall in front of it is not a wall (your note): the hall is open between the chairs and the table.</li>
       <li>The Feed Back Wall inside Dhruv Khel (with its two TVs) is removed; only the Feedback wall by the exit remains.</li>
     </ul>
     <h2>Assumed, please confirm</h2>

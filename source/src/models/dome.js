@@ -65,8 +65,8 @@ PLAN.walls.push([146.9, 22.85, 147.06, 24.85]);
 // Podcast Rooms: the two doors side by side at the corner, either side of the dividing wall
 // (the drawing of 18 Dec already has them so: 71.33–72.55 and 72.7–73.92; the dividing wall is carried up to the front wall between them)
 PLAN.walls.push([72.55, 6.23, 72.7, 7.4]);
-// Session Hall: the long table area is drawn as an outline on the floor (a carpet here), the line across the hall at x 96.89 as a partition
-dropSegs([96.89, 2.6, 105.12, 2.6], [96.89, 12.25, 103.6, 12.25], [105.12, 2.6, 105.12, 12.05]);
+// Session Hall: the long table area is drawn as an outline on the floor (a carpet here); no wall between the chairs and the table area (your note)
+dropSegs([96.89, 1.69, 96.89, 13.17], [96.89, 2.6, 105.12, 2.6], [96.89, 12.25, 103.6, 12.25], [105.12, 2.6, 105.12, 12.05]);
 // VIP Lounge: the sofas stay in the corner (your layout), so the 8 × 8 ft box drawn there is left out
 dropSegs([115.71, 2.03, 117.54, 2.03], [117.54, 2.03, 117.54, 3.86], [115.71, 3.86, 117.54, 3.86]);
 // Introduction: the bar drawn between the front and back chair blocks is built as a low divider, not a full wall
@@ -93,7 +93,7 @@ export const AREAS = [
   A('Maintenance Room (centre)', '16′6″ × 52′8″ · closed service room', [44.1, 17.8, 59.4, 22.8], R, { c: '#9a9a9a', light: 1, y: H_WALL + 0.04, label: 'Maintenance Room' }),
   A('Podcast Room 1', '20 × 30 ft · raised landing with steps in front · the two doors side by side at the corner', [63.4, 1.31, 72.55, 7.4], R, { c: '#d9defa' }),
   A('Podcast Room 2', '20 × 30 ft · raised landing with steps in front · the two doors side by side at the corner', [72.7, 1.31, 81.84, 7.4], R, { c: '#d9defa' }),
-  A('Session Hall', 'Printed “Section Hall 38′ × 78′” · 90 chairs, then a partition and the long table area (18′ × 6′7″ table for 12, Sahebji and Sadhvi ji seating along the side walls) · a door at each end · your note: about 250 people', [82.0, 1.7, 106.0, 13.2], R, { c: '#ffe6bd', pen: true, at: [89.4, 10.4], w: 10, y: 0.03 }),
+  A('Session Hall', 'Printed “Section Hall 38′ × 78′” · 90 chairs, then the long table area, open, no wall between (18′ × 6′7″ table for 12, Sahebji and Sadhvi ji seating along the side walls) · a door at each end · your note: about 250 people', [82.0, 1.7, 106.0, 13.2], R, { c: '#ffe6bd', pen: true, at: [89.4, 10.4], w: 10, y: 0.03 }),
   A('Sahebji Khand', '38 × 30 ft', [106.2, 1.7, 115.3, 13.2], R, { c: '#ffe6bd' }),
   A('VIP Lounge and Dining', '38 × 40 ft as printed · 10 round tables (3 ft dia, 4 chairs each, 10 ft centre to centre) · 5 counter tables 6 × 3 ft · 2 sofas in the corner facing the guest door, TV unit on the west wall · hand wash basin · herbal tea stall', [115.5, 1.7, 127.4, 13.2], R, { c: '#c5c7fb', at: [121.5, 7.43], w: 2.9 }),
   A('Store Room', '38 × 12 ft', [127.5, 1.7, 131.2, 13.2], R, { c: '#f3b08a' }),
@@ -586,20 +586,14 @@ export const BRAND = [
     panels: [I(30, 9, 1.5, 'hero', 'VK 5.0', { s: 3.7 })],
   },
   {
-    id: 'W7', name: 'Session Hall wall', a: [82.4, 1.72], b: [96.6, 1.72], n: [0, 1], hFt: 10, lenFt: 46, back: 0.3,
-    where: 'Inside the Session Hall, chairs side: the long wall opposite the doors, then the partition before the long table area.',
+    id: 'W7', name: 'Session Hall wall', a: [82.4, 1.72], b: [105.8, 1.72], n: [0, 1], hFt: 10, lenFt: 77, back: 0.3,
+    where: 'Inside the Session Hall, on the long wall opposite the doors.',
     rows: [
       ['Content (from your print)', 'Mohan and Sachin testimonials relating to GG and other scholars · or, if they are launching a new book, that display · VK 1 to 4 wide-angle pictures of the sessions.'],
-      ['Shown as', 'Two testimonial panels and a book display, 10 × 7 ft, on the long wall; four wide pictures, 7 × 4 ft, on the partition facing the chairs (the hall is shorter on the drawing of 18 Dec, 78 ft, so they no longer fit on one wall).'],
+      ['Shown as', 'Two testimonial panels and a book display, 10 × 7 ft, then four wide pictures 12 × 6 ft.'],
       ['Open point', 'The arrow on the print points at this hall, not at one wall. This wall is an assumption.'],
     ],
-    panels: pack([82.4, 1.72], [96.6, 1.72], [I(10, 7, 2, 'story', 'Testimonial · Mohan'), I(10, 7, 2, 'story', 'Testimonial · Sachin'), I(10, 7, 2, 'story', 'New book launch display (if any)')], 1.2),
-  },
-  {
-    id: 'W7B', name: 'Session Hall partition', a: [96.84, 12.7], b: [96.84, 2.1], n: [-1, 0], hFt: 8, lenFt: 35, back: 0.3,
-    where: 'Inside the Session Hall, on the partition between the chairs and the long table area, facing the chairs.',
-    rows: [['Content (from your print)', 'VK 1 to 4 wide-angle pictures of the sessions.'], ['Shown as', 'Four pictures 7 × 4 ft.']],
-    panels: pack([96.84, 12.7], [96.84, 2.1], rep(4, (i) => I(7, 4, 2.5, 'story', 'VK ' + (i + 1) + '.0 · session, wide angle')), 1.0),
+    panels: pack([82.4, 1.72], [105.8, 1.72], [I(10, 7, 2, 'story', 'Testimonial · Mohan'), I(10, 7, 2, 'story', 'Testimonial · Sachin'), I(10, 7, 2, 'story', 'New book launch display (if any)'), ...rep(4, (i) => I(12, 6, 2.5, 'story', 'VK ' + (i + 1) + '.0 · session, wide angle'))], 1.2),
   },
   {
     id: 'W8', name: 'VIP Lounge, first wall', a: [115.9, 1.72], b: [125.3, 1.72], n: [0, 1], hFt: 10, lenFt: 31, back: 0.3,
@@ -781,7 +775,7 @@ const TOUR = [
   { p: [59.8, 13.6] }, { p: [61.5, 11.8] },
   { p: [72.6, 11.6], stop: S('Podcast Rooms · W12', 'Two rooms, 20 × 30 ft, on a raised landing, doors side by side at the corner · design element to be briefed', [72.6, 6.0]) },
   { p: [80.3, 11.8] }, { p: [80.3, 14.9] }, { p: [82.95, 14.6] }, { p: [82.95, 12.2] },
-  { p: [84.6, 8.2], stop: S('Session Hall · W7', 'Printed “Section Hall 38′ × 78′” · 90 chairs, a partition, then the long table area · testimonials on the far wall, VK 1 to 4 session pictures on the partition · schedule and map standee by the door', [93, 3.5]) },
+  { p: [84.6, 8.2], stop: S('Session Hall · W7', 'Printed “Section Hall 38′ × 78′” · 90 chairs and the long table area, open between them · testimonials and VK 1 to 4 session pictures on the far wall · schedule and map standee by the door', [93, 3.5]) },
   { p: [82.95, 12.2] }, { p: [82.95, 14.9] },
   { p: [106.6, 15.9], stop: S('Sahebji Khand', '38 × 30 ft · beside the Session Hall', [109.5, 9]) },
   { p: [116.3, 14.9] }, { p: [116.3, 11.6] }, { p: [118.9, 11.1] },
