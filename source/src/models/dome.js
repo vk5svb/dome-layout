@@ -55,7 +55,7 @@ PLAN.thin.push([122.16, 17.27, 129.2, 17.27], [122.16, 20.29, 129.2, 20.29], [12
 // Media byte room: closed on the corridor side of the lounge so the six spots stay inside it
 PLAN.thin.push([53.07, 10.37, 56.12, 10.37]);
 PLAN.walls.push([53.41, 4.58, 55.46, 4.74]);        // the entry from the 8 ft corridor into the Media Lounge is closed
-openH(10.37, 54.6, 56.2);                           // gate gap on the way out of the Media Lounge towards the Sabha, closed by a gate (drawn in buildVenue)
+openH(10.37, 54.7, 56.1);                           // gate gap on the way out of the Media Lounge towards the Sabha, closed by a gate (drawn in buildVenue)
 // Multipurpose Room: no way in from the Mountain Area. The way in and out is from the end of the corridor, beside the shoe rack
 openH(22.85, 147.2, 148.7);
 PLAN.walls.push([146.9, 22.85, 147.06, 24.85]);
@@ -79,7 +79,7 @@ export const AREAS = [
   A('Media Room', '18 × 34 ft · office space for media people (your note) · tables and chairs wall to wall round the room, no sofas', [30.2, 4.7, 40.4, 9.9], R, { c: '#cdeccf' }),
   A('Dhruv Khel', '40 × 34 ft · forecourt open to the exhibition, two entries to the inner room, which opens into Nyay Setu · the print puts a Feed Back Wall and two 55-inch LED TVs on its Media Room side', [30.2, 10.1, 40.4, 22.4], R, { c: '#d9defa', at: [35.3, 13.2], w: 7 }),
   A('Nyay Setu', '43 × 40 ft · six 55-inch LED TVs, three centred on the left wall and three on the right wall as you walk in', [40.6, 4.7, 52.8, 17.8], R, { c: '#d9defa', at: [46.7, 11.5], w: 8 }),
-  A('Media Lounge', 'Media byte room · three of the six media byte spots, 8 × 6 ft, here; the other three face them on the Nyay Setu west wall · standee backdrops for media bytes (your note)', [53.1, 4.9, 58.0, 10.4], R, { c: '#cdeccf', at: [55.5, 7.65], w: 4.3 }),
+  A('Media Lounge', 'Media byte room · three of the six media byte spots, 8 × 6 ft, here; the other three face them on its west edge, the right-hand side facing the Sabha · standee backdrops for media bytes (your note)', [53.1, 4.9, 58.0, 10.4], R, { c: '#cdeccf', at: [55.5, 7.65], w: 4.3 }),
   A('Maintenance Room (centre)', '16′6″ × 52′8″ · closed service room', [44.1, 17.8, 59.4, 22.8], R, { c: '#9a9a9a', light: 1, y: H_WALL + 0.04, label: 'Maintenance Room' }),
   A('Podcast Room 1', '18 × 24 ft · raised landing with steps in front', [63.4, 1.3, 70.5, 6.5], R, { c: '#d9defa' }),
   A('Podcast Room 2', '18 × 24 ft · raised landing with steps in front', [70.6, 1.3, 77.8, 6.5], R, { c: '#d9defa' }),
@@ -120,7 +120,7 @@ export const AREAS = [
 // name signs over doors: text, x, z, 1 = door in a wall that runs across the dome (north to south), sign width in metres
 const DOORS = [
   ['Introduction · Main entry', 11.8, 13.1, 1, 2.4], ['VIP entry', 11.8, 19.9, 1, 1.3], ['VK Exhibition', 26.45, 22.35, 0, 1.6],
-  ['Office and First Aid', 12.65, 4.65, 0, 1.6], ['Media Room', 39.75, 4.65, 0, 1.4], ['Media Lounge · Exit to the Sabha', 55.4, 10.37, 0, 1.6],
+  ['Office and First Aid', 12.65, 4.65, 0, 1.6], ['Media Room', 39.75, 4.65, 0, 1.4], ['Media Lounge · Exit to the Sabha', 55.4, 10.37, 0, 1.4],
   ['Podcast Room 1', 69.76, 6.55, 0, 1.3], ['Podcast Room 2', 71.23, 6.55, 0, 1.3], ['Session Hall', 79.85, 13.25, 0, 1.5], ['Session Hall', 105.2, 13.25, 0, 1.4],
   ['Sahebji Khand', 107.15, 13.25, 0, 1.5], ['VIP Lounge', 116.3, 13.25, 0, 1.4], ['VIP Lounge', 126.6, 13.25, 0, 1.3], ['Store Room', 128.5, 13.25, 0, 1.3],
   ['GG Khand · Enter', 85.14, 17.85, 1, 1.3], ['GG Khand · Exit', 85.14, 21.35, 1, 1.3], ['Sadhvi ji Khand', 105.05, 16.9, 0, 1.4], ['Sadhu ji Khand', 114.55, 16.9, 0, 1.4],
@@ -351,8 +351,8 @@ function buildVenue(ctx) {
     flatLabel(ctx.groups.labels, 'Tables and chairs wall to wall', '', 35.3, 7.3, 5.2, 0.6, false, { y: 0.05 }); }
   // Media Lounge: gate on the way out towards the Sabha (shown closed-able, leaf swung back against the post)
   { const gm = mat('#7a1f3d'), leaf = mat('#7a1f3d', { transparent: true, opacity: 0.55 });
-    [54.6, 56.2].forEach((x) => box(venue, x, 10.37, 0, 0.12, 2.1, 0.12, gm)); box(venue, 55.4, 10.37, 2.0, 1.72, 0.1, 0.12, gm);
-    box(venue, 54.7, 11.15, 0.1, 0.05, 1.7, 1.5, leaf);
+    [54.7, 56.1].forEach((x) => box(venue, x, 10.37, 0, 0.12, 2.1, 0.12, gm)); box(venue, 55.4, 10.37, 2.0, 1.52, 0.1, 0.12, gm);
+    box(venue, 54.78, 11.1, 0.1, 0.05, 1.7, 1.3, leaf);
     flatLabel(ctx.groups.labels, 'Gate', 'towards the Sabha', 55.4, 11.9, 2.2, 0.5, false, { y: 0.05 }); }
   // Podcast Rooms: the session is held against the wall on the main gate side of each room, so the set sits in front of that wall and faces the camera side
   { const sg = ctx.groups.chairs, arm = mat('#5b4a8a'), tab = mat('#b98a55');
@@ -365,7 +365,7 @@ function buildVenue(ctx) {
   // media byte spots (8 × 6 ft pads)
   const pad = mat('#b9e3c0');
   [4.9, 6.73, 8.57].forEach((z) => venue.add(flat(rectPts([56.15, z + 0.05, 57.88, z + 1.78]), 0.02, pad)));                // three in the media byte room, backdrops on its east wall (towards the Sabha)
-  [6.48, 7.88, 9.29].forEach((z) => venue.add(flat(rectPts([40.85, z - 0.68, 42.5, z + 0.68]), 0.02, pad)));                // three on the Nyay Setu west wall, facing the first three
+  [8.33, 7.0, 5.68].forEach((z) => venue.add(flat(rectPts([53.15, z - 0.65, 54.6, z + 0.65]), 0.02, pad)));                 // the other three, on the west edge of the same room (right-hand side facing the Sabha), facing the first three
   // LED TVs printed on the layout: six in Nyay Setu, two on the Feed Back Wall, four in the Registration holding area, one in the VIP lane
   const tv = (x, z, rot) => { const b = box(venue, x, z, 1.15, 1.22, 0.7, 0.06, mat('#111'), rot); b.castShadow = false; };
   // Nyay Setu: entering from Dhruv Khel, three TV units centred on the left (north) wall and three on the right (south) wall, so it can be used from both sides
@@ -626,7 +626,7 @@ export const BRAND = [
   },
   {
     id: 'W11', name: 'Media byte backdrops', a: [57.86, 4.9], b: [57.86, 10.4], n: [-1, 0], hFt: 8, lenFt: 18, back: 0.3,
-    where: 'Three of the six media byte spots (8 × 6 ft), inside the media byte room, with the backdrops on its east wall, the side towards the Sabha. The other three are on the Nyay Setu west wall (W11B), facing these.',
+    where: 'Three of the six media byte spots (8 × 6 ft), inside the media byte room, with the backdrops on its east wall, the side towards the Sabha. The other three are on its west edge (W11B), facing these.',
     rows: [
       ['Content (from your print)', 'Standee backdrop for media bytes.'],
       ['Shown as', 'One 5 × 7 ft backdrop at the back of each of the six spots.'],
@@ -634,13 +634,13 @@ export const BRAND = [
     panels: rep(3, (i) => I(5, 7, 0.3, 'logo', 'VK 5.0 · media byte', { s: 0.5 + i * 6.02, no: i + 1 })),
   },
   {
-    id: 'W11B', name: 'Media byte backdrops · Nyay Setu', a: [40.72, 5.75], b: [40.72, 10.0], n: [1, 0], hFt: 8, lenFt: 14, back: 0.3,
-    where: 'The other three media byte spots, on the Nyay Setu west wall, facing the three in the media byte room. Backdrops are 4 ft 6 in wide to fit the 14 ft of wall.',
+    id: 'W11B', name: 'Media byte backdrops · right side', a: [53.14, 9.0], b: [53.14, 4.95], n: [1, 0], hFt: 8, lenFt: 13,  back: 0.3,
+    where: 'The other three media byte spots, in the same media byte room, on its west edge: the right-hand side when looking towards the Sabha. They face the three on the east wall. The south end of this edge is left open as the way in from Nyay Setu.',
     rows: [
       ['Content (from your print)', 'Standee backdrop for media bytes.'],
-      ['Shown as', 'One 5 × 7 ft backdrop at the back of each of these three spots; the corridor is kept clear.'],
+      ['Shown as', 'One 4 ft 2 in × 7 ft backdrop at the back of each of these three spots.'],
     ],
-    panels: rep(3, (i) => I(4.4, 7, 0.3, 'logo', 'VK 5.0 · media byte', { s: 0.2 + i * 4.6, no: i + 4 })),
+    panels: rep(3, (i) => I(4.2, 7, 0.3, 'logo', 'VK 5.0 · media byte', { s: 0.1 + i * 4.35, no: i + 4 })),
   },
   {
     id: 'W12', name: 'Podcast Rooms front', a: [63.5, 6.62], b: [69.0, 6.62], n: [0, 1], hFt: 10, lenFt: 18, back: 0.3,
@@ -774,7 +774,7 @@ const TOUR = [
   { p: [41.6, 13.2] },
   { p: [46.6, 11.8], stop: S('Nyay Setu', '43 × 40 ft · six 55-inch LED TVs, three centred on the left wall and three on the right wall as you walk in', [46.6, 4.7]) },
   { p: [52.2, 8.6] },
-  { p: [55.6, 11.3], stop: S('Media Lounge · W11', 'Media byte room · three media byte spots, the other three facing them on the Nyay Setu east wall, with standee backdrops', [55.5, 7.6]) },
+  { p: [55.6, 11.3], stop: S('Media Lounge · W11', 'Media byte room · three media byte spots, the other three facing them on its west edge, with standee backdrops', [55.5, 7.6]) },
   { p: [59.8, 13.6] }, { p: [61.2, 11.3] },
   { p: [70.5, 11.3], stop: S('Podcast Rooms · W12', 'Two rooms, 18 × 24 ft, on a raised landing · design element to be briefed', [70.5, 6.5]) },
   { p: [77.6, 11.5] }, { p: [77.6, 14.9] }, { p: [79.85, 14.6] }, { p: [79.85, 12.2] },
