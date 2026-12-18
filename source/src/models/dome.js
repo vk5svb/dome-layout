@@ -34,7 +34,7 @@ export const AREAS = [
   A('Shoe Stall', '8 × 12 ft', [76.3, 6.6, 78.8, 10.3], R, { c: '#f3b08a', w: 2.3 }),
   A('Session Hall', 'Printed “Section Hall 38′ × 90′” · 90 chairs and a table for 12 drawn, Sahebji and Sadhvi ji seating along the side walls · your note: about 250 people', [78.9, 1.7, 106.0, 13.2], R, { c: '#ffe6bd', pen: true, at: [92.5, 10.4], w: 11, y: 0.03 }),
   A('Sahebji Khand', '38 × 30 ft', [106.2, 1.7, 115.3, 13.2], R, { c: '#ffe6bd' }),
-  A('VIP Lounge and Dining', '39′ × 37′8″ inside · 6 round tables (3 ft dia, 4 chairs each, 10 ft centre to centre) · 10 counter tables 6 × 3 ft · 2 sofas with a TV unit · hand wash basin · herbal tea stall', [115.5, 1.7, 127.4, 13.2], R, { c: '#c5c7fb', at: [121.5, 7.33], w: 2.9 }),
+  A('VIP Lounge and Dining', '39′ × 37′8″ inside · 9 round tables (3 ft dia, 4 chairs each, 10 ft centre to centre) · 5 counter tables 6 × 3 ft · 2 sofas with a TV unit · hand wash basin · herbal tea stall', [115.5, 1.7, 127.4, 13.2], R, { c: '#c5c7fb', at: [121.5, 7.43], w: 2.9 }),
   A('Store Room', '38 × 12 ft', [127.5, 1.7, 131.2, 13.2], R, { c: '#f3b08a' }),
   A('Washroom', '39′6″ × 66′', [131.3, 0.55, 151.4, 12.6], R, { c: '#efefef', at: [141.3, 6.6], w: 7 }),
   A('Maintenance Room (east)', '16′4″ × 48′', [131.3, 17.9, 145.9, 22.8], R, { c: '#e4e2dc', label: 'Maintenance Room' }),
@@ -130,13 +130,10 @@ function buildShowcase(venue, ctx, n) {
 // Inside the room: x 115.48 to 127.36 (39′0″), z 1.69 to 13.18 (37′8″). Doors on the corridor side at both corners.
 // Round tables 3 ft dia with 4 chairs: seated footprint 7 ft dia, 10 ft centre to centre, so at least 3 ft clear between seated guests.
 export const VIP = {
-  tables: [[116.95, 5.8], [120.0, 5.8], [123.05, 5.8], [120.0, 8.85], [123.05, 8.85], [120.8, 11.95]],
+  tables: [[116.95, 2.85], [120.0, 2.85], [123.05, 2.85], [116.95, 5.9], [120.0, 5.9], [123.05, 5.9], [120.0, 8.95], [123.05, 8.95], [120.8, 12.0]],
   tableR: 0.457, seatR: 1.067,
-  counters: [                                      // 10 counter tables, 6 × 3 ft, served from a 3 ft staff lane behind
-    ...[0, 1, 2, 3, 4].map((i) => [116.2 + i * 1.829, 2.6, 116.2 + (i + 1) * 1.829, 3.514]),
-    ...[0, 1, 2, 3, 4].map((i) => [125.59, 2.6 + i * 1.829, 126.504, 2.6 + (i + 1) * 1.829]),
-  ],
-  tv: [115.5, 8.55, 115.957, 10.38], sofas: [[117.75, 8.4, 118.664, 10.533], [115.6, 7.15, 117.733, 8.064]], coffee: [116.55, 9.0, 117.007, 9.914],
+  counters: [0, 1, 2, 3, 4].map((i) => [125.59, 2.6 + i * 1.829, 126.504, 2.6 + (i + 1) * 1.829]),   // 5 counter tables, 6 × 3 ft, staff lane behind
+  tv: [115.5, 8.0, 115.957, 9.83], sofas: [[117.75, 7.85, 118.664, 9.983], [115.6, 7.1, 117.733, 8.014]], coffee: [116.4, 8.45, 116.857, 9.364],
   basin: [117.95, 12.67, 118.56, 13.18],
 };
 function buildVipLounge(venue, ctx) {
@@ -174,16 +171,15 @@ function buildVipLounge(venue, ctx) {
 
   // floor marking, all in feet
   const strip = mat('#ffffff', { transparent: true, opacity: 0.55 });
-  [[116.2, 1.72, 125.35, 2.58], [126.52, 1.72, 127.34, 11.75]].forEach(([x0, z0, x1, z1]) => venue.add(flat(rectPts([x0, z0, x1, z1]), 0.016, strip)));
-  lab('Staff lane 3′', '', 120.8, 2.15, 2.2, 0.55, false);
+  [[126.52, 1.72, 127.34, 11.75]].forEach(([x0, z0, x1, z1]) => venue.add(flat(rectPts([x0, z0, x1, z1]), 0.016, strip)));
   lab('Staff lane 2′10″', '', 126.93, 7.2, 2.6, 0.55, true);
-  lab('Counter tables C1–C5 · 6′ × 3′ each', '', 120.8, 4.1, 4.6, 0.45, false);
-  lab('Counter tables C6–C10 · 6′ × 3′ each', '', 124.95, 7.2, 4.6, 0.45, true);
-  lab('10′ c/c', '3′ clear', 118.48, 5.8, 0.85, 0.7, false);
-  lab('Round table 3′ dia', '4 chairs · 7′ dia with chairs', 120.0, 10.4, 2.3, 0.5, false);
-  lab('TV unit 6′ × 1′6″', '55-inch TV', 116.35, 10.75, 1.5, 0.5, false);
-  lab('Sofa 7′ × 3′', '', 118.21, 9.47, 1.9, 0.38, true, { y: 0.47 });
-  lab('Sofa 7′ × 3′', '', 116.67, 7.6, 1.9, 0.38, false, { y: 0.47 });
+  lab('Counter tables C1–C5 · 6′ × 3′ each', '', 124.95, 7.2, 4.6, 0.45, true);
+  lab('10′ c/c', '3′ clear', 118.48, 2.85, 0.85, 0.7, false);
+  lab('10′ c/c', '3′ clear', 118.48, 5.9, 0.85, 0.7, false);
+  lab('Round table 3′ dia', '4 chairs · 7′ dia with chairs', 120.0, 10.47, 2.3, 0.5, false);
+  lab('TV unit 6′ × 1′6″', '55-inch TV', 116.35, 10.3, 1.5, 0.5, false);
+  lab('Sofa 7′ × 3′', '', 118.21, 8.92, 1.9, 0.38, true, { y: 0.47 });
+  lab('Sofa 7′ × 3′', '', 116.67, 7.56, 1.9, 0.38, false, { y: 0.47 });
   lab('Hand wash basin', '2′ × 1′8″', 118.25, 12.2, 1.4, 0.55, false);
   lab('Guest entry', '', 116.3, 12.75, 1.3, 0.4, false);
   lab('Service entry', '', 126.6, 12.75, 1.3, 0.4, false);
@@ -645,7 +641,7 @@ const TOUR = [
   { p: [79.85, 12.2] }, { p: [79.85, 14.9] },
   { p: [106.6, 15.9], stop: S('Sahebji Khand', '38 × 30 ft · beside the Session Hall', [109.5, 9]) },
   { p: [116.3, 14.9] }, { p: [116.3, 11.6] }, { p: [118.9, 11.1] },
-  { p: [121.5, 10.4], stop: S('VIP Lounge and Dining · W8, W9', '6 round tables, 10 counter tables, 2 sofas with a TV unit, hand wash basin · GG, Sahebji and Jyot on the first wall', [121, 1.7]) },
+  { p: [121.5, 10.4], stop: S('VIP Lounge and Dining · W8, W9', '9 round tables, 5 counter tables, 2 sofas with a TV unit, hand wash basin · GG, Sahebji and Jyot on the first wall', [121, 1.7]) },
   { p: [118.9, 11.1] }, { p: [116.3, 11.6] }, { p: [116.3, 14.9] },
   { p: [132.8, 15.2], stop: S('Washroom and Maintenance Room', 'Washroom 39′6″ × 66′ · Maintenance Room 16′4″ × 48′ · Store Room beside the VIP Lounge', [141, 9]) },
   { p: [106.2, 15.2], stop: S('Sadhu ji Khand and Sadhvi ji Khand', '18 × 30 ft each', [106.2, 20]) },
