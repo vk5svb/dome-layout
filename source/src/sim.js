@@ -144,12 +144,25 @@ function buildDay(d, G, model, tour) {
     ['GG Khand · W10', 5, 9, 0.85, 'gg'], ['Main Sabha Khand', 4, 10, 0.8, 'msk'], ['Tunnel', 1, 2, 1], ['Mountain Area', 1, 2, 1, 'mountain'],
   ];
   const DOMAINS = Object.values(model.DOMAIN);
+  // Legal Domain: in at the east door, through the rooms of the 40 x 20 ft plan, out at the west door
+  const LG = model.LEGAL, LR = model.PLAN.showcases[4];
+  function legalWalk(p) {
+    const pts = LG.route.map(([a, b]) => [LG.fx(a, LR), LG.fz(b, LR)]);
+    walk(p, G.near(LR[2] + 1.2, pts[0][1]), [LR[2] + 1.2, pts[0][1]]);
+    pts.forEach((q, i) => {
+      const prev = p.pt, dur = Math.hypot(q[0] - prev[0], q[1] - prev[1]) / p.speed;
+      p.segs.push({ k: 'w', t0: p.t, t1: p.t + dur, P: [prev.slice(), q], cum: [0, Math.hypot(q[0] - prev[0], q[1] - prev[1])] }); p.t += dur; p.pt = q.slice();
+      if (LG.stays[i]) stay(p, p.t + U(LG.stays[i][0], LG.stays[i][1]));
+    });
+    const out = [LR[0] - 1.2, p.pt[1]], dd = Math.hypot(out[0] - p.pt[0], out[1] - p.pt[1]) / p.speed;
+    p.segs.push({ k: 'w', t0: p.t, t1: p.t + dd, P: [p.pt.slice(), out], cum: [0, dd * p.speed] }); p.t += dd; p.pt = out; p.node = G.near(out[0], out[1]);
+  }
   function visitorRoute(p, from = 0) {
     for (let k = from; k < ROUTE.length; k++) {
       if (p.t > 21 * 60 + 15) break;
       mealTrip(p);
       const [n, a, b, prob, kind] = ROUTE[k];
-      if (n === '__domains') { DOMAINS.forEach((dn) => { if (R() < 0.92) { walk(p, G.stopNode[dn], stopPt(dn, 0.55)); stay(p, p.t + U(4, 9)); } mealTrip(p); }); continue; }
+      if (n === '__domains') { DOMAINS.forEach((dn) => { if (R() < 0.92) { if (dn === model.DOMAIN[4]) legalWalk(p); else { walk(p, G.stopNode[dn], stopPt(dn, 0.55)); stay(p, p.t + U(4, 9)); } } mealTrip(p); }); continue; }
       if (R() > prob) continue;
       if (kind === 'intro') { const s = seatPool.intro; walk(p, G.stopNode[n], s.length ? pick(s) : stopPt(n)); stay(p, p.t + U(a, b)); continue; }
       if (kind === 'msk') { const busy = d.events.find((e) => e.zone === 'msk' && p.t > e.s - 30 && p.t < e.e); walk(p, G.stopNode[n], busy ? standMSK() : pick(seatPool.msk)); stay(p, p.t + U(a, b) * (busy ? 1.5 : 1)); continue; }

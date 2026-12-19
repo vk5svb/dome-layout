@@ -177,7 +177,32 @@ function rectCollide(ctx, x0, z0, x1, z1, top, extra = {}) {
 const flat = (pts, y, material) => { const s = new THREE.Shape(); pts.forEach(([x, z], i) => (i ? s.lineTo(x, -z) : s.moveTo(x, -z))); const g = new THREE.ShapeGeometry(s); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, material); m.position.y = y; m.receiveShadow = true; return m; };
 const rectPts = ([x0, z0, x1, z1]) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
 
+// Legal Domain (Showcase 4): closed rectangle 40 × 20 ft as on "Legal Domain Layout 40x20 v2" (19 Dec). The drawing is mirrored left to right so that
+// the way in is on the east end, where visitors come along the south row, and the way out on the west end. Feet on the drawing: fx 0..40 from the entry, fz 0..20 from the top.
+export const LEGAL = {
+  fx: (f, r) => r[2] - f * (r[2] - r[0]) / 40, fz: (f, r) => r[1] + f * (r[3] - r[1]) / 20,
+  walls: [[8, 0, 8, 9], [16, 11, 16, 20], [24, 0, 24, 9], [32, 0, 32, 4], [32, 11, 32, 20], [20, 11, 28, 11]],            // drawing feet: fx1, fz1, fx2, fz2
+  route: [[0, 3], [4, 4], [6.5, 10], [6, 15], [12, 13], [13, 8], [16, 5], [22, 7], [22, 10.5], [26, 13], [28, 8], [28, 4], [34, 6], [37, 12], [36, 16], [37, 8], [40, 4]],
+  stays: { 1: [1.5, 3], 3: [3, 5], 6: [3, 5], 11: [2, 4], 12: [1.5, 3], 14: [2, 4] },
+};
+function buildLegal(venue, ctx) {
+  const r = SHOW[4], [x0, z0, x1, z1] = r, blue = mat('#27306b'), floor = mat('#f0a987'), lite = mat('#39438f');
+  const X = (f) => LEGAL.fx(f, r), Z = (f) => LEGAL.fz(f, r);
+  box(venue, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, 0.15, z1 - z0, floor).castShadow = false;
+  const W = (a, b, c, d, m = blue) => segWall(venue, ctx, a, b, c, d, H_SHOW, m, 0.1, 0.15);
+  W(x0, z0, x1, z0); W(x0, z1, x1, z1);                                  // north and south
+  W(x1, z0, x1, Z(1.05)); W(x1, Z(5), x1, z1);                           // east end, entry gap 1 to 5 ft
+  W(x0, z0, x0, Z(2.05)); W(x0, Z(6.05), x0, z1);                        // west end, exit gap 2 to 6 ft
+  LEGAL.walls.forEach(([a, b, c, d]) => W(X(a), Z(b), X(c), Z(d), lite));
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 2.5), new THREE.MeshBasicMaterial({ map: signTexture(DOMAIN[4], { w: 740, h: 250, bg: '#27306b', font: DISPLAY, weight: 400, sub: 'Showcase 4 · 20′ × 40′' }) }));
+  face.position.set((x0 + x1) / 2, 2.1, z0 - 0.06); face.rotation.y = Math.PI; venue.add(face);
+  const L = ctx.groups.labels, lb = (t, fx, fz, w = 2.4) => flatLabel(L, t, '', X(fx), Z(fz), w, 0.6, false, { y: 0.2, color: '#1c1b3a', halo: 'rgba(255,255,255,0.85)' });
+  lb('Intro', 4, 6, 1.6); lb('Election Story', 16, 3); lb('Silence of Law Book', 28, 2, 2.6); lb('Bhopal Gas Tragedy', 8, 17.5, 2.8); lb('Timeless Principles', 36, 8, 2.8); lb('Conclusion', 36, 18, 2.2);
+  flatLabel(L, 'Entry', '', x1 + 0.9, Z(3), 1.2, 0.5, false, { y: 0.06, color: '#14653a' }); flatLabel(L, 'Exit', '', x0 - 0.9, Z(4), 1.2, 0.5, false, { y: 0.06, color: '#a61e1e' });
+}
+
 function buildShowcase(venue, ctx, n) {
+  if (+n === 4) return buildLegal(venue, ctx);
   const [x0, z0, x1, z1, side] = SHOW[n], blue = mat('#27306b'), floor = mat('#f0a987'), wing = mat('#39438f');
   box(venue, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, 0.15, z1 - z0, floor).castShadow = false;
   // back wall between the two angled wings, as the trapezoid on the print
@@ -947,7 +972,7 @@ function buildRoof(ctx) {
 }
 
 export default {
-  PLAN, DOMAIN,
+  PLAN, DOMAIN, LEGAL,
   id: 'dome', packed: () => BRAND.map((w) => [w.id, w.panels.length, w.panels.missing || 0]), X: same, Z: same, TAGS, BRAND, AREAS,
   start: { x: LANE_IN[8][0], z: LANE_IN[8][1], yaw: Math.atan2(LANE_IN[6][0] - LANE_IN[8][0], -(LANE_IN[6][1] - LANE_IN[8][1])) },
   hallBox: [-24, -1, 153.5, 62], shadowHalf: 120,
