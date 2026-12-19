@@ -201,7 +201,7 @@ body[data-mode="walk"] .dock-walk .hint { animation: fadeout 0.6s ease 9s forwar
 /* full screen: only the 3D view, nothing on top of it */
 body[data-clean="1"] .topbar, body[data-clean="1"] #panel, body[data-clean="1"] #selcard, body[data-clean="1"] #caption,
 body[data-clean="1"] #mini, body[data-clean="1"] #dock, body[data-clean="1"] #status { display: none !important; }
-#simhud { position: fixed; right: 12px; bottom: 96px; width: 320px; max-width: calc(100% - 24px); max-height: calc(100vh - 260px); overflow: auto; padding: 10px 12px; z-index: 4; display: flex; flex-direction: column; gap: 8px; }
+#simhud { position: fixed; right: 12px; bottom: 96px; width: 340px; max-width: calc(100% - 24px); max-height: calc(100vh - 260px); overflow: auto; padding: 10px 12px; z-index: 4; display: flex; flex-direction: column; gap: 8px; }
 #simhud[hidden] { display: none; }
 body[data-sim="1"] #mini { display: none; }
 .simtop { display: flex; align-items: center; gap: 8px; }
@@ -232,6 +232,19 @@ body[data-clean="1"] #simhud { display: none !important; }
 .subtabs button[aria-selected="true"] { border-color: var(--accent); color: var(--ink); background: var(--soft); }
 .simday { display: grid; gap: 8px; }
 .simpeak { font-size: 13px; margin: 0; }
+.simgo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.slotbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; text-align: center; border: 1px solid var(--line); border-radius: 10px; padding: 6px; background: var(--soft); }
+#slot-time { font: 400 19px/1.1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+#slot-title { font-size: 12px; font-weight: 600; color: var(--text); }
+#slot-count { font-size: 11px; color: var(--muted); }
+#slot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
+#slot-list li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+#slot-list i { width: 12px; height: 12px; border-radius: 3px; display: block; }
+#slot-list span { display: grid; } #slot-list small { color: var(--muted); }
+#slot-list em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+#slot-list .sim-empty, #sim-zones .sim-empty { display: block; color: var(--muted); }
+#slot-replay { font-size: 12px; padding: 4px 8px; }
+#slot-legend i { border-radius: 3px; }
 .simday[hidden] { display: none; }
 .sim-go { width: 100%; }
 .sched { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -350,6 +363,9 @@ body[data-clean="1"] #simhud { display: none !important; }
 
 <section id="simhud" class="card" hidden aria-label="Day run">
   <div class="simtop"><button type="button" class="ghost" id="sim-prev" aria-label="Previous day">◀</button><div><div id="sim-day"></div><div id="sim-clock">12:00 AM</div></div><button type="button" class="ghost" id="sim-next" aria-label="Next day">▶</button><button type="button" class="ghost" id="sim-close" aria-label="Close the day run">✕</button></div>
+  <div class="slotbar"><button type="button" class="ghost" id="slot-prev">◀ Previous</button><div><div id="slot-time"></div><div id="slot-title"></div><small id="slot-count"></small></div><button type="button" class="primary" id="slot-next">Next ▶</button></div>
+  <ul id="slot-list"></ul>
+  <button type="button" class="ghost" id="slot-replay">↺ Replay this time slot</button>
   <div class="simstats"><div><b id="sim-inside">0</b><small>inside the dome</small></div><div><b id="sim-outside">0</b><small>outside, in front</small></div><div><b id="sim-food">0</b><small>at Terapanthi Bhavan</small></div></div>
   <div id="sim-now"></div>
   <ul id="sim-zones"></ul>
@@ -357,7 +373,8 @@ body[data-clean="1"] #simhud { display: none !important; }
   <div class="simctl"><button type="button" class="primary" id="sim-play">Play</button>
     <label>Speed <select id="sim-speed"><option value="0.25">¼× · 4 min 48 s</option><option value="0.5">½× · 2 min 24 s</option><option value="1" selected>1× · 1 min 12 s</option><option value="2">2× · 36 s</option></select></label>
     <button type="button" class="ghost" id="sim-full">Full screen</button></div>
-  <p class="simnote">Estimated people, not a forecast. P: play or pause.</p>
+  <details><summary class="simnote">Colours</summary><div id="slot-legend" class="legend"></div></details>
+  <p class="simnote">Estimated people, not a forecast. ← → previous or next key time · P: play or pause.</p>
 </section>
 <p id="simclock-mini" class="card" hidden></p>
 <button type="button" id="full-exit" hidden>Exit full screen · Esc</button>

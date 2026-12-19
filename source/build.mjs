@@ -26,6 +26,7 @@ const ACC = `    <h2>Also shown</h2>
 const NOTES = `    <h2>Layout changes of 18 Dec 2026</h2>
     <ul>
       <li>Schedule tab (also the Schedule button): the 13 to 17 Jan schedule with a sub-tab per day. Each day can be played as a 24-hour run in 1 min 12 s, with the estimated people shown moving through the layout and counted room by room. Estimates and open questions are listed in the tab.</li>
+      <li>Key times in the Schedule tab: Previous and Next step through each day at every start and end (and 30 minutes before public sessions). The areas in use are coloured by kind of session, with a label giving the session, its time and the people there; each step plays the movement through that time slot.</li>
       <li>Showcases 1 to 7 renamed: Social Domain, Governance Domain, Economics Domain, Legal Domain, Finance Domain, Environment Domain, AI Domain.</li>
       <li>Full screen button: hides every control for a clean walk-through, tour or day run. Esc (or the faint button top right) brings them back.</li>
       <li>Meals: everyone except panelists and VIPs goes out to Terapanthi Bhavan by the back gate at the washroom end of the 11 ft corridor, not by the Main Entry, and comes back the same way. Panelists and VIPs eat in the VIP Lounge and Dining. Teal arrows mark the way.</li>

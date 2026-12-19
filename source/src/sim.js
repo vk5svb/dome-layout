@@ -3,7 +3,7 @@
 // and by which way, built on the paths of the guided tour plus a few links (back gate, VIP way in by the 8 ft corridor,
 // Podcast Rooms, Sahebji Khand, GG Khand, the hall side of the exit corridor for evening audiences).
 import { DAYS, ASSUMPTIONS, QUESTIONS, ZONE_NAMES } from './schedule.js';
-import { rng } from './util.js';
+import { rng, canvasTexture, FONT } from './util.js';
 
 const DAY_SECONDS = 72;                       // 24 hours in 1 min 12 s at 1×
 const MIN_PER_SEC = 1440 / DAY_SECONDS;       // 20 minutes of the day per second
@@ -309,7 +309,7 @@ export function createSim({ THREE, scene, model, tour, $, markDirty, showArea, s
   const counts = {};
 
   function setDay(i) {
-    dayIx = i; people = buildDay(DAYS[i], G, model, tour);
+    dayIx = i; people = buildDay(DAYS[i], G, model, tour); slots = slotsOf(i); slotIx = 0;
     if (!mesh || mesh.count < people.length) {
       if (mesh) { scene.remove(mesh); mesh.dispose && mesh.dispose(); }
       mesh = new THREE.InstancedMesh(merged, mat, Math.max(people.length, 4000) + 200);
@@ -348,7 +348,7 @@ export function createSim({ THREE, scene, model, tour, $, markDirty, showArea, s
     });
     mesh.instanceMatrix.needsUpdate = true;
     lastCount = { inside, outside, food, moving, byCat };
-    markDirty(); paintHud(force);
+    markDirty(); paintHud(force); paintKeys(force);
   }
 
   // ---- heads-up panel while a day plays
@@ -370,17 +370,122 @@ export function createSim({ THREE, scene, model, tour, $, markDirty, showArea, s
 
   function step(dt) {
     if (!playing || !mesh) return;
-    t += dt * MIN_PER_SEC * speed;
+    if (target != null) { t += dt * rate; if (t >= target) { t = target; target = null; playing = false; } }
+    else t += dt * MIN_PER_SEC * speed;
     if (t >= 1440) { t = 1440; playing = false; }
     update();
   }
-  function open(i, startAt) {
+  function open(i, startAt, keys) {
     document.body.dataset.sim = '1'; $('simhud').hidden = false;
     if (i !== dayIx || !people.length) { t = startAt != null ? startAt : 0; setDay(i); } else if (startAt != null) seek(startAt);
-    playing = true; paintHud(true);
+    target = null; overlay.visible = true; playing = !keys; paintHud(true); paintKeys(true);
+    if (keys) goSlot(0);
     document.querySelectorAll('[data-simday]').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.simday === i)));
   }
-  function close() { playing = false; document.body.dataset.sim = ''; $('simhud').hidden = true; if (mesh) mesh.visible = false; markDirty(); }
+  function close() { playing = false; target = null; document.body.dataset.sim = ''; $('simhud').hidden = true; if (mesh) mesh.visible = false; overlay.visible = false; markDirty(); }
+
+
+  // ---- key times: the day cut at every start and end (and 30 minutes before public sessions); each step colours the areas in use
+  let target = null, rate = 0;
+  const COL = { vk: '#3b5bdb', ts: '#7048e8', closed: '#c2255c', msk: '#e8590c', podcast: '#0ca678', meal: '#0b7285', outside: '#f59f00', exhibition: '#82c91e', vip: '#f2b705' };
+  const KIND = { vk: 'VK session', ts: 'Tattva Samvad', closed: 'Closed door · invited', msk: 'Main Sabha Khand event', podcast: 'Podcast', meal: 'Meal by the back gate', outside: 'Outside the dome', exhibition: 'Exhibition open', vip: 'Panelists in the VIP Lounge' };
+  const kindOf = (e) => (e.zone === 'outside' ? 'outside' : e.meal ? 'meal' : e.zone === 'podcast' ? 'podcast' : !e.pub ? 'closed' : e.zone === 'msk' ? 'msk' : e.track === 'TS' ? 'ts' : 'vk');
+  const ZR = {
+    rtc: [R_('Session Hall')], multi: [R_('Multipurpose Room')], sahebji: [R_('Sahebji Khand')], podcast: [R_('Podcast Room 1'), R_('Podcast Room 2')],
+    msk: [[69.2, 22.5, 107.2, 47.5], [107.21, 29.22, 113.31, 47.51]], gg: [R_('GG Khand')], exhibition: [R_('VK Exhibition')], vip: [R_('VIP Lounge and Dining')],
+    food: [[118.5, 13.4, 151.4, 16.8], [146.9, 12.6, 151.4, 17.9]], outside: 'circle',
+  };
+  const ZAT = { rtc: [89, 7.4], multi: [147.6, 37], sahebji: [110.7, 8], podcast: [72.6, 4.3], msk: [90, 36], gg: [91, 19.6], exhibition: [40, 35], vip: [121.5, 7.4], food: [138, 15.1], outside: [-36, 36] };
+  const ZCOUNT = { rtc: 'Session Hall (RTC)', multi: 'Multipurpose Room', sahebji: 'Sahebji Khand', podcast: 'Podcast Rooms', msk: 'Main Sabha Khand', gg: 'Khands (GG, Sadhvi ji, Sadhu ji)', exhibition: 'VK Exhibition and Central Vistara', vip: 'VIP Lounge and Dining' };
+  const ZCAP = { rtc: 102, msk: 864 };
+  const overlay = new THREE.Group(); overlay.visible = false; scene.add(overlay);
+  const fills = {}, labels = {};
+  Object.entries(ZR).forEach(([z, rs]) => {
+    const m = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4, depthWrite: false }); m.userData.linear = true;
+    const g = new THREE.Group();
+    if (rs === 'circle') { const c = new THREE.Mesh(new THREE.CircleGeometry(15.5, 48), m); c.rotation.x = -Math.PI / 2; c.position.set(-36, 0.08, 36); g.add(c); }
+    else rs.filter(Boolean).forEach((r) => { const q_ = new THREE.Mesh(new THREE.PlaneGeometry(r[2] - r[0], r[3] - r[1]), m); q_.rotation.x = -Math.PI / 2; q_.position.set((r[0] + r[2]) / 2, 0.07, (r[1] + r[3]) / 2); g.add(q_); });
+    g.renderOrder = 3; g.visible = false; overlay.add(g); fills[z] = { g, m };
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ depthTest: false, sizeAttenuation: false, transparent: true })); sp.renderOrder = 8; sp.visible = false;
+    sp.position.set(ZAT[z][0], 9.5, ZAT[z][1]); overlay.add(sp); labels[z] = { sp, text: '' };
+  });
+  function labelTex(lines, color) {
+    return canvasTexture(560, 40 + lines.length * 46, (g, w, h) => {
+      g.fillStyle = 'rgba(255,255,255,0.96)'; g.strokeStyle = color; g.lineWidth = 8;
+      const r = 22; g.beginPath(); g.moveTo(r, 4); g.arcTo(w - 4, 4, w - 4, h - 4, r); g.arcTo(w - 4, h - 4, 4, h - 4, r); g.arcTo(4, h - 4, 4, 4, r); g.arcTo(4, 4, w - 4, 4, r); g.fill(); g.stroke();
+      g.fillStyle = color; g.fillRect(4, 4, 18, h - 8);
+      lines.forEach((ln, i) => { g.fillStyle = i === 0 ? '#1d1b4b' : '#4a4d68'; g.font = `${i === 0 ? 700 : 500} ${i === 0 ? 34 : 29}px ${FONT}`; g.fillText(ln, 38, 52 + i * 46, w - 56); });
+    });
+  }
+  function slotsOf(i) {
+    const ev = DAYS[i].events, B = new Set();
+    ev.forEach((e) => { B.add(e.s); B.add(e.e); if (!e.open && (e.pub || e.panel)) B.add(Math.max(0, e.s - 30)); if (!e.open && !e.meal) B.add(Math.min(1440, e.e + 30)); });
+    const b = [...B].sort((x, y) => x - y); b.unshift(Math.max(0, b[0] - 30));
+    const S = [];
+    for (let k = 0; k < b.length - 1; k++) { if (b[k + 1] - b[k] < 10 && S.length) { S[S.length - 1].t1 = b[k + 1]; continue; } S.push({ t0: b[k], t1: b[k + 1] }); }
+    return S.map((sl) => Object.assign(sl, state(i, sl.t0, sl.t1)));
+  }
+  // what goes on in [t0, t1): events in progress, events people are arriving for, events people are leaving
+  function state(i, t0, t1) {
+    const ev = DAYS[i].events, on = [], arr = [], lv = [];
+    ev.forEach((e) => {
+      if (e.open) return;
+      if (e.s < t1 && e.e > t0) on.push(e);
+      else if (e.s >= t1 && e.s - t1 < 30 && (e.pub || e.panel)) arr.push(e);
+      else if (e.e <= t0 && t0 - e.e < 30 && !e.meal) lv.push(e);
+    });
+    const open = ev.some((e) => e.open && e.s < t1 && e.e > t0);
+    const name = (A) => A.map((e) => (e.star ? '★ ' : '') + e.name).join(' · ');
+    const title = on.length ? name(on) : arr.length ? 'Before ' + name(arr) : lv.length ? 'After ' + name(lv) : open ? 'Exhibition open' : 'Dome closed';
+    return { on, arr, lv, open, title };
+  }
+  let slots = [], slotIx = -1;
+  const slotAt = (tt) => { for (let k = slots.length - 1; k >= 0; k--) if (tt >= slots[k].t0 - 0.01) return k; return 0; };
+  const zoneOf = (e) => (e.meal ? (e.s < 600 && DAYS[dayIx].events.some((x) => x.zone === 'outside') ? 'outside' : 'food') : e.zone);
+  let keysT = 0;
+  function paintKeys(force) {
+    if (!overlay.visible || !slots.length) return;
+    const now = performance.now(); if (!force && now - keysT < 300) return; keysT = now;
+    const cs = slots[slotIx]; const k = cs && t >= cs.t0 - 0.01 && t <= cs.t1 + 0.01 ? slotIx : slotAt(t), sl = slots[k], st = state(dayIx, Math.max(t, sl.t0), Math.max(t, sl.t0) + 0.5);
+    const c = lastCount, zc = (z) => (z === 'outside' ? c.outside : z === 'food' ? c.food : counts[ZCOUNT[z]] || 0);
+    const use = {};                                                   // zone -> { kind, phase, events }
+    const put = (z, kind, phase, e) => { const u = use[z] || (use[z] = { kind, phase, ev: [] }); if (phase === 'In session' && u.phase !== 'In session') { u.kind = kind; u.phase = phase; } u.ev.push(e); };
+    st.on.forEach((e) => put(zoneOf(e), kindOf(e), 'In session', e));
+    sl.arr.forEach((e) => { if (t < e.s) put(zoneOf(e), kindOf(e), 'Arriving', e); });
+    sl.lv.forEach((e) => { if (t < e.e + 30) put(zoneOf(e), kindOf(e), 'Leaving', e); });
+    [...st.on, ...sl.arr].forEach((e) => { if (e.panel && t < e.s && t > e.s - 70) put('vip', 'vip', 'Panelists waiting', e); });
+    if (st.open && !use.exhibition) use.exhibition = { kind: 'exhibition', phase: 'Open', ev: [] };
+    Object.keys(fills).forEach((z) => {
+      const u = use[z], f = fills[z], L = labels[z];
+      f.g.visible = !!u; L.sp.visible = !!u; if (!u) { L.text = ''; return; }
+      f.m.color.set(COL[u.kind]); f.m.opacity = u.kind === 'exhibition' ? 0.16 : u.phase === 'In session' ? 0.42 : 0.2;
+      const n = u.kind === 'meal' ? c.food : zc(z), cap = ZCAP[z];
+      const head = u.ev.length ? u.ev.map((e) => (e.star ? '★ ' : '') + e.name).join(' · ') : KIND[u.kind];
+      const when = u.ev.length ? u.ev.map((e) => fmt(e.s) + ' – ' + fmt(e.e)).filter((x, i, A) => A.indexOf(x) === i).join(', ') : '9:00 AM – 9:00 PM';
+      const lines = [head, when, `${u.phase} · ${n.toLocaleString('en-IN')} ${u.kind === 'meal' ? 'at Terapanthi Bhavan' : 'people'}${cap ? ' / ' + cap + ' chairs' : ''}`];
+      const text = lines.join('|') + u.kind;
+      if (text !== L.text) {
+        L.text = text; if (L.sp.material.map) L.sp.material.map.dispose();
+        L.sp.material.map = labelTex(lines, COL[u.kind]); L.sp.material.needsUpdate = true;
+        L.aspect = 560 / (40 + lines.length * 46);
+      }
+      const k_ = 58 / (window.innerHeight || 800); L.sp.scale.set(k_ * L.aspect, k_, 1);
+    });
+    // key-times bar in the panel
+    $('slot-time').textContent = `${fmt(sl.t0)} – ${fmt(sl.t1)}`;
+    $('slot-title').textContent = sl.title;
+    $('slot-count').textContent = `Step ${k + 1} of ${slots.length}`;
+    $('slot-list').innerHTML = Object.entries(use).map(([z, u]) => `<li><i style="background:${COL[u.kind]}"></i><span><b>${esc(u.ev.length ? u.ev.map((e) => e.name).join(' · ') : KIND[u.kind])}</b><small>${esc(u.phase)} · ${esc(u.kind === 'meal' ? 'Terapanthi Bhavan, by ' + (z === 'food' ? 'the back gate' : 'the road outside') : ZONE_NAMES[z] || z)}</small></span><em>${(u.kind === 'meal' ? c.food : zc(z)).toLocaleString('en-IN')}</em></li>`).join('') || '<li class="sim-empty">Nothing on; the dome is closed</li>';
+    slotIx = k;
+  }
+  function goSlot(k, playThrough = true) {
+    k = Math.max(0, Math.min(slots.length - 1, k)); const sl = slots[k]; slotIx = k;
+    seek(sl.t0); if (playThrough) { target = sl.t1; rate = Math.max(2, (sl.t1 - sl.t0) / 7); playing = true; } paintHud(true); paintKeys(true);
+  }
+  $('slot-prev').addEventListener('click', () => goSlot(slotIx - 1));
+  $('slot-next').addEventListener('click', () => goSlot(slotIx + 1));
+  $('slot-replay').addEventListener('click', () => goSlot(slotIx));
+  $('slot-legend').innerHTML = Object.entries(KIND).map(([k, v]) => `<span><i style="background:${COL[k]}"></i>${esc(v)}</span>`).join('');
 
   // ---- Schedule tab: one sub-tab per day
   function renderTab() {
@@ -389,7 +494,7 @@ export function createSim({ THREE, scene, model, tour, $, markDirty, showArea, s
       <div class="simday" data-dayview="${i}" ${i ? 'hidden' : ''}>
         <h2>Day ${d.n} · ${esc(d.date)}</h2>
         <p class="simpeak">Busiest moment in the run: <b>${esc(d.peak || '')}</b></p>
-        <button type="button" class="primary sim-go" data-play="${i}">▶ Play Day ${d.n} · 24 hours in 1 min 12 s</button>
+        <div class="simgo"><button type="button" class="primary" data-keys="${i}">Step through key times</button><button type="button" class="ghost" data-play="${i}">▶ 24 hours in 1 min 12 s</button></div>
         <table class="sched"><thead><tr><th>Time</th><th>Event · venue</th><th>People</th></tr></thead><tbody>
         ${d.events.map((e) => `<tr data-jump="${i}:${e.s}" title="Click to play from this time">
           <td>${fmt(e.s)}<br><small>${fmt(e.e)}</small></td>
@@ -409,19 +514,22 @@ export function createSim({ THREE, scene, model, tour, $, markDirty, showArea, s
       root.querySelectorAll('[data-dayview]').forEach((v) => { v.hidden = v.dataset.dayview !== b.dataset.simday; });
     }));
     root.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', () => open(+b.dataset.play, 0)));
+    root.querySelectorAll('[data-keys]').forEach((b) => b.addEventListener('click', () => open(+b.dataset.keys, 0, true)));
     root.querySelectorAll('[data-jump]').forEach((tr) => tr.addEventListener('click', () => { const [i, s] = tr.dataset.jump.split(':').map(Number); open(i, Math.max(0, s - 20)); }));
   }
   renderTab();
-  $('sim-play').addEventListener('click', () => { if (t >= 1440) seek(0); playing = !playing; paintHud(true); });
+  $('sim-play').addEventListener('click', () => { if (t >= 1440) seek(0); target = null; playing = !playing; paintHud(true); });
   $('sim-close').addEventListener('click', close);
   $('sim-scrub').addEventListener('input', () => { seek(+$('sim-scrub').value); });
   $('sim-speed').addEventListener('change', () => { speed = +$('sim-speed').value; });
   $('sim-full').addEventListener('click', () => setClean(true));
-  $('sim-prev').addEventListener('click', () => open((dayIx + DAYS.length - 1) % DAYS.length, 0));
-  $('sim-next').addEventListener('click', () => open((dayIx + 1) % DAYS.length, 0));
+  $('sim-prev').addEventListener('click', () => open((dayIx + DAYS.length - 1) % DAYS.length, 0, true));
+  $('sim-next').addEventListener('click', () => open((dayIx + 1) % DAYS.length, 0, true));
   window.addEventListener('keydown', (e) => {
     if (document.body.dataset.sim !== '1' || (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName))) return;
     if (e.code === 'KeyP') { $('sim-play').click(); }
+    if (e.code === 'ArrowRight' && document.body.dataset.mode === 'model') { e.preventDefault(); $('slot-next').click(); }
+    if (e.code === 'ArrowLeft' && document.body.dataset.mode === 'model') { e.preventDefault(); $('slot-prev').click(); }
   });
   void showArea;
   return { step, open, close, get playing() { return playing; }, get t() { return t; }, get people() { return people; }, get counts() { return { ...lastCount, zones: { ...counts } }; }, seek, setDay, G };
