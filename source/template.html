@@ -198,6 +198,55 @@ body[data-mode="walk"] .dock-walk .hint { animation: fadeout 0.6s ease 9s forwar
 .spots b { color: var(--ink); }
 .spots small { display: block; color: var(--muted); }
 .spots button { padding: 4px 8px; font-size: 12px; }
+/* full screen: only the 3D view, nothing on top of it */
+body[data-clean="1"] .topbar, body[data-clean="1"] #panel, body[data-clean="1"] #selcard, body[data-clean="1"] #caption,
+body[data-clean="1"] #mini, body[data-clean="1"] #dock, body[data-clean="1"] #status { display: none !important; }
+#simhud { position: fixed; right: 12px; bottom: 96px; width: 320px; max-width: calc(100% - 24px); max-height: calc(100vh - 260px); overflow: auto; padding: 10px 12px; z-index: 4; display: flex; flex-direction: column; gap: 8px; }
+#simhud[hidden] { display: none; }
+body[data-sim="1"] #mini { display: none; }
+.simtop { display: flex; align-items: center; gap: 8px; }
+.simtop > div { flex: 1; text-align: center; }
+#sim-day { font-size: 12px; color: var(--muted); font-weight: 600; }
+#sim-clock { font: 400 30px/1.1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.simstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.simstats b { display: block; font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.simstats small { font-size: 11px; color: var(--muted); }
+#sim-now { display: flex; flex-wrap: wrap; gap: 4px; font-size: 12px; }
+#sim-now span { background: var(--soft); border-radius: 999px; padding: 2px 8px; }
+#sim-now .sim-open { background: #d3f9d8; color: #1b5e20; } #sim-now .sim-closed { background: #eceff3; color: var(--muted); }
+#sim-zones { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 12px; }
+#sim-zones li { display: grid; grid-template-columns: 1fr 70px auto; align-items: center; gap: 6px; }
+#sim-zones i { height: 6px; border-radius: 3px; background: var(--accent); display: block; }
+#sim-zones i.over { background: #d6336c; }
+#sim-zones b { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+#sim-zones small { color: var(--muted); font-weight: 400; }
+#sim-scrub { width: 100%; }
+.simctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.simnote { font-size: 11px; color: var(--muted); margin: 0; }
+#simclock-mini { position: fixed; top: 10px; left: 10px; z-index: 9; padding: 6px 12px; font-weight: 600; font-variant-numeric: tabular-nums; display: none; }
+body[data-clean="1"][data-sim="1"] #simclock-mini { display: block; }
+body[data-clean="1"] #simhud { display: none !important; }
+.subtabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.subtabs button { border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 6px 2px; font-weight: 600; color: var(--muted); display: grid; font-size: 13px; }
+.subtabs button small { font-weight: 400; font-size: 11px; }
+.subtabs button[aria-selected="true"] { border-color: var(--accent); color: var(--ink); background: var(--soft); }
+.simday { display: grid; gap: 8px; }
+.simpeak { font-size: 13px; margin: 0; }
+.simday[hidden] { display: none; }
+.sim-go { width: 100%; }
+.sched { width: 100%; border-collapse: collapse; font-size: 12px; }
+.sched th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding: 4px; }
+.sched td { border-bottom: 1px solid var(--line); padding: 5px 4px; vertical-align: top; }
+.sched tr[data-jump] { cursor: pointer; } .sched tr[data-jump]:hover td { background: var(--soft); }
+.sched small { color: var(--muted); }
+.legend { display: grid; gap: 4px; font-size: 12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; border: 1px solid #0003; vertical-align: -1px; }
+.card-lite summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.card-lite ul, .card-lite ol { font-size: 12px; }
+#full-exit { position: fixed; top: 10px; right: 10px; z-index: 9; opacity: 0.3; border: 0; border-radius: 999px; padding: 8px 14px; background: rgba(20, 20, 40, 0.7); color: #fff; font: 600 13px var(--body); cursor: pointer; transition: opacity 0.2s; }
+#full-exit:hover, #full-exit:focus-visible { opacity: 1; }
+#full-exit[hidden], #full-hint[hidden] { display: none; }
+#full-hint { position: fixed; bottom: 18px; left: 0; right: 0; margin-inline: auto; width: fit-content; padding: 8px 16px; z-index: 9; font-size: 13px; pointer-events: none; }
 </style>
 </head>
 <body data-mode="model" data-view="eye">
@@ -230,11 +279,14 @@ body[data-mode="walk"] .dock-walk .hint { animation: fadeout 0.6s ease 9s forwar
     </div>
   </details>
   <button type="button" class="ghost" id="roof-toggle" aria-pressed="false" title="Show or hide the roof">Roof: off</button>
+  <button type="button" class="ghost" id="full-toggle" title="Full screen: hide all the controls (Esc to come back)">Full screen</button>
   <button type="button" class="ghost" id="panel-toggle" aria-expanded="false" aria-controls="panel">List</button>
+  <button type="button" class="ghost" id="schedule-toggle" title="Schedule and day runs">Schedule</button>
 </header>
 <aside id="panel" class="card" data-open="false">
   <div class="tabs" role="tablist">
     <button type="button" role="tab" data-tab="places" aria-selected="true">Places</button>
+    <button type="button" role="tab" data-tab="schedule" aria-selected="false">Schedule</button>
     <button type="button" role="tab" data-tab="brand" aria-selected="false">Content plan</button>
     <button type="button" role="tab" data-tab="branding" aria-selected="false">Branding</button>
     <button type="button" role="tab" data-tab="notes" aria-selected="false">Notes</button>
@@ -242,6 +294,9 @@ body[data-mode="walk"] .dock-walk .hint { animation: fadeout 0.6s ease 9s forwar
   <div class="tabpane" id="tab-places">
     <p class="lede">Click a name here, or click any area or wall in the 3D model, to see it on its own.</p>
     <ul id="places"></ul>
+  </div>
+  <div class="tabpane" id="tab-schedule" hidden>
+    <div id="schedule"></div>
   </div>
   <div class="tabpane" id="tab-brand" hidden>
     <p class="lede">What goes where, taken from your hand-marked prints. Each place has an orange line and a number in the model. Panel artwork is a placeholder; sizes and counts are a first layout to react to.</p>
@@ -293,6 +348,20 @@ body[data-mode="walk"] .dock-walk .hint { animation: fadeout 0.6s ease 9s forwar
   </div>
 </div>
 
+<section id="simhud" class="card" hidden aria-label="Day run">
+  <div class="simtop"><button type="button" class="ghost" id="sim-prev" aria-label="Previous day">◀</button><div><div id="sim-day"></div><div id="sim-clock">12:00 AM</div></div><button type="button" class="ghost" id="sim-next" aria-label="Next day">▶</button><button type="button" class="ghost" id="sim-close" aria-label="Close the day run">✕</button></div>
+  <div class="simstats"><div><b id="sim-inside">0</b><small>inside the dome</small></div><div><b id="sim-outside">0</b><small>outside, in front</small></div><div><b id="sim-food">0</b><small>at Terapanthi Bhavan</small></div></div>
+  <div id="sim-now"></div>
+  <ul id="sim-zones"></ul>
+  <input type="range" id="sim-scrub" min="0" max="1440" step="1" value="0" aria-label="Time of day">
+  <div class="simctl"><button type="button" class="primary" id="sim-play">Play</button>
+    <label>Speed <select id="sim-speed"><option value="0.25">¼× · 4 min 48 s</option><option value="0.5">½× · 2 min 24 s</option><option value="1" selected>1× · 1 min 12 s</option><option value="2">2× · 36 s</option></select></label>
+    <button type="button" class="ghost" id="sim-full">Full screen</button></div>
+  <p class="simnote">Estimated people, not a forecast. P: play or pause.</p>
+</section>
+<p id="simclock-mini" class="card" hidden></p>
+<button type="button" id="full-exit" hidden>Exit full screen · Esc</button>
+<p id="full-hint" class="card" hidden></p>
 <p id="status" class="card" role="status">Building the venue…</p>
 
 {{THREE}}

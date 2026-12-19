@@ -1,6 +1,7 @@
 // VK 5.0 venue viewer: 3D model, walk-through and guided tour (eye level or top view).
 import { THREE, canvasTexture, FONT } from './util.js';
 import { BRANDING, TBD } from './branding.js';
+import { createSim } from './sim.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 const $ = (id) => document.getElementById(id);
@@ -416,6 +417,32 @@ export function start(model) {
   $('zoom-in').addEventListener('click', () => { topH = Math.max(10, topH * 0.8); dirty = true; });
   $('zoom-out').addEventListener('click', () => { topH = Math.min(170, topH * 1.25); dirty = true; });
 
+  // full screen: hides every control so the walk or tour can be watched clean; Esc (or the faint button) brings them back
+  let clean = false, hintTimer = 0;
+  function setClean(on) {
+    clean = on; document.body.dataset.clean = on ? '1' : ''; $('full-exit').hidden = !on;
+    const el = document.documentElement;
+    try {
+      if (on && el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(() => {});
+      if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    } catch (e) { /* the viewer may not allow it; the controls are hidden either way */ }
+    clearTimeout(hintTimer); const h = $('full-hint');
+    if (on) {
+      h.textContent = mode === 'tour' ? 'Space: play or pause · ← → previous or next stop · Esc: controls back' : mode === 'walk' ? 'Arrow keys to walk · drag to look · Esc: controls back' : 'Drag to turn · scroll to zoom · Esc: controls back';
+      h.hidden = false; hintTimer = setTimeout(() => { h.hidden = true; }, 3500);
+    } else h.hidden = true;
+    resize(); dirty = true;
+  }
+  window.vkClean = setClean;
+  $('full-toggle').addEventListener('click', () => setClean(true));
+  $('full-exit').addEventListener('click', () => setClean(false));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && clean) setClean(false); });
+  window.addEventListener('keydown', (e) => {
+    if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.code === 'Escape' && clean) { setClean(false); return; }
+    if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey) setClean(!clean);
+    if (clean && mode === 'tour' && (e.code === 'ArrowRight' || e.code === 'ArrowLeft')) { $(e.code === 'ArrowRight' ? 'tour-next' : 'tour-prev').click(); }
+  });
   // roof on and off
   $('roof-toggle').addEventListener('click', () => { roofOn = !roofOn; syncTags(); dirty = true; });
   // layers
@@ -531,10 +558,18 @@ export function start(model) {
   function closePanelOnPhone() { if (window.matchMedia('(max-width: 760px)').matches) setPanel(false); }
   if (window.matchMedia('(max-width: 760px)').matches) setPanel(false);
 
+  // ---- day runs of the schedule (Schedule tab)
+  const sim = createSim({ THREE, scene, model, tour, $, markDirty: () => { dirty = true; }, showArea: () => {}, setClean: (on) => setClean(on) });
+  window.vkSim = sim;
+  $('schedule-toggle').addEventListener('click', () => {
+    setPanel(true); document.querySelector('[data-tab="schedule"]').click();
+  });
+
   // ---- frame loop
   let last = performance.now();
   function frame(now) {
     const dt = Math.min(0.25, (now - last) / 1000); last = now;
+    sim.step(dt);
     if (mode === 'model') { if (flight) stepFlight(now); if (controls.update()) dirty = true; }
     else { if (mode === 'walk') stepWalk(dt); else stepTour(dt); placeCamera(); drawMini(); dirty = true; }
     if (dirty) {

@@ -72,14 +72,16 @@ dropSegs([115.71, 2.03, 117.54, 2.03], [117.54, 2.03, 117.54, 3.86], [115.71, 3.
 // Introduction: the bar drawn between the front and back chair blocks is built as a low divider, not a full wall
 const INTRO_DIVIDER = [18.95, 11.29, 19.11, 20.28];
 dropSegs(INTRO_DIVIDER);
-// Emergency exits: one at the end of the corridor by the washroom (gate already built), one out of the VK Exhibition between Showcases 4 and 5
+// Emergency exits: one at the end of the corridor by the washroom (gate already built), one out of the VK Exhibition between Showcases 4 and 5 (Legal and Finance Domains)
 PLAN.green.push([150.42, 14.3, 151.41, 16.1]);
 openH(46.29, 32.9, 34.7);
 
 // ---------------------------------------------------------------- areas (name, size, rectangle x0,z0,x1,z1)
 const R = 'Rooms and halls', E = 'Exhibition', C = 'Corridors, entry and services';
 const A = (name, sub, r, group, o = {}) => Object.assign({ name, sub, r, group, h: 3.4 }, o);
-const show = (n, where) => A('Showcase ' + n, '20 × 40 ft · ' + where, SHOW[n].slice(0, 4), E, { c: '#ffb38f', h: 4.2, y: 0.2, w: 7, at: showAt(n) });
+// showcases 1 to 7 are named by domain (your list of 19 Dec)
+export const DOMAIN = { 1: 'Social Domain', 2: 'Governance Domain', 3: 'Economics Domain', 4: 'Legal Domain', 5: 'Finance Domain', 6: 'Environment Domain', 7: 'AI Domain' };
+const show = (n, where) => A(DOMAIN[n], 'Showcase ' + n + ' · 20 × 40 ft · ' + where, SHOW[n].slice(0, 4), E, { c: '#ffb38f', h: 4.2, y: 0.2, w: 7, at: showAt(n) });
 function showAt(n) { const [x0, z0, x1, z1, side] = SHOW[n]; return side === 'n' ? [(x0 + x1) / 2, z1 - 1.7] : side === 's' ? [(x0 + x1) / 2, z0 + 1.7] : [x1 - 1.7, (z0 + z1) / 2]; }
 export const AREAS = [
   A('Registration', '23 × 57′7″ · six counters with queue lanes · counter 6 is the VIP desk, in a barricaded lane beside the VIP gate', [4.6, 4.7, 11.7, 22.3], R, { c: '#bfe3f5', at: [10.1, 8.4], w: 6.5, rot: 1 }),
@@ -120,6 +122,7 @@ export const AREAS = [
   A('10 ft corridor', 'Past the Media Lounge and the Podcast Rooms', [60.2, 10.27, 81.84, 13.32], C, { c: '#f4e36c', at: [71.5, 11.8], w: 8, sub0: 1 }),
   A('11 ft corridor', 'Between the Session Hall block and the Khands', [81.84, 13.32, 131.3, 16.8], C, { c: '#f4e36c', at: [100, 15.1], w: 8, sub0: 1 }),
   A('10 ft exit corridor', 'From the steps out of the Mountain Area back to the Main Entry · about 355 ft · your note: 350 to 370 ft of wall for content', [0.6, 47.51, 111.8, 51.8], C, { c: '#f4e36c', at: [60, 50], w: 10, sub0: 1 }),
+  A('Back gate · to food', 'Washroom end of the 11 ft corridor · everyone except panelists and VIPs goes out here to Terapanthi Bhavan for meals and comes back the same way; panelists and VIPs eat in the VIP Lounge and Dining · also the emergency exit', [146.9, 12.6, 151.4, 17.9], C, { noLabel: 1, h: 2 }),
   A('Shoe rack (12 × 3 ft)', 'Outside Podcast Room 2, along its front wall and against the Session Hall wall (your note) · size assumed', [78.18, 7.56, 81.84, 8.47], C, { noLabel: 1, h: 2 }),
   A('Shoe rack (12 × 36 ft)', 'At the way into the hall from the corridors', [68.1, 16.3, 78.9, 18.1], C, { noLabel: 1, h: 2 }),
   A('Shoe rack (10 × 23 ft)', 'On the exit corridor side of the hall', [73.3, 46.2, 80.3, 47.5], C, { noLabel: 1, h: 2 }),
@@ -184,7 +187,7 @@ function buildShowcase(venue, ctx, n) {
   else if (side === 's') { back = [x0 + C, z1, x1 - C, z1]; wings = [[x0 + C, z1, x0, z1 - D], [x1 - C, z1, x1, z1 - D]]; cx = (x0 + x1) / 2; cz = z1 - 0.06; rot = Math.PI; }
   else { back = [x0, z0 + C, x0, z1 - C]; wings = [[x0, z0 + C, x0 + D, z0], [x0, z1 - C, x0 + D, z1]]; cx = x0 + 0.06; cz = (z0 + z1) / 2; rot = Math.PI / 2; }
   segWall(venue, ctx, ...back, H_SHOW, blue, 0.1, 0.15); wings.forEach((w) => segWall(venue, ctx, ...w, H_SHOW, wing, 0.08, 0.15));
-  face = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 2.5), new THREE.MeshBasicMaterial({ map: signTexture('Showcase ' + n, { w: 740, h: 250, bg: '#27306b', font: DISPLAY, weight: 400, sub: '20′ × 40′' }) }));
+  face = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 2.5), new THREE.MeshBasicMaterial({ map: signTexture(DOMAIN[n], { w: 740, h: 250, bg: '#27306b', font: DISPLAY, weight: 400, sub: 'Showcase ' + n + ' · 20′ × 40′' }) }));
   face.position.set(cx, 2.1, cz); face.rotation.y = rot; venue.add(face);
 }
 
@@ -288,11 +291,11 @@ function buildVenue(ctx) {
   wallBox(venue, ctx, 0, 0, LEN, IN.z0, 0, H_OUT, outer); wallBox(venue, ctx, 0, IN.z1, LEN, WID, 0, H_OUT, outer); wallBox(venue, ctx, IN.x1, 0, LEN, WID, 0, H_OUT, outer);
   wallBox(venue, ctx, 0, 0, IN.x0, GATE[0], 0, H_OUT, outer); wallBox(venue, ctx, 0, GATE[1], IN.x0, WID, 0, H_OUT, outer);
   const exitMat = mat('#2f9e57'), exitSign = new THREE.MeshBasicMaterial({ map: signTexture('EXIT', { w: 256, h: 96, bg: '#2f9e57', accent: '' }) });
-  // emergency exit out of the VK Exhibition, between Showcases 4 and 5, leading to the exit corridor and the gate at x 41.5 to 43.2
+  // emergency exit out of the VK Exhibition, between Showcases 4 and 5 (Legal and Finance Domains), leading to the exit corridor and the gate at x 41.5 to 43.2
   { const s = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.36, 0.08), [exitMat, exitMat, exitMat, exitMat, exitSign, exitSign]); s.position.set(33.8, 2.45, 46.29); venue.add(s);
     venue.add(flat(rectPts([32.9, 44.9, 34.7, 48.3]), 0.016, mat('#2f9e57', { transparent: true, opacity: 0.4 })));
     flatLabel(ctx.groups.labels, 'Emergency exit', 'VK Exhibition', 33.8, 43.9, 2.6, 0.7, false, { y: 0.05, color: '#14653a' });
-    flatLabel(ctx.groups.labels, 'Emergency exit', 'end of the corridor', 148.9, 15.2, 2.6, 0.7, false, { y: 0.05, color: '#14653a' }); }
+    flatLabel(ctx.groups.labels, 'Back gate · to food', 'Terapanthi Bhavan · also emergency exit', 148.9, 15.2, 2.6, 0.7, false, { y: 0.05, color: '#0b7285' }); }
   PLAN.green.forEach(([x0, z0, x1, z1]) => {
     const alongX = (x1 - x0) > (z1 - z0), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
     const px = alongX ? cx : (cx < LEN / 2 ? IN.x0 + 0.03 : IN.x1 - 0.03), pz = alongX ? (cz < WID / 2 ? IN.z0 + 0.03 : IN.z1 - 0.03) : cz;
@@ -578,7 +581,7 @@ export const BRAND = [
   },
   {
     id: 'W6', name: 'VK banner · selfie booth', a: [4.52, 29.2], b: [4.52, 40.6], n: [-1, 0], hFt: 12, lenFt: 37.5, back: 0.3,
-    where: 'Back of Showcase 6, the wall every visitor faces on walking in through the Main Entry.',
+    where: 'Back of Showcase 6 (Environment Domain), the wall every visitor faces on walking in through the Main Entry.',
     rows: [
       ['Content (from your print)', 'The VK banner can be converted into a selfie booth.'],
       ['Shown as', 'One VK 5.0 banner, 30 × 9 ft, with a selfie spot marked on the floor.'],
@@ -755,15 +758,15 @@ const TOUR = [
   { p: [25.6, 16.25] }, { p: [26.45, 20.6] }, { p: [26.45, 22.9] }, { p: [27.1, 24.6] },
   { p: [27.4, 26.6], stop: S('VK Exhibition', 'Seven showcases round the Central Vistara · the flow on the print runs clockwise', [40, 34]) },
   { p: [40.6, 27.6] },
-  { p: [47.6, 33.4], stop: S('Showcase 1', '20 × 40 ft · north row, middle', [47.6, 26]) },
-  { p: [62.8, 33.4], stop: S('Showcase 2', '20 × 40 ft · north row, east end', [62.8, 26]) },
+  { p: [47.6, 33.4], stop: S(DOMAIN[1], 'Showcase 1 · 20 × 40 ft · north row, middle', [47.6, 26]) },
+  { p: [62.8, 33.4], stop: S(DOMAIN[2], 'Showcase 2 · 20 × 40 ft · north row, east end', [62.8, 26]) },
   { p: [66.4, 35] },
-  { p: [62.8, 36.5], stop: S('Showcase 3', '20 × 40 ft · south row, east end', [62.8, 44]) },
-  { p: [47.6, 36.5], stop: S('Showcase 4', '20 × 40 ft · south row, middle', [47.6, 44]) },
+  { p: [62.8, 36.5], stop: S(DOMAIN[3], 'Showcase 3 · 20 × 40 ft · south row, east end', [62.8, 44]) },
+  { p: [47.6, 36.5], stop: S(DOMAIN[4], 'Showcase 4 · 20 × 40 ft · south row, middle', [47.6, 44]) },
   { p: [40.4, 42.6] }, { p: [27.6, 42.6] },
-  { p: [20, 36.5], stop: S('Showcase 5', '20 × 40 ft · south row, west end', [20, 44]) },
-  { p: [13.4, 34.9], stop: S('Showcase 6', '20 × 40 ft · west end', [7, 34.9]) },
-  { p: [20, 33.4], stop: S('Showcase 7', '20 × 40 ft · north row, west end', [20, 26]) },
+  { p: [20, 36.5], stop: S(DOMAIN[5], 'Showcase 5 · 20 × 40 ft · south row, west end', [20, 44]) },
+  { p: [13.4, 34.9], stop: S(DOMAIN[6], 'Showcase 6 · 20 × 40 ft · west end', [7, 34.9]) },
+  { p: [20, 33.4], stop: S(DOMAIN[7], 'Showcase 7 · 20 × 40 ft · north row, west end', [20, 26]) },
   { p: [27.4, 34.9], stop: S('Central Vistara', 'Eight-sided, about 31 × 31 ft · walk round it clockwise', [33.74, 34.92]) },
   ...RING.slice(1).map((p) => ({ p })),
   { p: [32.55, 24.0] },
@@ -783,7 +786,7 @@ const TOUR = [
   { p: [121.5, 10.4], stop: S('VIP Lounge and Dining · W8, W9', '10 round tables, 5 counter tables, 2 sofas in the far corner facing the guest door, TV unit, hand wash basin · GG, Sahebji and Jyot on the first wall', [121, 1.7]) },
   { p: [118.9, 11.1] }, { p: [116.3, 11.6] }, { p: [116.3, 14.9] },
   { p: [132.8, 15.2], stop: S('Washroom and Maintenance Room', 'Washroom 39′6″ × 66′ · Maintenance Room 16′4″ × 48′ · Store Room beside the VIP Lounge', [141, 9]) },
-  { p: [140, 15.2] }, { p: [147.95, 15.2], stop: S('Emergency exit · end of the corridor', 'The gate already built at the end of the corridor, marked as an emergency exit', [151.3, 15.2]) },
+  { p: [140, 15.2] }, { p: [147.95, 15.2], stop: S('Back gate · end of the corridor', 'Everyone except panelists and VIPs goes out here to Terapanthi Bhavan for meals, and comes back the same way · panelists and VIPs eat in the VIP Lounge · also the emergency exit', [151.3, 15.2]) },
   { p: [147.95, 23.2] }, { p: [150.4, 24.2] }, { p: [150.4, 26.2] },
   { p: [149.8, 28.0], stop: S('Multipurpose Room', '25 × 80 ft · entry and exit from the end of the corridor, beside the shoe rack · closed to the Mountain Area', [147.6, 42]) },
   { p: [150.4, 26.2] }, { p: [150.4, 24.2] }, { p: [147.95, 23.2] }, { p: [147.95, 15.2] }, { p: [140, 15.2] },
@@ -833,6 +836,9 @@ function buildDecor(ctx) {
   PLAN.arrows.forEach(([x, z, ux, uz]) => arrow(x, z, ux, uz, printed, 0.8));
   FLOW.forEach((f) => flowArrows(f).forEach(([x, z, ux, uz]) => arrow(x, z, ux, uz, added)));
   const green = new THREE.MeshBasicMaterial({ color: 0x2f9e57 });
+  { const teal = mat('#0b7285'); flowArrows({ p: [[118.5, 15.7], [150.4, 15.7]], step: 3.2 }).forEach(([x, z, ux, uz]) => arrow(x, z, ux, uz, teal, 0.7));      // to food: out by the back gate
+    flowArrows({ p: [[150.4, 14.5], [118.5, 14.5]], step: 3.2 }).forEach(([x, z, ux, uz]) => arrow(x, z, ux, uz, teal, 0.7));
+    flatLabel(g, 'To food · Terapanthi Bhavan', 'out and back in by the back gate', 140.5, 16.75, 4.4, 0.55, false, { y: 0.04, color: '#0b7285' }); }
   flowArrows({ p: [[33.8, 44.2], [33.8, 49.6], [41.2, 49.6], [42.3, 50.4]], step: 2.6 }).forEach(([x, z, ux, uz]) => arrow(x, z, ux, uz, green, 0.7));      // emergency way out of the VK Exhibition
 
   // entry arch across the 50 ft Main Entry
@@ -941,6 +947,7 @@ function buildRoof(ctx) {
 }
 
 export default {
+  PLAN, DOMAIN,
   id: 'dome', packed: () => BRAND.map((w) => [w.id, w.panels.length, w.panels.missing || 0]), X: same, Z: same, TAGS, BRAND, AREAS,
   start: { x: LANE_IN[8][0], z: LANE_IN[8][1], yaw: Math.atan2(LANE_IN[6][0] - LANE_IN[8][0], -(LANE_IN[6][1] - LANE_IN[8][1])) },
   hallBox: [-24, -1, 153.5, 62], shadowHalf: 120,
