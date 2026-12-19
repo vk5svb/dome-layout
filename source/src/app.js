@@ -1,5 +1,5 @@
 // VK 5.0 venue viewer: 3D model, walk-through and guided tour (eye level or top view).
-import { THREE, canvasTexture, FONT } from './util.js';
+import { THREE, canvasTexture, FONT, flatLabel } from './util.js';
 import { BRANDING, TBD } from './branding.js';
 import { createSim } from './sim.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -288,6 +288,14 @@ export function start(model) {
   const FTM = 0.3048;
   const items = [];
   model.AREAS.forEach((a) => items.push({ type: 'area', group: a.group, name: a.name, sub: a.sub, chip: 'Area', rect: [X(a.r[0]), Z(a.r[1]), X(a.r[2]), Z(a.r[3])], h: a.h, pad: 0.3 }));
+  // measurements of every room, shown in the locked top views only
+  const dims = new THREE.Group(); dims.visible = false; scene.add(dims);
+  items.filter((it) => it.type === 'area').forEach((it) => {
+    const [a, b, c, d] = it.rect, snap = (m) => { const f = m / 0.3048, r = Math.round(f); return [20, 40].find((q) => Math.abs(f - q) <= 1.3) || r; };
+    const w = c - a, h = d - b; if (Math.min(w, h) < 1.8 || w > 60) return;
+    const wf = snap(w), hf = snap(h);
+    flatLabel(dims, wf + ' × ' + hf + ' ft', '', (a + c) / 2, (b + d) / 2, Math.min(w * 0.9, 4.2), Math.min(h * 0.5, 1.3), false, { y: 0.45, color: '#7a1f3d', halo: 'rgba(255,255,255,0.92)' });
+  });
   BRAND.forEach((w) => {
     const faces = [{ key: w.id, a: w.a, n: w.n, panels: w.panels, label: w.name }];
     if (w.outside) faces.push({ key: w.id + '-out', a: w.outside.a, n: w.outside.n, panels: w.outside.panels, label: w.name + ' (outside face)' });
@@ -409,12 +417,13 @@ export function start(model) {
   function setFixed(kind) {
     fixedView = kind;
     controls.enableRotate = !kind;
+    controls.mouseButtons.LEFT = kind ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; controls.touches.ONE = kind ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; canvas.style.cursor = kind ? 'grab' : '';
     ['view-top-only', 'view-slant'].forEach((id) => $(id).setAttribute('aria-pressed', String((id === 'view-top-only' && kind === 'top') || (id === 'view-slant' && kind === 'slant'))));
     syncTags(); dirty = true;
   }
   function syncTags() {
     const far = (mode === 'model' || view === 'top') && !isolated();
-    ctx.groups.labels.visible = $('layer-names').checked && !fixedView;
+    ctx.groups.labels.visible = $('layer-names').checked && !fixedView; dims.visible = !!fixedView;
     ctx.groups.tags.visible = $('layer-names').checked && far && !fixedView;
     ctx.groups.badges.visible = $('layer-brand').checked && far && !fixedView;
     ctx.groups.roof.visible = roofOn && !isolated();
