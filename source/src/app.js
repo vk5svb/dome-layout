@@ -378,7 +378,7 @@ export function start(model) {
   // ---- modes
   function setMode(next) {
     if (next !== 'model' && sel >= 0) { sel = -1; applySelection(); }
-    mode = next;
+    mode = next; if (next !== 'model' && fixedView) setFixed(null);
     document.querySelectorAll('button[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     document.body.dataset.mode = mode;
     controls.enabled = mode === 'model';
@@ -403,17 +403,29 @@ export function start(model) {
     document.querySelectorAll('button[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
     document.body.dataset.view = view; look.yaw = 0; look.pitch = 0; syncTags(); dirty = true;
   }
+  // locked views: straight from above, or from above at one fixed slant; turning is off, panning and zoom stay, and no room names so the sizes read clearly
+  let fixedView = null;
+  const slantPose = () => fit(centre, new THREE.Vector3(0, 1, 0.42), hallBox);
+  function setFixed(kind) {
+    fixedView = kind;
+    controls.enableRotate = !kind;
+    ['view-top-only', 'view-slant'].forEach((id) => $(id).setAttribute('aria-pressed', String((id === 'view-top-only' && kind === 'top') || (id === 'view-slant' && kind === 'slant'))));
+    syncTags(); dirty = true;
+  }
   function syncTags() {
     const far = (mode === 'model' || view === 'top') && !isolated();
-    ctx.groups.tags.visible = $('layer-names').checked && far;
-    ctx.groups.badges.visible = $('layer-brand').checked && far;
+    ctx.groups.labels.visible = $('layer-names').checked && !fixedView;
+    ctx.groups.tags.visible = $('layer-names').checked && far && !fixedView;
+    ctx.groups.badges.visible = $('layer-brand').checked && far && !fixedView;
     ctx.groups.roof.visible = roofOn && !isolated();
     const rb = $('roof-toggle'); if (rb) { rb.setAttribute('aria-pressed', String(roofOn)); rb.textContent = roofOn ? 'Roof: on' : 'Roof: off'; }
   }
   document.querySelectorAll('button[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   document.querySelectorAll('button[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
-  $('view-overview').addEventListener('click', () => goTo(overviewPose()));
-  $('view-plan').addEventListener('click', () => goTo(planPose()));
+  $('view-overview').addEventListener('click', () => { setFixed(null); goTo(overviewPose()); });
+  $('view-plan').addEventListener('click', () => { setFixed(null); goTo(planPose()); });
+  $('view-top-only').addEventListener('click', () => { setFixed('top'); goTo(planPose()); });
+  $('view-slant').addEventListener('click', () => { setFixed('slant'); goTo(slantPose()); });
   $('zoom-in').addEventListener('click', () => { topH = Math.max(10, topH * 0.8); dirty = true; });
   $('zoom-out').addEventListener('click', () => { topH = Math.min(170, topH * 1.25); dirty = true; });
 
