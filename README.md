@@ -1,12 +1,12 @@
 # VK 5.0 – Freedom Park Dome, 3D venue viewer
 
-Interactive 3D model of the dome layout, built from the CAD drawing "FREEDOM PARK DOME FP" (PDF dated 10 Dec 2026),
+Interactive 3D model of the dome layout, built from the CAD drawing "FREEDOM PARK DOME_FP_211226" (Final Plan, 21 Dec 2026),
 with the content plan from the hand-marked prints.
 
 `index.html` is the whole site:
-- Explore (3D or Plan), Walk (eye level or top view, with a mini-map) and Tour (39 stops, speed 0.5x to 2x)
+- Explore (3D or Plan), Walk (eye level or top view, with a mini-map) and Tour (41 stops, speed 0.5x to 2x)
 - Click any area, wall or standee to see it on its own
-- List: every place, the content plan (W1 to W13, S1 to S3), branding and notes
+- List: every place, the content plan (W1 to W13, B1 and B2, S1 to S3), branding and notes
 - Branding tab: brand kit and placements, edit `source/src/branding.js`
 - Show: tick boxes for names, content panels, flow arrows and decor, seating
 
@@ -26,6 +26,9 @@ npm install
 npm run build      # writes source/out/site/index.html and source/out/standalone.html
 ```
 - Names, door signs, tour stops, content walls, flow arrows: `source/src/models/dome.js`
-- Geometry read from the drawing: `source/src/plan.json`. To rebuild it from a new PDF of the same drawing:
-  `python3 source/tools/extract.py layout.pdf raw.json` then `python3 source/tools/plan.py raw.json source/src/plan.json`
-  (needs pymupdf, numpy, scipy, pillow; room names and content positions in `dome.js` are set by hand).
+- Geometry of the 21 Dec drawing: `source/src/plan.json`, made by `source/tools/plan_211226.py`.
+  The 21 Dec drawing is black and white, so its walls are listed by hand in that script (with the exact line positions of the PDF);
+  only the chairs are read automatically. To remake it: `python3 source/tools/extract.py layout.pdf raw.json`, then
+  `python3 source/tools/plan_211226.py raw.json old_plan.json source/src/plan.json`, where `old_plan.json` is the plan.json of the
+  previous version (`git show df7a446:source/src/plan.json`), which gives the columns, outer-wall exits and entry approach.
+  (`tools/plan.py` and `tools/remap.py` are the tools of the earlier, coloured drawings. Needs pymupdf; room names and content positions in `dome.js` are set by hand.)

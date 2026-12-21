@@ -43,7 +43,8 @@ for d in D:
         fills[fc].append(P)
 print({k:len(v) for k,v in segs.items()}); print({k:len(v) for k,v in fills.items()})
 # outer boundary = red strokes
-R=segs[(1.0,0.0,0.0)]
-xs=[v for s in R for v in (s[0],s[2])]; ys=[v for s in R for v in (s[1],s[3])]
-print('red bbox', min(xs),min(ys),max(xs),max(ys))
+R=segs.get((1.0,0.0,0.0),[])
+if R:                                                    # the 21 Dec drawing has no red layer
+    xs=[v for s in R for v in (s[0],s[2])]; ys=[v for s in R for v in (s[1],s[3])]
+    print('red bbox', min(xs),min(ys),max(xs),max(ys))
 json.dump({'segs':{str(k):v for k,v in segs.items()}, 'fills':{str(k):v for k,v in fills.items()}}, open(sys.argv[2],'w'))
