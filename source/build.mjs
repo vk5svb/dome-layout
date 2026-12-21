@@ -14,16 +14,27 @@ const ACC = `    <h2>Also shown</h2>
     <ul>
       <li>Entry arch across the 50 ft Main Entry, and the four metal detectors drawn on the way in</li>
       <li>Partition down the middle of the entry approach, branded on both faces (W13)</li>
-      <li>No backdrop behind the hall stage: the Mountain Area is the backdrop</li>
+      <li>Mountain backdrop behind the hall stage, printed flex, 22 ft high</li>
       <li>Jail barricades at the VIP desk and between the way in and the way out at the Main Entry; emergency exits marked in green</li>
-      <li>12 ft LED wall in the Introduction, 16 ft LED screen behind the drama stage, LED TVs as printed on the layout</li>
+      <li>12 ft LED wall in the Introduction, 16 × 10 ft LED wall behind the drama stage, LED TVs as printed on the layout</li>
       <li>Mountain set piece in the Mountain Area: a placeholder, the layout only draws the area</li>
       <li>The 21 Dec layout has no flow arrows, only the turning arrows at the registration counters (pink). The blue arrows fill in the visitor route.</li>
     </ul>
     <h2>For every design</h2>
     <ul><li>Your note: make the designs and text in Hindi, English and Kannada.</li></ul>
 `;
-const NOTES = `    <h2>New layout: “FREEDOM PARK DOME_FP_211226”, Final Plan of 21 Dec 2026</h2>
+const NOTES = `    <h2>Heights and finishes: drawing of 21 Dec 2026, 6:30 pm</h2>
+    <ul>
+      <li>Same layout as the Final Plan below; the notes typed on this drawing are applied.</li>
+      <li>VK Exhibition 20 ft high (showcases, the Legal Domain room and the exhibition’s drape walls).</li>
+      <li>Dhruv Khel 16 ft. Nyay Setu 14 ft.</li>
+      <li>Plywood walls and ceiling at 14 ft: Introduction, Store Room, Round Table Conf., Sahebji Khand.</li>
+      <li>Full plywood at 12 ft: Podcast Rooms 1 and 2, VIP Lounge and Dining, GG Khand, Sadhu ji Khand, Sadhvi ji Khand, Multipurpose Room.</li>
+      <li>Mountain Area: 22 ft high with a flex ceiling; the mountain backdrop is flex, shown behind the hall stage and on the Mountain Area walls.</li>
+      <li>Drama stage LED wall 16 × 10 ft.</li>
+      <li>Ceilings show with the Roof button. A wall between two rooms takes the higher of the two. Rooms without a note keep the earlier heights (walls 10 ft, partitions 8 ft).</li>
+    </ul>
+    <h2>New layout: “FREEDOM PARK DOME_FP_211226”, Final Plan of 21 Dec 2026</h2>
     <ul>
       <li>The whole venue is rebuilt on the 21 Dec drawing. The building, its columns, the Main Entry and the approach are the same; the rooms are laid out as on the new drawing.</li>
       <li>North row, from the Main Entry end: Registration, Office and First Aid, Inventory Room, Media Room, Nyay Setu, Media Lounge, Store Room, Round Table Conf. (38 × 90 ft, 160 chairs, a U-shaped table for 10 between a Sadhu ji riser and a Sadhvi ji riser), Sahebji Khand, Podcast Rooms 1 and 2, VIP Lounge and Dining (38 × 50 ft), Washroom.</li>
@@ -63,7 +74,7 @@ const NOTES = `    <h2>New layout: “FREEDOM PARK DOME_FP_211226”, Final Plan
     </ul>
     <h2>Assumed, please confirm</h2>
     <ul>
-      <li>Heights are not on the drawing. Shown: outer wall 12 ft, double-line walls 10 ft, single-line partitions 8 ft, showcases and the exhibition edge 12 ft, hall stage 4 ft, drama and Introduction stages 2′6″, risers 1′6″.</li>
+      <li>Heights not noted on the drawing: outer wall 12 ft, other double-line walls 10 ft, other single-line partitions 8 ft, hall stage 4 ft, drama and Introduction stages 2′6″, risers 1′6″.</li>
       <li>The Tunnel opens from the GG Khand through the “Way to Tunnel” gate and into the Mountain Area; the Mountain Area opens on to the 15 ft exit corridor at its EXIT.</li>
       <li>The entry steps are drawn flat; the floor level difference is not on the drawing.</li>
       <li>Where your note points at a room and not a wall (Round Table Conf., VIP Lounge “1st wall”, selfie booth), I picked a wall. Each such item says so.</li>
@@ -79,7 +90,7 @@ const NOTES = `    <h2>New layout: “FREEDOM PARK DOME_FP_211226”, Final Plan
       <li>The model was first built on the drawing of 10 Dec 2026 and brought up to “FREEDOM PARK DOME_FP_081226 Model (1)” of 18 Dec. The previous version is in the repository history.</li>
     </ul>
 `;
-const M = { entry: 'src/main.js', page: 'VK 5.0 Freedom Park Dome 3D', title: 'VK 5.0', sub: 'Freedom Park dome · layout of 21 Dec 2026', data: '' };
+const M = { entry: 'src/main.js', page: 'VK 5.0 Freedom Park Dome 3D', title: 'VK 5.0', sub: 'Freedom Park dome · layout of 21 Dec 2026, 6:30 pm', data: '' };
 const page = (js, threeTag) => tpl.replace('{{PAGE_TITLE}}', M.page).replace('{{TITLE}}', M.title).replace(/\{\{SUBTITLE\}\}/g, M.sub).replace('{{BACK}}', '')
   .replace('{{ACCESSORIES}}', () => ACC).replace('{{NOTES}}', () => NOTES).replace('{{THREE}}', () => threeTag).replace('{{DATA}}', () => M.data).replace('/*__APP__*/', () => js);
 fs.mkdirSync('out/site', { recursive: true });

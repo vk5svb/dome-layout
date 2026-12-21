@@ -11,7 +11,7 @@ const FT = 0.3048, same = (v) => v;
 const LEN = 152.03, WID = 52.4;                 // outer size of the dome as drawn: about 499 ft × 172 ft
 const IN = { x0: 0.55, z0: 0.55, x1: 151.45, z1: 51.86 };   // inner faces of the outer wall
 const GATE = [23.24, 38.62];                    // the Main Entry opening in the west wall (z range), 50 ft
-const H_OUT = 12 * FT, H_WALL = 10 * FT, H_THIN = 8 * FT, H_SHOW = 12 * FT;
+const H_OUT = 12 * FT, H_WALL = 10 * FT, H_THIN = 8 * FT, H_SHOW = 20 * FT;      // exhibition: 20 ft high (note on the drawing of 21 Dec, 6:30 pm)
 const INK = '#1d1b4b', SAFFRON = '#e8891a', GOLD = '#f0c15a';
 const SHOW = PLAN.showcases;
 const DRAMASTAGE = [97.01, 25.94, 103.46, 28.56];  // "STAGE 20' × 10'" against the tunnel wall, facing the hall
@@ -55,7 +55,7 @@ export const AREAS = [
   A('Sadhu ji wada', '10 × 23 ft · door from the corridor assumed', [123.86, 17.28, 131.35, 20.33], R, { c: '#c5c7fb' }),
   A('Main Sabha Khand', 'Hall Area · printed 86′6″ × 131′7″ · the 21 Dec drawing shows no chairs: about 730 chairs are laid out here in three blocks facing the stage (an assumption) · Shoe Stall 30 × 8 ft by the plantation partition · foyer through the Tatva Samvad Gate', [71.87, 18.45, 114.13, 46.34], R, { c: '#d6d3cb', pen: true, at: [86.0, 27.7], w: 12, h: 4 }),
   A('Drama stage', '“STAGE 20′ × 10′” on the tunnel wall, 2′6″ high · the evening Pathshala drama competition (your schedule) · 16 ft LED screen behind it', DRAMASTAGE, R, { c: '#f2c9a0', h: 3.4, y: 0.8, noLabel: 1 }),
-  A('Stage', '50 × 20 ft · the Mountain Area is behind it', HALLSTAGE, R, { c: '#f2c9a0', h: 5.4, y: 1.27 }),
+  A('Stage', '50 × 20 ft · behind it, the mountain backdrop in flex, 22 ft high (your note)', HALLSTAGE, R, { c: '#f2c9a0', h: 5.4, y: 1.27 }),
   A('Tunnel', '65 × 10 ft · from the Way to Tunnel gate into the Mountain Area', [92.81, 22.84, 114.13, 25.51], R, { c: '#d9d4cc', at: [104.0, 24.18], w: 7.5, y: H_WALL + 0.12 }),
   A('Mountain Area', '95 × 97′6″ · in from the Tunnel, out by the EXIT into the 15 ft corridor', [114.13, 22.87, 143.07, 50.73], R, { c: '#e7efe4', at: [128.5, 47.6], w: 12 }),
   A('Multipurpose Room', '80 × 25 ft · 6′ × 4″ riser for the podium · reached from the lobby at the end of the corridor (doors assumed; none drawn)', [144.29, 24.93, 150.7, 49.27], R, { c: '#ffe6bd', pen: true }),
@@ -103,6 +103,41 @@ const COUNTERS = [                                                  // x0,z0,x1,
   [130.73, 1.55, 131.3, 7.96, 0.9, '#b98a55', 'Serving counter'],
 ];
 const GREYBLOCKS = [[44.17, 17.82, 59.47, 22.85], [124.26, 20.33, 131.35, 21.4]];
+
+// Heights and finishes typed on the drawing of 21 Dec 2026, 6:30 pm ("Dwg_21.12.26_18.30pm"): room, wall height (ft), walls, ceiling
+export const FINISH = [
+  ['Introduction', 14, 'ply', 'ply', '14 ft high, plywood walls and ceiling'],
+  ['Dhruv Khel', 16, '', '', '16 ft high'],
+  ['Nyay Setu', 14, '', '', '14 ft high'],
+  ['Store Room', 14, 'ply', 'ply', 'Plywood, 14 ft high ceiling'],
+  ['Round Table Conf.', 14, 'ply', 'ply', '14 ft high, plywood walls and ceiling'],
+  ['Sahebji Khand', 14, 'ply', 'ply', '14 ft high, plywood walls and ceiling'],
+  ['Podcast Room 1', 12, 'ply', 'ply', '12 ft high, full plywood'], ['Podcast Room 2', 12, 'ply', 'ply', '12 ft high, full plywood'],
+  ['VIP Lounge and Dining', 12, 'ply', 'ply', '12 ft high, full plywood'],
+  ['GG Khand', 12, 'ply', 'ply', '12 ft high, full plywood'],
+  ['Sadhu ji Khand', 12, 'ply', 'ply', '12 ft high, full plywood'], ['Sadhvi ji Khand', 12, 'ply', 'ply', '12 ft high, full plywood'],
+  ['Multipurpose Room', 12, 'ply', 'ply', '12 ft high, full plywood'],
+  ['Mountain Area', 22, 'flex', 'flex', '22 ft high ceiling in flex · the mountain backdrop in flex'],
+];
+FINISH.forEach(([n, , , , note]) => { const a = AREAS.find((q) => q.name === n); if (a) a.sub += ' · ' + note + ' (drawing of 21 Dec, 6:30 pm)'; });
+{ const ex = AREAS.find((q) => q.name === 'VK Exhibition'); ex.sub += ' · 20 ft high (drawing of 21 Dec, 6:30 pm)'; }
+const MOUNTAIN_BACKDROP = [114.13, 30.77, 114.13, 46.34];   // behind the hall stage: the mountain backdrop, printed flex, 22 ft
+// a wall piece takes the height and finish of the highest noted room it borders
+function finishPieces(ax, k, s0, s1) {          // ax 'x': runs along x at z = k; 'z': runs along z at x = k
+  const rooms = FINISH.map(([n, h, w]) => ({ r: (AREAS.find((a) => a.name === n) || {}).r, h: h * FT, w })).filter((f) => f.r);
+  const cuts = new Set([s0, s1]);
+  rooms.forEach(({ r }) => { const [a, b] = ax === 'x' ? [r[0], r[2]] : [r[1], r[3]]; [a, b].forEach((v) => { if (v > s0 + 0.05 && v < s1 - 0.05) cuts.add(v); }); });
+  const pts = [...cuts].sort((p, q) => p - q), out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const u = pts[i], v = pts[i + 1], mid = (u + v) / 2; let h = 0, w = '';
+    rooms.forEach(({ r, h: rh, w: rw }) => {
+      const onEdge = ax === 'x' ? (Math.abs(k - r[1]) < 0.45 || Math.abs(k - r[3]) < 0.45) && mid > r[0] && mid < r[2] : (Math.abs(k - r[0]) < 0.45 || Math.abs(k - r[2]) < 0.45) && mid > r[1] && mid < r[3];
+      if (onEdge && rh >= h) { if (rh > h || rw === 'flex') w = rw || w; h = rh; }
+    });
+    out.push([u, v, h, w]);
+  }
+  return out;
+}
 
 function wallBox(parent, ctx, x0, z0, x1, z1, y0, h, material, collide = true) {
   const m = box(parent, (x0 + x1) / 2, (z0 + z1) / 2, y0, Math.max(x1 - x0, 0.08), h, Math.max(z1 - z0, 0.08), material);
@@ -212,6 +247,20 @@ function jail(venue, ctx, pts, col = '#7b8089') {
   }
 }
 
+function plyTexture() {
+  const t = canvasTexture(256, 256, (c, w, h) => { c.fillStyle = '#d9b27c'; c.fillRect(0, 0, w, h); const r = rng(7);
+    for (let i = 0; i < 60; i++) { c.strokeStyle = `rgba(150,100,50,${0.08 + r() * 0.12})`; c.lineWidth = 1 + r() * 2; const y = r() * h; c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(w * 0.3, y + (r() - 0.5) * 14, w * 0.7, y + (r() - 0.5) * 14, w, y); c.stroke(); }
+    c.strokeStyle = 'rgba(120,80,40,0.35)'; c.lineWidth = 3; c.strokeRect(0, 0, w, h); });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 1); return t;
+}
+function flexTexture() {
+  return canvasTexture(1024, 256, (c, w, h) => {
+    const sky = c.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#9cc7e8'); sky.addColorStop(1, '#e6f1f7'); c.fillStyle = sky; c.fillRect(0, 0, w, h);
+    const ridge = (col, base, amp, seed) => { const r = rng(seed); c.fillStyle = col; c.beginPath(); c.moveTo(0, h); let y = base; for (let x = 0; x <= w; x += 32) { y = Math.max(h * 0.18, Math.min(h * 0.9, base - amp * (0.5 - Math.abs(((x / w) * 3 + r() * 0.3) % 1 - 0.5)) * 2 + (r() - 0.5) * 18)); c.lineTo(x, y); } c.lineTo(w, h); c.closePath(); c.fill(); };
+    ridge('#8fa6b8', h * 0.55, h * 0.4, 3); ridge('#eef4f6', h * 0.62, h * 0.32, 5); ridge('#6f8f6a', h * 0.8, h * 0.22, 9);
+  });
+}
+
 function buildVenue(ctx) {
   const { scene } = ctx;
   ctx.size = { W: LEN, D: WID };
@@ -252,8 +301,23 @@ function buildVenue(ctx) {
   // walls: double lines on the print are 10 ft walls, single lines are 8 ft partitions; the exhibition's south and east walls and the showcases are 12 ft drapes
   const white = mat('#f6f4ef'), part = mat('#eceae4'), drape = mat('#27306b');
   const isExh = ([x0, z0, x1, z1]) => (z0 > 46.2 && z1 < 46.8 && x1 < 69) || (x0 > 68.9 && x1 < 69.6 && z0 > 23);
-  PLAN.walls.forEach((w) => { const [x0, z0, x1, z1] = w; wallBox(venue, ctx, x0, z0, x1, z1, 0, isExh(w) ? H_SHOW : H_WALL, isExh(w) ? drape : white); });
-  PLAN.thin.forEach(([a, b, c, d]) => segWall(venue, ctx, a, b, c, d, H_THIN, part));
+  const ply = new THREE.MeshStandardMaterial({ map: plyTexture(), roughness: 0.8 }), flexM = new THREE.MeshStandardMaterial({ map: flexTexture(), roughness: 0.9 });
+  const finishMat = (w, base) => (w === 'ply' ? ply : w === 'flex' ? flexM : base);
+  PLAN.walls.forEach((w) => {
+    const [x0, z0, x1, z1] = w;
+    if (isExh(w)) { wallBox(venue, ctx, x0, z0, x1, z1, 0, H_SHOW, drape); return; }
+    const alongX = x1 - x0 >= z1 - z0;
+    finishPieces(alongX ? 'x' : 'z', alongX ? (z0 + z1) / 2 : (x0 + x1) / 2, alongX ? x0 : z0, alongX ? x1 : z1).forEach(([u, v, h, f]) =>
+      (alongX ? wallBox(venue, ctx, u, z0, v, z1, 0, Math.max(H_WALL, h), finishMat(f, white)) : wallBox(venue, ctx, x0, u, x1, v, 0, Math.max(H_WALL, h), finishMat(f, white))));
+  });
+  PLAN.thin.forEach(([a, b, c, d]) => {
+    const alongX = Math.abs(d - b) < 1e-3, alongZ = Math.abs(c - a) < 1e-3;
+    if (!alongX && !alongZ) { segWall(venue, ctx, a, b, c, d, H_THIN, part); return; }
+    finishPieces(alongX ? 'x' : 'z', alongX ? b : a, alongX ? Math.min(a, c) : Math.min(b, d), alongX ? Math.max(a, c) : Math.max(b, d)).forEach(([u, v, h, f]) =>
+      (alongX ? segWall(venue, ctx, u, b, v, b, Math.max(H_THIN, h), finishMat(f, part)) : segWall(venue, ctx, a, u, a, v, Math.max(H_THIN, h), finishMat(f, part))));
+  });
+  // the mountain backdrop behind the hall stage, printed flex, 22 ft (your note)
+  { const [a, b, c, d] = MOUNTAIN_BACKDROP; segWall(venue, ctx, a, b, c, d, 22 * FT, flexM, 0.06); }
   const hatch = canvasTexture(128, 128, (c, w, h) => { c.fillStyle = '#9b9b9b'; c.fillRect(0, 0, w, h); c.strokeStyle = '#8a8a8a'; c.lineWidth = 10; for (let i = -2; i < 4; i++) { c.beginPath(); c.moveTo(i * 64 - 10, h + 10); c.lineTo(i * 64 + h + 10, -10); c.stroke(); } });
   const greyMat = new THREE.MeshStandardMaterial({ map: hatch, roughness: 0.95 });
   GREYBLOCKS.forEach(([x0, z0, x1, z1]) => { box(venue, (x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, H_WALL, z1 - z0, greyMat); rectCollide(ctx, x0, z0, x1, z1, H_WALL); });
@@ -843,9 +907,9 @@ function buildDecor(ctx) {
   led.position.set(LEDWALL[0] - 0.03, 0.5 + 3.5 * FT, 16.35); led.rotation.y = west; g.add(led);
   // 16 ft LED screen behind the drama stage, on the tunnel wall, facing the hall
   { const dz = DRAMASTAGE[1] + 0.12, dx = (DRAMASTAGE[0] + DRAMASTAGE[2]) / 2, dy = 2.5 * FT;
-    box(g, dx, dz, dy + 0.3, 16 * FT + 0.2, 2.9, 0.1, mat('#111'));
-    const dl = new THREE.Mesh(new THREE.PlaneGeometry(16 * FT, 9 * FT), new THREE.MeshBasicMaterial({ map: signTexture('Pathshala Drama', { w: 800, h: 450, bg: '#15143f', font: DISPLAY, weight: 400, sub: '16 ft LED screen' }) }));
-    dl.position.set(dx, dy + 0.38 + 4.5 * FT, dz + 0.07); g.add(dl); }
+    box(g, dx, dz, dy + 0.3, 16 * FT + 0.2, 10 * FT + 0.2, 0.1, mat('#111'));
+    const dl = new THREE.Mesh(new THREE.PlaneGeometry(16 * FT, 10 * FT), new THREE.MeshBasicMaterial({ map: signTexture('Pathshala Drama', { w: 800, h: 500, bg: '#15143f', font: DISPLAY, weight: 400, sub: 'LED wall 16 × 10 ft' }) }));
+    dl.position.set(dx, dy + 0.4 + 5 * FT, dz + 0.07); g.add(dl); }
 
   // planters at the gate and the stage
   const spots = [[-0.6, GATE[0] - 0.9], [-0.6, GATE[1] + 0.9], [107.4, 30.3], [107.4, 45.8]];
@@ -922,6 +986,13 @@ function buildRoof(ctx) {
     m.rotation.order = 'YXZ'; m.rotation.x = -Math.PI / 2 + s * ang;
     m.position.set((X0 + X1) / 2, (TOPEDGE + RIDGE) / 2 + 0.3, (ze + ZM) / 2);
     g.add(m);
+  });
+  // ceilings noted on the drawing (plywood, and flex over the Mountain Area): shown with the roof
+  const plyC = new THREE.MeshStandardMaterial({ map: plyTexture(), roughness: 0.85, side: THREE.DoubleSide }), flexC = new THREE.MeshStandardMaterial({ color: '#f3f1ea', roughness: 0.9, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
+  FINISH.forEach(([n, h, , ceil]) => {
+    const a = AREAS.find((q) => q.name === n); if (!a || !ceil) return;
+    const [x0, z0, x1, z1] = a.r, m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), ceil === 'flex' ? flexC : plyC);
+    m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, h * FT + 0.02, (z0 + z1) / 2); g.add(m);
   });
   g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });
 }
