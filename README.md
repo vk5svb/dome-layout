@@ -1,6 +1,6 @@
 # VK 5.0 – Freedom Park Dome, 3D venue viewer
 
-Interactive 3D model of the dome layout, built from the CAD drawing "FREEDOM PARK DOME_FP_211226" (Final Plan, 21 Dec 2026),
+Interactive 3D model of the dome layout, built from the CAD drawing "FREEDOM PARK DOME_FP_221226" (Final Plan, 22 Dec 2026),
 with the content plan from the hand-marked prints.
 
 `index.html` is the whole site:
@@ -26,9 +26,9 @@ npm install
 npm run build      # writes source/out/site/index.html and source/out/standalone.html
 ```
 - Names, door signs, tour stops, content walls, flow arrows: `source/src/models/dome.js`
-- Geometry of the 21 Dec drawing: `source/src/plan.json`, made by `source/tools/plan_211226.py`.
-  The 21 Dec drawing is black and white, so its walls are listed by hand in that script (with the exact line positions of the PDF);
+- Geometry of the 22 Dec drawing: `source/src/plan.json`, made by `source/tools/plan_221226.py`.
+  The 22 Dec drawing is black and white, so its walls are listed by hand in that script (with the exact line positions of the PDF);
   only the chairs are read automatically. To remake it: `python3 source/tools/extract.py layout.pdf raw.json`, then
-  `python3 source/tools/plan_211226.py raw.json old_plan.json source/src/plan.json`, where `old_plan.json` is the plan.json of the
-  previous version (`git show df7a446:source/src/plan.json`), which gives the columns, outer-wall exits and entry approach.
+  `python3 source/tools/plan_221226.py raw.json old_plan.json source/src/plan.json`, where `old_plan.json` is the plan.json of the
+  previous version (`git show a9befbd:source/src/plan.json`), which gives the columns, outer-wall exits and entry approach.
   (`tools/plan.py` and `tools/remap.py` are the tools of the earlier, coloured drawings. Needs pymupdf; room names and content positions in `dome.js` are set by hand.)

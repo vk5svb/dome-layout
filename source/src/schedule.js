@@ -104,7 +104,7 @@ export const ASSUMPTIONS = [
   'Busiest hour of a normal day: about 2,000 people inside the dome (your figure). Visitor numbers per day are set so each day peaks near that: the runs peak between about 1,620 and 1,990.',
   'Walk-in visitors per day (besides the session audiences): 2,800 on Wednesday (plus the inauguration crowd), 3,400 Thursday, 3,700 Friday, 4,100 Saturday, 3,600 Sunday. They arrive between 9 am and 8 pm, most around 11 am and 4 to 7 pm, fewer at lunch.',
   'A visitor follows the route of the tour: Registration (queue 3 to 12 minutes), Introduction (10 to 15), the seven domain showcases and the Central Vistara (about an hour), Dhruv Khel, Nyay Setu, Media Lounge, along the corridors, through the Tatva Samvad Gate to the GG Khand, a look into the Main Sabha Khand, the Way to Tunnel, the Tunnel and the Mountain Area, then out by the 15 ft exit corridor. About 2 to 2½ hours in all.',
-  'Day 1: the Vargoda (800, 7 to 8) gathers in the road in front of the Main Entry, then walks in with the others for the Inauguration in the Main Sabha Khand (8 to 9). I took about 1,300 for it (about 730 chairs shown, the rest standing; the 21 Dec drawing shows no chairs in the hall). About 70% go to Navkarsi at Terapanthi Bhavan afterwards, by the back gate, and come back the same way.',
+  'Day 1: the Vargoda (800, 7 to 8) gathers in the road in front of the Main Entry, then walks in with the others for the Inauguration in the Main Sabha Khand (8 to 9). I took about 1,300 for it (about 730 chairs shown, the rest standing; the 22 Dec drawing shows no chairs in the hall). About 70% go to Navkarsi at Terapanthi Bhavan afterwards, by the back gate, and come back the same way.',
   'Navkarsi on Days 2 to 5 (8:30 to 9:30) is before the dome opens: about 600 to 700 people go to Terapanthi Bhavan straight from the road and come in after.',
   'Sessions in the Round Table Conf. (RTC): about 200 people, panelists not counted. The room is drawn with 160 chairs and a U-shaped table for 10, so some stand or more chairs are needed.',
   'Drama competition (6:30 to 9:30 PM): 700 on Thursday and Friday, 800 on Saturday, mostly families coming straight to the Main Sabha Khand along the exit corridor and the plantation strip. Closing ceremony: about 1,200 (about 730 chairs shown, the rest standing). Hackathon and Dhruv Treasure Hunt: 300 participants each, in the Main Sabha Khand.',
@@ -123,5 +123,5 @@ export const QUESTIONS = [
   'Do people coming back from meals re-enter by the back gate, or go round to the Main Entry and Registration?',
   'Drama competition audiences: do they come in through Registration and the exhibition, or straight to the Main Sabha Khand?',
   'Do the Sadhu ji and Sadhvi ji stay in the dome overnight, or only during the day?',
-  'The 21 Dec drawing shows no chairs in the Main Sabha Khand. How many chairs, and in what layout?',
+  'The 22 Dec drawing shows no chairs in the Main Sabha Khand. How many chairs, and in what layout?',
 ];

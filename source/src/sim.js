@@ -43,10 +43,10 @@ function buildGraph(tour) {
   tour.pts.forEach((p) => { const k = node(p.x, p.z); tourNode.push(k); if (prev >= 0) link(prev, k); prev = k; });
   const first = tour.pts[0], last = tour.pts[tour.pts.length - 1];
   const K = {};
-  K.arrive = line([[-75, 30], [first.x, first.z]]);
+  K.arrive = line([[-75, 30], [-27, 53.6], [first.x, first.z]]);          // round the Enquiry, Lost and Found booth
   K.arrive = near(-75, 30, 0.5);
   K.gone = line([[last.x, last.z], [-75, 46]]);
-  K.crowd = line([[first.x, first.z], [-34, 36]]);
+  K.crowd = line([[first.x, first.z], [-27, 53.6], [-34, 36]]);
   K.procession = line([[-34, 36], [-115, 36]]);
   K.foodW = line([[-34, 36], [-80, 40]]);
   K.backGate = line([[148.3, 15.2], [151.2, 15.2]]);
@@ -96,11 +96,11 @@ function buildDay(d, G, model, tour) {
     rtc: { node: G.stopNode['Round Table Conf. · W7'], pt: (i) => (i < seatPool.rtc.length ? seatPool.rtc[i] : inRect([69.5, 2.0, 87.0, 12.8], 0.3)) },
     rtcTable: { node: K.rtcEast, pt: () => [U(88.9, 93.0), R() < 0.5 ? U(5.3, 5.6) : U(9.3, 9.6)] },
     multi: { node: G.stopNode['Multipurpose Room'], pt: () => inRect([MULTI[0] + 0.4, MULTI[1] + 3, MULTI[2], MULTI[3]], 0.8) },
-    sahebji: { node: K.sahebji, pt: () => inRect([SAH[0], 2.5, SAH[2], 12.5], 0.8) },
+    sahebji: { node: K.sahebji, pt: () => inRect([SAH[0] + 3.0, 4.4, SAH[2], 12.5], 0.8) },
     podcast: { node: K.pod1, pt: () => inRect([P1[0], P1[1], P1[2], P1[3]], 0.8) },
     podcast2: { node: K.pod2, pt: () => inRect([P2[0], P2[1], P2[2], P2[3]], 0.8) },
     msk: { node: G.stopNode['Main Sabha Khand'], pt: (i) => (i < seatPool.msk.length ? seatPool.msk[i] : standMSK()) },
-    mskStage: { node: G.stopNode['Main Sabha Khand'], pt: () => [U(108.6, 113.6), U(31.5, 45.6)] },
+    mskStage: { node: G.stopNode['Main Sabha Khand'], pt: () => [U(108.6, 113.6), U(29.2, 42.8)] },
     gg: { node: K.gg, pt: () => inRect(GG, 0.5) },
     vip: { node: G.stopNode['VIP Lounge and Dining · W8, W9'], pt: () => inRect([VIPR[0] + 0.6, VIPR[1], VIPR[2] - 3.6, VIPR[3]], 0.8) },
     outside: { node: K.crowd, pt: () => { const a = U(0, Math.PI * 2), r = 14 * Math.sqrt(R()); return [-36 + r * Math.cos(a) * 0.8, 36 + r * Math.sin(a)]; } },
@@ -144,7 +144,7 @@ function buildDay(d, G, model, tour) {
     ['GG Khand', 5, 9, 0.85, 'gg'], ['Main Sabha Khand', 4, 10, 0.8, 'msk'], ['Tunnel', 1, 2, 1], ['Mountain Area', 1, 2, 1, 'mountain'],
   ];
   const DOMAINS = Object.values(model.DOMAIN);
-  // Legal Domain: in at the east opening, through the rooms of the closed 43 x 21'6" ft showcase, out at the west opening
+  // Legal Domain: in at the east opening, through the rooms of the closed 43 x 20 ft showcase, out at the west opening
   const LG = model.LEGAL;
   function legalWalk(p) {
     const pts = LG.route;
@@ -413,7 +413,7 @@ export function createSim({ THREE, scene, model, tour, $, markDirty, showArea, s
   const kindOf = (e) => (e.zone === 'outside' ? 'outside' : e.meal ? 'meal' : e.zone.startsWith('podcast') ? 'podcast' : !e.pub ? 'closed' : e.zone === 'msk' ? 'msk' : e.track === 'TS' ? 'ts' : 'vk');
   const ZR = {
     rtc: [R_('Round Table Conf.')], multi: [R_('Multipurpose Room')], sahebji: [R_('Sahebji Khand')], podcast: [R_('Podcast Room 1')], podcast2: [R_('Podcast Room 2')],
-    msk: [[71.87, 18.45, 108.03, 46.34], [108.03, 30.77, 114.13, 46.34]], gg: [R_('GG Khand')], exhibition: [R_('VK Exhibition')], vip: [R_('VIP Lounge and Dining')],
+    msk: [[71.87, 18.45, 108.03, 46.34], [108.03, 28.32, 114.13, 43.57]], gg: [R_('GG Khand')], exhibition: [R_('VK Exhibition')], vip: [R_('VIP Lounge and Dining')],
     food: [[118.5, 13.4, 151.4, 16.5], [146.0, 12.6, 151.45, 17.89]], outside: 'circle',
   };
   const ZAT = { rtc: [80, 7.4], multi: [147.5, 37], sahebji: [102, 7.4], podcast: [111.3, 10.4], podcast2: [111.3, 4.5], msk: [90, 36], gg: [85.8, 21], exhibition: [40, 35], vip: [121.5, 7.1], food: [138, 15.1], outside: [-36, 36] };

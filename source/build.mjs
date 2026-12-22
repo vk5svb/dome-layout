@@ -16,16 +16,36 @@ const ACC = `    <h2>Also shown</h2>
       <li>Partition down the middle of the entry approach, branded on both faces (W13)</li>
       <li>Mountain backdrop behind the hall stage, printed flex, 22 ft high</li>
       <li>Jail barricades at the VIP desk and between the way in and the way out at the Main Entry; emergency exits marked in green</li>
-      <li>12 ft LED wall in the Introduction, 16 × 10 ft LED wall behind the drama stage, LED TVs as printed on the layout</li>
+      <li>12 ft LED wall in the Introduction, 16 × 10 ft LED wall behind the drama stage, LED TVs as printed on the layout, 16 × 9 ft on the back wall of six showcases and behind the Introduction stage</li>
       <li>Mountain set piece in the Mountain Area: a placeholder, the layout only draws the area</li>
-      <li>The 21 Dec layout has no flow arrows, only the turning arrows at the registration counters (pink). The blue arrows fill in the visitor route.</li>
+      <li>The 22 Dec layout has no flow arrows, only the turning arrows at the registration counters (pink). The blue arrows fill in the visitor route.</li>
     </ul>
     <h2>For every design</h2>
     <ul><li>Your note: make the designs and text in Hindi, English and Kannada.</li></ul>
 `;
-const NOTES = `    <h2>Heights and finishes: drawing of 21 Dec 2026, 6:30 pm</h2>
+const NOTES = `    <h2>New layout: “FREEDOM PARK DOME_FP_221226”, Final Plan of 22 Dec 2026</h2>
     <ul>
-      <li>Same layout as the Final Plan below; the notes typed on this drawing are applied.</li>
+      <li>The model follows the two 22 Dec prints (with dimensions, and NO DIMENSION). Everything not listed here is as before.</li>
+      <li>Showcases 1, 2, 3, 5, 6 and 7 are 21′6″ × 40 ft, each with a 16 × 9 ft LED TV on its back wall. Legal Domain (Showcase 4) is now 43 × 20 ft.</li>
+      <li>Central Vistara is smaller: eight sides of 8 ft, open on the north side.</li>
+      <li>Mountain Area is a separate 65 × 80 ft space, with 22′6″ to the hall and 10 ft to the Multipurpose Room. The Tunnel is 80 ft long and ends 7′6″ before it.</li>
+      <li>Main Sabha Khand, printed 68′4″ × 138′7″: the 50 × 20 ft stage has moved about 8 ft towards the Tunnel side; a 5 ft gate opens beside the Tunnel.</li>
+      <li>Introduction: 88 chairs, and a 16 × 9 ft LED TV behind the stage.</li>
+      <li>Dhruv Khel opens straight into Nyay Setu; its front to the exhibition is one 16′6″ wall, open on both sides.</li>
+      <li>Nyay Setu: six 65-inch TVs, six standing tables, a plantation partition; the way to the Media Lounge is 10′7″ wide.</li>
+      <li>The room taken as the GG Khand: plantation partitions inside, eight 55-inch TVs, the 75-inch TV outside its entry, 21 round stools.</li>
+      <li>Sahebji Khand: seat, four chairs, table, flower decor, branding on cloth and a partitioned corner. Multipurpose Room: 5 ft door as drawn.</li>
+      <li>Passport Collection Box is open to the 10 ft corridor. Outside, the approach has 11 frames on one side and 8 on the other, and an Enquiry, Lost and Found booth (15 × 15 ft).</li>
+    </ul>
+    <h2>Check on the 22 Dec drawing</h2>
+    <ul>
+      <li>The two prints differ on the corridor doors: the print with dimensions gives the Inventory Room its own 4 ft door and puts the Media Room door next to the Introduction; the NO DIMENSION print has no Inventory door (it is reached through the Office) and puts the Media Room door at the Nyay Setu end. The model follows the NO DIMENSION print.</li>
+      <li>No way in or out is drawn for the Mountain Area. One facing the Tunnel and one towards the EXIT are assumed.</li>
+      <li>The line of the Sadhu ji Khand wall runs across its “Entry / Exit”. The door is kept there.</li>
+    </ul>
+    <h2>Heights and finishes: drawing of 21 Dec 2026, 6:30 pm</h2>
+    <ul>
+      <li>The 22 Dec prints carry no heights, so the notes typed on this earlier drawing still apply.</li>
       <li>VK Exhibition 20 ft high (showcases, the Legal Domain room and the exhibition’s drape walls).</li>
       <li>Dhruv Khel 16 ft. Nyay Setu 14 ft.</li>
       <li>Plywood walls and ceiling at 14 ft: Introduction, Store Room, Round Table Conf., Sahebji Khand.</li>
@@ -34,7 +54,7 @@ const NOTES = `    <h2>Heights and finishes: drawing of 21 Dec 2026, 6:30 pm</h2
       <li>Drama stage LED wall 16 × 10 ft.</li>
       <li>Ceilings show with the Roof button. A wall between two rooms takes the higher of the two. Rooms without a note keep the earlier heights (walls 10 ft, partitions 8 ft).</li>
     </ul>
-    <h2>New layout: “FREEDOM PARK DOME_FP_211226”, Final Plan of 21 Dec 2026</h2>
+    <h2>Previous layout: “FREEDOM PARK DOME_FP_211226”, Final Plan of 21 Dec 2026</h2>
     <ul>
       <li>The whole venue is rebuilt on the 21 Dec drawing. The building, its columns, the Main Entry and the approach are the same; the rooms are laid out as on the new drawing.</li>
       <li>North row, from the Main Entry end: Registration, Office and First Aid, Inventory Room, Media Room, Nyay Setu, Media Lounge, Store Room, Round Table Conf. (38 × 90 ft, 160 chairs, a U-shaped table for 10 between a Sadhu ji riser and a Sadhvi ji riser), Sahebji Khand, Podcast Rooms 1 and 2, VIP Lounge and Dining (38 × 50 ft), Washroom.</li>
@@ -63,10 +83,10 @@ const NOTES = `    <h2>Heights and finishes: drawing of 21 Dec 2026, 6:30 pm</h2
       <li>The 20 ft LED screen on the Introduction stage and the Registration TVs: not on the new drawing.</li>
       <li>The earlier VIP Lounge arrangement (10 small tables, counter tables, basin, tea stall): the new drawing has five round tables, a serving counter and a sofa corner with a TV.</li>
     </ul>
-    <h2>Check on the drawing</h2>
+    <h2>Still to check</h2>
     <ul>
       <li>The drawing shows no chairs in the Main Sabha Khand. About 730 chairs are laid out (three blocks facing the stage, 3 ft rows, 5 ft aisles) so the hall can be judged; tell me the real seating.</li>
-      <li>No doors are drawn for the Passport Collection Box, the Washroom or the Multipurpose Room; the ones shown are assumed.</li>
+      <li>No doors are drawn for the Washroom; the ones shown are assumed.</li>
       <li>The 12 ft LED wall in the Introduction is drawn almost wall to wall, with about 1′10″ left at each end. Is that the way through to the chairs?</li>
       <li>The Introduction stage (24 × 8 ft) is at the far end, behind the chairs as seen from the LED wall. Which way do the chairs face?</li>
       <li>The Registration room is open to the 10 ft corridor along its west side (the queues start in the corridor).</li>
@@ -75,7 +95,7 @@ const NOTES = `    <h2>Heights and finishes: drawing of 21 Dec 2026, 6:30 pm</h2
     <h2>Assumed, please confirm</h2>
     <ul>
       <li>Heights not noted on the drawing: outer wall 12 ft, other double-line walls 10 ft, other single-line partitions 8 ft, hall stage 4 ft, drama and Introduction stages 2′6″, risers 1′6″.</li>
-      <li>The Tunnel opens from the GG Khand through the “Way to Tunnel” gate and into the Mountain Area; the Mountain Area opens on to the 15 ft exit corridor at its EXIT.</li>
+      <li>The Tunnel opens from the “Way to Tunnel” beside the GG Khand; visitors leave the Mountain Area for the 15 ft exit corridor at the EXIT.</li>
       <li>The entry steps are drawn flat; the floor level difference is not on the drawing.</li>
       <li>Where your note points at a room and not a wall (Round Table Conf., VIP Lounge “1st wall”, selfie booth), I picked a wall. Each such item says so.</li>
     </ul>
@@ -90,7 +110,7 @@ const NOTES = `    <h2>Heights and finishes: drawing of 21 Dec 2026, 6:30 pm</h2
       <li>The model was first built on the drawing of 10 Dec 2026 and brought up to “FREEDOM PARK DOME_FP_081226 Model (1)” of 18 Dec. The previous version is in the repository history.</li>
     </ul>
 `;
-const M = { entry: 'src/main.js', page: 'VK 5.0 Freedom Park Dome 3D', title: 'VK 5.0', sub: 'Freedom Park dome · layout of 21 Dec 2026, 6:30 pm', data: '' };
+const M = { entry: 'src/main.js', page: 'VK 5.0 Freedom Park Dome 3D', title: 'VK 5.0', sub: 'Freedom Park dome · layout of 22 Dec 2026', data: '' };
 const page = (js, threeTag) => tpl.replace('{{PAGE_TITLE}}', M.page).replace('{{TITLE}}', M.title).replace(/\{\{SUBTITLE\}\}/g, M.sub).replace('{{BACK}}', '')
   .replace('{{ACCESSORIES}}', () => ACC).replace('{{NOTES}}', () => NOTES).replace('{{THREE}}', () => threeTag).replace('{{DATA}}', () => M.data).replace('/*__APP__*/', () => js);
 fs.mkdirSync('out/site', { recursive: true });
