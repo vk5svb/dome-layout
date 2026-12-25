@@ -12,18 +12,46 @@ const three = fs.readFileSync('node_modules/three/build/three.min.js', 'utf8').r
 
 const ACC = `    <h2>Also shown</h2>
     <ul>
-      <li>Entry arch across the 50 ft Main Entry, and the four metal detectors drawn on the way in</li>
+      <li>Entry arch across the 50 ft Main Entry, and the four metal detectors on the way in (from the AutoCAD plan)</li>
       <li>Partition down the middle of the entry approach, branded on both faces (W13)</li>
-      <li>Mountain backdrop behind the hall stage, printed flex, 22 ft high</li>
       <li>Jail barricades at the VIP desk and between the way in and the way out at the Main Entry; emergency exits marked in green</li>
-      <li>12 ft LED wall in the Introduction, 16 × 10 ft LED wall behind the drama stage, LED TVs as printed on the layout, 16 × 9 ft on the back wall of six showcases and behind the Introduction stage</li>
+      <li>LED walls and LED TVs where the 24 Dec layout marks them; the TV sizes are not printed</li>
       <li>Mountain set piece in the Mountain Area: a placeholder, the layout only draws the area</li>
-      <li>The 22 Dec layout has no flow arrows, only the turning arrows at the registration counters (pink). The blue arrows fill in the visitor route.</li>
+      <li>The 24 Dec layout has no flow arrows, so the pink turning arrows at the registration counters are from the AutoCAD plan. The blue arrows fill in the visitor route.</li>
     </ul>
     <h2>For every design</h2>
     <ul><li>Your note: make the designs and text in Hindi, English and Kannada.</li></ul>
 `;
-const NOTES = `    <h2>New layout: “FREEDOM PARK DOME_FP_221226”, Final Plan of 22 Dec 2026</h2>
+const NOTES = `    <h2>Layout of 24 Dec 2026 (coloured drawing)</h2>
+    <ul>
+      <li>The model follows the coloured drawing you shared on 24 Dec 2026. It replaces the 22 Dec AutoCAD plan: positions and sizes were read from the picture, to about 5 cm.</li>
+      <li>Materials, shown by the coloured top edge of each wall: red for Octonorm Panels, green for Plywall with Flex.</li>
+      <li>Octonorm: both Office and First Aid rooms, Inventory Room, Media Room, media byte boxes, Store / Utility Room, Sadhu ji and Sadhvi ji Khands and wadas, the line round the exhibition and its twelve 1 m pillars.</li>
+      <li>Plywall with Flex: Registration, Introduction, Dhruv Khel, Nyay Setu, Media Lounge, Store Room, Conference Room, Sahebji Khand, Podcast Rooms, VIP Lounge, GG Khand, Multipurpose Room.</li>
+      <li>Heights as printed: Introduction and Dhruv Khel 14 ft, Feedback Walls 8 ft, Podcast Rooms 10 ft with a 1.5 ft riser, and 12 ft for Nyay Setu, Store Room, Conference Room, Sahebji Khand, VIP Lounge, GG Khand and the walls of showcase 4.</li>
+      <li>Stages: main 50 × 20 × 2.5 ft, drama 20 × 10 × 2.5 ft, Introduction 24 × 8 × 2.5 ft; Multipurpose Room platform 24 × 8 ft, 3 inches high.</li>
+      <li>LED walls: Introduction 10 × 6.5 ft raised 1.5 ft, and one at the head of the Conference Room table. LED TVs: Nyay Setu 6, GG Khand 9, Dhruv Khel 3.</li>
+      <li>New: Store / Utility Room, a second Office and First Aid beside the exhibition (in the place of the Passport Collection Box), an eighth media byte box, a cross corridor between the exhibition and the hall, three purple gates, and a content wall (blue line) inside the outer wall along both long corridors.</li>
+      <li>Mountain Area 91 × 102 ft is an open view: no walls and no ceiling. The Main Sabha Khand is open to the exit corridor along its side.</li>
+    </ul>
+    <h2>Please check</h2>
+    <ul>
+      <li>Emergency exits: this drawing shows none. The three 3 ft exits of the exhibition are kept from the AutoCAD plan, and openings are left in the blue content wall in front of the exits of the outer wall.</li>
+      <li>The exhibition has no other way out on this drawing than the openings on its north side, by the Introduction and Dhruv Khel.</li>
+      <li>The passage from the hall foyer to the hall, between two of the gates, is only about 3 ft wide as drawn.</li>
+      <li>No door is drawn for the second Office and First Aid or the Sadhu ji wada: one is assumed for each. The doors of the Washroom block are assumed too.</li>
+      <li>The black blocks have no names: they are taken as the Washroom and the two Maintenance Rooms of the earlier drawings. The three gates have no names either: Conclave Gate, VK 5 Exit and Tatva Samvad Gate come from the AutoCAD plan.</li>
+      <li>The Main Sabha Khand shows no chairs: the ones in the model are an assumption.</li>
+      <li>Heights not printed: exhibition line and showcases 20 ft, Khands and Multipurpose Room 12 ft (your notes of 21 Dec); Registration 10 ft; other Octonorm rooms 8 ft (assumed).</li>
+    </ul>
+    <h2>Not on this drawing</h2>
+    <ul>
+      <li>Kept from the AutoCAD plan, because this drawing leaves those places empty: registration counters, Introduction chairs, tables in the Media Room and Nyay Setu, Sahebji Khand and VIP Lounge furniture, podcast sets, showcase back walls, the Main Entry, the approach and the Enquiry, Lost and Found booth.</li>
+      <li>Taken out: the 16 × 9 ft LED TVs of the showcases and the Introduction stage, the drama stage LED wall, the mountain backdrop behind the main stage, the GG Khand Branding Wall (B2), long table and plantation partitions, and the plantation partition in Nyay Setu.</li>
+    </ul>
+    <h2>Earlier layouts, for reference</h2>
+    <p>The notes below describe the drawings of 22 and 21 Dec. Where they differ from the list above, the list above is what the model shows.</p>
+    <h2>New layout: “FREEDOM PARK DOME_FP_221226”, Final Plan of 22 Dec 2026</h2>
     <ul>
       <li>The model follows the two 22 Dec prints (with dimensions, and NO DIMENSION), checked against the AutoCAD file saved the same evening (“FREEDOM PARK DOME_FP_211226.dwg”). Everything not listed here is as before.</li>
       <li>Showcases 1, 2, 3, 5, 6 and 7 are 21′6″ × 40 ft, each with a 16 × 9 ft LED TV on its back wall. Legal Domain (Showcase 4) is now 43 × 20 ft.</li>
@@ -113,7 +141,7 @@ const NOTES = `    <h2>New layout: “FREEDOM PARK DOME_FP_221226”, Final Plan
       <li>The model was first built on the drawing of 10 Dec 2026 and brought up to “FREEDOM PARK DOME_FP_081226 Model (1)” of 18 Dec. The previous version is in the repository history.</li>
     </ul>
 `;
-const M = { entry: 'src/main.js', page: 'VK 5.0 Freedom Park Dome 3D', title: 'VK 5.0', sub: 'Freedom Park dome · layout of 22 Dec 2026', data: '' };
+const M = { entry: 'src/main.js', page: 'VK 5.0 Freedom Park Dome 3D', title: 'VK 5.0', sub: 'Freedom Park dome · layout of 24 Dec 2026', data: '' };
 const page = (js, threeTag) => tpl.replace('{{PAGE_TITLE}}', M.page).replace('{{TITLE}}', M.title).replace(/\{\{SUBTITLE\}\}/g, M.sub).replace('{{BACK}}', '')
   .replace('{{ACCESSORIES}}', () => ACC).replace('{{NOTES}}', () => NOTES).replace('{{THREE}}', () => threeTag).replace('{{DATA}}', () => M.data).replace('/*__APP__*/', () => js);
 fs.mkdirSync('out/site', { recursive: true });
